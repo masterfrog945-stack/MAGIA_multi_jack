@@ -1,0 +1,27 @@
+{
+  "criterion": "maximum heldout training Top-1, before test evaluation",
+  "validation": {
+    "optimized_bias": {
+      "split": "CIFAR-10 train heldout",
+      "samples": 1000,
+      "correct": 837,
+      "baseline_correct": 534,
+      "method": "bias",
+      "regularization": 0.01,
+      "calibration_samples": 1000
+    },
+    "optimized_reconstruct": {
+      "split": "CIFAR-10 train heldout",
+      "samples": 1000,
+      "correct": 886,
+      "baseline_correct": 534,
+      "method": "reconstruct",
+      "regularization": 0.01,
+      "calibration_samples": 1000
+    }
+  },
+  "chosen": "optimized_reconstruct",
+  "source_model_sha256": "d3429b37be86245841473548a6679cacf1f3b3b73925b8ee16b18efa342d4316",
+  "weight_sha256": "0a0941a098a674f64ea62038e6e28bb885cf596c47e0351e6a4c91dc09814617",
+  "calibration_sha256": "9f33d198ba62b0bbaacc8563c3d5cb8d18fc8d0bea71d0f6d43e7ed2a0647839"
+}

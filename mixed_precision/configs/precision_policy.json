@@ -1,0 +1,13 @@
+{
+  "_comment": "Example mixed policy from the Phase 2 plan. Layers not listed stay FP16. Edit freely; see quantization/mixed_quant.py for all keys.",
+  "conv_0": {"weight": "FP16", "activation": "FP16"},
+  "conv_1": {"weight": "FP8",  "activation": "FP8"},
+  "conv_2": {"weight": "FP16", "activation": "FP16"},
+  "conv_3": {"weight": "INT8", "activation": "INT8"},
+  "conv_4": {"weight": "INT4", "activation": "INT4"},
+  "conv_5": {"weight": "FP16", "activation": "FP16"},
+  "conv_6": {"weight": "FP16", "activation": "FP16"},
+  "conv_7": {"weight": "FP16", "activation": "FP16"},
+  "conv_8": {"weight": "FP16", "activation": "FP16"},
+  "fc":     {"weight": "FP16", "activation": "FP16"}
+}

@@ -1,0 +1,27 @@
+Tue Dec  8 20:58:20 CET 2026
+BUILD_OK
+set(HAQ_MIXED ON CACHE BOOL "" FORCE)
+set(HAQ_DUALPATH ON CACHE BOOL "" FORCE)
+set(HAQ_OUTSHIFT ON CACHE BOOL "" FORCE)
+set(HAQ_FP16 OFF CACHE BOOL "" FORCE)
+set(HAQ_SELFTEST OFF CACHE BOOL "" FORCE)
+/* node 0: W8A8, 1 plane(s) x 1 chunk(s), output shift 3, scratch 13560 B */
+/* node 3: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 34176 B */
+/* node 6: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 34176 B */
+/* node 10: W8A8, 1 plane(s) x 1 chunk(s), output shift 3, scratch 32080 B */
+/* node 11: W8A8, 1 plane(s) x 1 chunk(s), output shift 5, scratch 46928 B */
+/* node 14: W8A8, 1 plane(s) x 1 chunk(s), output shift 6, scratch 52736 B */
+/* node 18: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 37280 B */
+/* node 19: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 56736 B */
+/* node 22: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 71424 B */
+/* node 28: W8A8, 1 plane(s) x 1 chunk(s), output shift 5, scratch 12864 B */
+e25f430190c314b75bf1b57cff197fcd14ed37fdd69862a9b477bb87e269e993  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dps2-8448884448-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/main.c
+abe4ece7ead9af76e54fc854c8cf72e56de742ffbcd9dffd5c9c7c8c172018bc  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dps2-8448884448-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/CMakeLists.txt
+a052d626a21088d3890552432498467c1b2569d2eb3ec7e53c5932ea9d599819  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dps2-8448884448-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/resnet8_fixture.h
+93ae4c46fa6a55c1b2d62902a7adeeed78ccd91eb7ac8e56e66c4ec152abb99b  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dps2-8448884448-s0/sdk/build/bin/resnet8_jack_w4a4
+c79e5924c28341a67e0c57b904c4a3409fce210189720f595982c3d863ba4a4f  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dps2-8448884448-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/haq_mac.h
+JACK_RTL_INTERVAL tile=0 cycles=12300989
+[mhartid 0] JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS
+RUN_DONE rc=0 seconds=5755
+Tue Dec  8 22:34:36 CET 2026
+DONE

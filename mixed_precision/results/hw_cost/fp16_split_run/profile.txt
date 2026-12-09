@@ -1,0 +1,68 @@
+nodes=30 layers=29 tiles=[0, 1, 2, 3] aggregation=crit
+
+cycles per layer
+layer                                nodes     cycles     %   compute dma(in+out)     sync   alloc    other
+[0] /model_1/conv2d_1                    1      61716   7.1     28834       30632       76    1283      891
+[1] /model_1_conv2d_1_BiasAdd_bn         1       7606   0.9      4831        1546       76     644      509
+[2] /model_1/activation_1                1       3256   0.4      1547         966       76     261      406
+[3] /model_1/conv2d_1_2                  1     123745  14.3     88262       31826     2540     649      468
+[4] /model_1_conv2d_1_2_BiasAdd_bn       1       6951   0.8      4659        1387       86     457      362
+[5] /model_1/activation_1_2              1       3081   0.4      1493        1086       76     135      291
+[6] /model_1/conv2d_2_1                  1     123263  14.3     88045       32020     2192     542      464
+[7] /model_1_conv2d_2_1_BiasAdd_bn       1       6890   0.8      4713        1425       76     317      359
+[8] /model_1/add_1                       1       4395   0.5      2089        1292      374     312      328
+[9] /model_1/activation_2_1              1       2940   0.3      1481         708      368     135      248
+[10] /model_1/conv2d_5_1                 1      33663   3.9     14740       17834       76     530      483
+[11] /model_1/conv2d_3_1                 1      73380   8.5     54047       18290       76     486      481
+[12] /model_1_conv2d_3_1_BiasAdd_bn      1       4366   0.5      2649         985       55     317      360
+[13] /model_1/activation_3_1             1       1850   0.2       815         456      183     135      261
+[14] /model_1/conv2d_4_1                 1     119838  13.9     98477       17138     3261     500      462
+[15] /model_1_conv2d_4_1_BiasAdd_bn      1       4335   0.5      2607         993       76     317      342
+[16] /model_1/add_1_2                    1       2436   0.3      1097         780       76     169      314
+[17] /model_1/activation_4_1             1       1839   0.2       809         456      188     135      251
+[18] /model_1/conv2d_8_1                 1      28425   3.3     15880       10227     1389     494      435
+[19] /model_1/conv2d_6_1                 1      81339   9.4     67681       12610       76     486      486
+[20] /model_1_conv2d_6_1_BiasAdd_bn      1       3355   0.4      1905         735       76     317      322
+[21] /model_1/activation_5_1             1       1324   0.2       485         354       76     135      274
+[22] /model_1/conv2d_7_1                 1     145119  16.8    129573       14301       76     648      521
+[23] /model_1_conv2d_7_1_BiasAdd_bn      1       3437   0.4      1863         711      111     373      379
+[24] /model_1/add_2_1                    1       1703   0.2       629         504      119     169      282
+[25] /model_1/activation_6_1             1       1378   0.2       485         396       76     135      286
+[26] /model_1/average_pooling2d_1        1       7004   0.8      5714         443      344     289      214
+[27] /model_1/flatten_1                  1        270   0.0         0           0       71       0      199
+[28] /model_1/dense_1                    2       5153   0.6      2308        1283      163     808      591
+TOTAL                                   30     864057 100.0    627718      201384    12508   11178    11269
+  share of total                                                72.6%       23.3%     1.4%    1.3%     1.3%
+
+top 15 nodes by cycles
+ idx op               cycles      cmp      in     out     snc  node
+  22 Conv             145119   129573   13960     341      76  model_1/conv2d_7_1/BiasAdd
+   3 Conv             123745    88262   31375     451    2540  model_1/conv2d_1_2/BiasAdd
+   6 Conv             123263    88045   31583     437    2192  model_1/conv2d_2_1/BiasAdd
+  14 Conv             119838    98477   16797     341    3261  model_1/conv2d_4_1/BiasAdd
+  19 Conv              81339    67681   12269     341      76  model_1/conv2d_6_1/BiasAdd
+  11 Conv              73380    54047   17943     347      76  model_1/conv2d_3_1/BiasAdd
+   0 Conv              61716    28834   29961     671      76  model_1/conv2d_1/BiasAdd
+  10 Conv              33663    14740   17493     341      76  model_1/conv2d_5_1/BiasAdd
+  18 Conv              28425    15880    9886     341    1389  model_1/conv2d_8_1/BiasAdd
+   1 BatchNormalization       7606     4831    1002     544      76  model_1_conv2d_1_BiasAdd_bn
+  26 AveragePool        7004     5714     275     168     344  model_1/average_pooling2d_1/AvgPool
+   4 BatchNormalization       6951     4659     819     568      86  model_1_conv2d_1_2_BiasAdd_bn
+   7 BatchNormalization       6890     4713     911     514      76  model_1_conv2d_2_1_BiasAdd_bn
+   8 Add                4395     2089     915     377     374  model_1/add_1/Add
+  12 BatchNormalization       4366     2649     747     238      55  model_1_conv2d_3_1_BiasAdd_bn
+
+cycles per operator
+operator                             nodes     cycles     %   compute dma(in+out)     sync   alloc    other
+Conv                                     9     790488  91.5    585539      184878     9762    5618     4691
+BatchNormalization                       7      36940   4.3     23227        7782      556    2742     2633
+Relu                                     7      15668   1.8      7115        4422     1043    1071     2017
+Add                                      3       8534   1.0      3815        2576      569     650      924
+AveragePool                              1       7004   0.8      5714         443      344     289      214
+Reshape                                  1        270   0.0         0           0       71       0      199
+Gemm                                     1       3546   0.4      1669         959       91     531      296
+Softmax                                  1       1607   0.2       639         324       72     277      295
+TOTAL                                   30     864057 100.0    627718      201384    12508   11178    11269
+  share of total                                                72.6%       23.3%     1.4%    1.3%     1.3%
+
+per-node per-tile CSV -> /mnt/c/Users/17961/Desktop/joy/master_thesis/mixed_precision/results/hw_cost/fp16_split_run/nodes.csv

@@ -1,0 +1,176 @@
+time,label,split,images,correct,top1_pct,delta_vs_fp16_pp,ci95_pp,lost,gained,agreement_pct,kl_vs_fp16,policy,weight_granularity,weight_clip,act_calibration,fp8_scaling,accumulation
+2026-11-29T23:15:41,sensitivity/FP16 baseline,val,5000,4342,86.84,0.0,0.0,0,0,100.0,0.000e+00,all FP16,channel,max,mse,none,fp32
+2026-11-29T23:15:43,sensitivity/main/FP8/conv_0,val,5000,4083,81.66,-5.18,0.82,353,94,89.12,1.657e-01,conv_0=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:15:46,sensitivity/main/INT8/conv_0,val,5000,4343,86.86,0.02,0.27,23,24,98.8,1.405e-03,conv_0=INT8/INT8,channel,max,mse,none,fp32
+2026-11-29T23:15:49,sensitivity/main/INT4/conv_0,val,5000,3338,66.76,-20.08,1.25,1115,111,70.76,9.842e-01,conv_0=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:15:52,sensitivity/main/FP8/conv_1,val,5000,4324,86.48,-0.36,0.37,54,36,97.72,7.313e-03,conv_1=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:15:54,sensitivity/main/INT8/conv_1,val,5000,4337,86.74,-0.1,0.22,18,13,99.24,7.817e-04,conv_1=INT8/INT8,channel,max,mse,none,fp32
+2026-11-29T23:15:57,sensitivity/main/INT4/conv_1,val,5000,4167,83.34,-3.5,0.76,279,104,90.52,1.242e-01,conv_1=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:16:00,sensitivity/main/FP8/conv_2,val,5000,4336,86.72,-0.12,0.33,39,33,98.08,3.233e-03,conv_2=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:16:03,sensitivity/main/INT8/conv_2,val,5000,4338,86.76,-0.08,0.15,9,5,99.58,1.891e-04,conv_2=INT8/INT8,channel,max,mse,none,fp32
+2026-11-29T23:16:05,sensitivity/main/INT4/conv_2,val,5000,4295,85.9,-0.94,0.59,137,90,94.22,5.544e-02,conv_2=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:16:08,sensitivity/main/FP8/conv_3,val,5000,4337,86.74,-0.1,0.16,11,6,99.52,3.182e-04,conv_3=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:16:11,sensitivity/main/INT8/conv_3,val,5000,4344,86.88,0.04,0.1,2,4,99.82,1.594e-05,conv_3=INT8/INT8,channel,max,mse,none,fp32
+2026-11-29T23:16:14,sensitivity/main/INT4/conv_3,val,5000,4340,86.8,-0.04,0.32,34,32,98.38,3.424e-03,conv_3=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:16:17,sensitivity/main/FP8/conv_4,val,5000,4316,86.32,-0.52,0.27,37,11,98.7,1.881e-03,conv_4=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:16:20,sensitivity/main/INT8/conv_4,val,5000,4342,86.84,0.0,0.14,6,6,99.74,2.184e-04,conv_4=INT8/INT8,channel,max,mse,none,fp32
+2026-11-29T23:16:22,sensitivity/main/INT4/conv_4,val,5000,4220,84.4,-2.44,0.66,206,84,92.96,6.229e-02,conv_4=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:16:25,sensitivity/main/FP8/conv_5,val,5000,4346,86.92,0.08,0.26,20,24,98.92,2.077e-03,conv_5=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:16:27,sensitivity/main/INT8/conv_5,val,5000,4342,86.84,0.0,0.18,10,10,99.5,2.241e-04,conv_5=INT8/INT8,channel,max,mse,none,fp32
+2026-11-29T23:16:30,sensitivity/main/INT4/conv_5,val,5000,4314,86.28,-0.56,0.6,131,103,93.74,6.767e-02,conv_5=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:16:33,sensitivity/main/FP8/conv_6,val,5000,4341,86.82,-0.02,0.17,10,9,99.46,2.995e-04,conv_6=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:16:36,sensitivity/main/INT8/conv_6,val,5000,4345,86.9,0.06,0.09,1,4,99.84,8.953e-06,conv_6=INT8/INT8,channel,max,mse,none,fp32
+2026-11-29T23:16:39,sensitivity/main/INT4/conv_6,val,5000,4356,87.12,0.28,0.3,22,36,98.42,4.211e-03,conv_6=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:16:42,sensitivity/main/FP8/conv_7,val,5000,4342,86.84,0.0,0.29,27,27,98.54,2.528e-03,conv_7=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:16:45,sensitivity/main/INT8/conv_7,val,5000,4339,86.78,-0.06,0.14,8,5,99.6,1.207e-04,conv_7=INT8/INT8,channel,max,mse,none,fp32
+2026-11-29T23:16:48,sensitivity/main/INT4/conv_7,val,5000,4309,86.18,-0.66,0.48,93,60,96.14,2.221e-02,conv_7=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:16:51,sensitivity/main/FP8/conv_8,val,5000,4329,86.58,-0.26,0.29,34,21,98.64,2.311e-03,conv_8=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:16:53,sensitivity/main/INT8/conv_8,val,5000,4338,86.76,-0.08,0.11,6,2,99.74,9.711e-05,conv_8=INT8/INT8,channel,max,mse,none,fp32
+2026-11-29T23:16:56,sensitivity/main/INT4/conv_8,val,5000,4296,85.92,-0.92,0.52,111,65,95.5,3.542e-02,conv_8=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:18:53,combined/all_convs_int8,val,5000,4336,86.72,-0.12,0.27,27,21,98.78,2.219e-03,conv_0=INT8/INT8 conv_1=INT8/INT8 conv_2=INT8/INT8 conv_3=INT8/INT8 conv_4=INT8/INT8 conv_5=INT8/INT8 conv_6=INT8/INT8 conv_7=INT8/INT8 conv_8=INT8/INT8,channel,max,mse,none,fp32
+2026-11-29T23:19:11,combined/all_convs_fp8,val,5000,4012,80.24,-6.6,0.9,437,107,86.66,2.125e-01,conv_0=FP8_E4M3/FP8_E4M3 conv_1=FP8_E4M3/FP8_E4M3 conv_2=FP8_E4M3/FP8_E4M3 conv_3=FP8_E4M3/FP8_E4M3 conv_4=FP8_E4M3/FP8_E4M3 conv_5=FP8_E4M3/FP8_E4M3 conv_6=FP8_E4M3/FP8_E4M3 conv_7=FP8_E4M3/FP8_E4M3 conv_8=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:19:29,combined/all_convs_int4,val,5000,2985,59.7,-27.14,1.38,1478,121,62.08,1.407e+00,conv_0=INT4/INT4 conv_1=INT4/INT4 conv_2=INT4/INT4 conv_3=INT4/INT4 conv_4=INT4/INT4 conv_5=INT4/INT4 conv_6=INT4/INT4 conv_7=INT4/INT4 conv_8=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:19:58,combined/conv0_int8_rest_fp8,val,5000,4304,86.08,-0.76,0.48,94,56,96.04,2.006e-02,conv_0=INT8/INT8 conv_1=FP8_E4M3/FP8_E4M3 conv_2=FP8_E4M3/FP8_E4M3 conv_3=FP8_E4M3/FP8_E4M3 conv_4=FP8_E4M3/FP8_E4M3 conv_5=FP8_E4M3/FP8_E4M3 conv_6=FP8_E4M3/FP8_E4M3 conv_7=FP8_E4M3/FP8_E4M3 conv_8=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:20:16,combined/conv0_int8_rest_int4,val,5000,3772,75.44,-11.4,1.11,721,151,78.88,4.851e-01,conv_0=INT8/INT8 conv_1=INT4/INT4 conv_2=INT4/INT4 conv_3=INT4/INT4 conv_4=INT4/INT4 conv_5=INT4/INT4 conv_6=INT4/INT4 conv_7=INT4/INT4 conv_8=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:17:14,sensitivity/FP16 baseline,val,5000,4342,86.84,0.0,0.0,0,0,100.0,0.000e+00,all FP16,channel,max,mse,none,fp32
+2026-11-29T23:17:17,sensitivity/weight_vs_activation/W4/A16/conv_0,val,5000,3455,69.1,-17.74,1.23,1011,124,73.0,9.153e-01,conv_0=INT4/FP16,channel,max,mse,none,fp32
+2026-11-29T23:17:19,sensitivity/weight_vs_activation/W4/A16/conv_1,val,5000,4187,83.74,-3.1,0.74,260,105,90.8,1.155e-01,conv_1=INT4/FP16,channel,max,mse,none,fp32
+2026-11-29T23:17:22,sensitivity/weight_vs_activation/W4/A16/conv_2,val,5000,4286,85.72,-1.12,0.58,138,82,94.6,4.786e-02,conv_2=INT4/FP16,channel,max,mse,none,fp32
+2026-11-29T23:17:25,sensitivity/weight_vs_activation/W4/A16/conv_3,val,5000,4338,86.76,-0.08,0.31,33,29,98.5,2.936e-03,conv_3=INT4/FP16,channel,max,mse,none,fp32
+2026-11-29T23:17:28,sensitivity/weight_vs_activation/W4/A16/conv_4,val,5000,4216,84.32,-2.52,0.64,197,71,93.3,5.631e-02,conv_4=INT4/FP16,channel,max,mse,none,fp32
+2026-11-29T23:17:31,sensitivity/weight_vs_activation/W4/A16/conv_5,val,5000,4315,86.3,-0.54,0.62,137,110,93.66,6.380e-02,conv_5=INT4/FP16,channel,max,mse,none,fp32
+2026-11-29T23:17:34,sensitivity/weight_vs_activation/W4/A16/conv_6,val,5000,4357,87.14,0.3,0.3,21,36,98.5,4.257e-03,conv_6=INT4/FP16,channel,max,mse,none,fp32
+2026-11-29T23:17:37,sensitivity/weight_vs_activation/W4/A16/conv_7,val,5000,4311,86.22,-0.62,0.46,85,54,96.48,1.965e-02,conv_7=INT4/FP16,channel,max,mse,none,fp32
+2026-11-29T23:17:40,sensitivity/weight_vs_activation/W4/A16/conv_8,val,5000,4304,86.08,-0.76,0.52,107,69,95.64,3.135e-02,conv_8=INT4/FP16,channel,max,mse,none,fp32
+2026-11-29T23:17:43,sensitivity/weight_vs_activation/W16/A4/conv_0,val,5000,4051,81.02,-5.82,0.86,392,101,88.22,1.840e-01,conv_0=FP16/INT4,channel,max,mse,none,fp32
+2026-11-29T23:17:46,sensitivity/weight_vs_activation/W16/A4/conv_1,val,5000,4323,86.46,-0.38,0.43,70,51,97.0,1.289e-02,conv_1=FP16/INT4,channel,max,mse,none,fp32
+2026-11-29T23:17:49,sensitivity/weight_vs_activation/W16/A4/conv_2,val,5000,4340,86.8,-0.04,0.37,45,43,97.86,8.111e-03,conv_2=FP16/INT4,channel,max,mse,none,fp32
+2026-11-29T23:17:51,sensitivity/weight_vs_activation/W16/A4/conv_3,val,5000,4341,86.82,-0.02,0.17,10,9,99.5,4.087e-04,conv_3=FP16/INT4,channel,max,mse,none,fp32
+2026-11-29T23:17:54,sensitivity/weight_vs_activation/W16/A4/conv_4,val,5000,4337,86.74,-0.1,0.37,47,42,97.76,8.155e-03,conv_4=FP16/INT4,channel,max,mse,none,fp32
+2026-11-29T23:17:57,sensitivity/weight_vs_activation/W16/A4/conv_5,val,5000,4321,86.42,-0.42,0.33,47,26,98.18,5.213e-03,conv_5=FP16/INT4,channel,max,mse,none,fp32
+2026-11-29T23:18:00,sensitivity/weight_vs_activation/W16/A4/conv_6,val,5000,4340,86.8,-0.04,0.17,10,8,99.58,2.443e-04,conv_6=FP16/INT4,channel,max,mse,none,fp32
+2026-11-29T23:18:03,sensitivity/weight_vs_activation/W16/A4/conv_7,val,5000,4334,86.68,-0.16,0.3,34,26,98.42,3.461e-03,conv_7=FP16/INT4,channel,max,mse,none,fp32
+2026-11-29T23:18:06,sensitivity/weight_vs_activation/W16/A4/conv_8,val,5000,4333,86.66,-0.18,0.31,35,26,98.44,3.474e-03,conv_8=FP16/INT4,channel,max,mse,none,fp32
+2026-11-29T23:18:09,sensitivity/weight_vs_activation/W8/A16/conv_0,val,5000,4343,86.86,0.02,0.27,23,24,98.8,1.405e-03,conv_0=INT8/FP16,channel,max,mse,none,fp32
+2026-11-29T23:18:12,sensitivity/weight_vs_activation/W8/A16/conv_1,val,5000,4333,86.66,-0.18,0.2,18,9,99.32,6.742e-04,conv_1=INT8/FP16,channel,max,mse,none,fp32
+2026-11-29T23:18:15,sensitivity/weight_vs_activation/W8/A16/conv_2,val,5000,4343,86.86,0.02,0.12,4,5,99.74,1.077e-04,conv_2=INT8/FP16,channel,max,mse,none,fp32
+2026-11-29T23:18:18,sensitivity/weight_vs_activation/W8/A16/conv_3,val,5000,4343,86.86,0.02,0.07,1,2,99.92,1.146e-05,conv_3=INT8/FP16,channel,max,mse,none,fp32
+2026-11-29T23:18:21,sensitivity/weight_vs_activation/W8/A16/conv_4,val,5000,4340,86.8,-0.04,0.12,6,4,99.74,1.192e-04,conv_4=INT8/FP16,channel,max,mse,none,fp32
+2026-11-29T23:18:24,sensitivity/weight_vs_activation/W8/A16/conv_5,val,5000,4345,86.9,0.06,0.14,5,8,99.64,1.702e-04,conv_5=INT8/FP16,channel,max,mse,none,fp32
+2026-11-29T23:18:27,sensitivity/weight_vs_activation/W8/A16/conv_6,val,5000,4346,86.92,0.08,0.1,1,5,99.86,7.556e-06,conv_6=INT8/FP16,channel,max,mse,none,fp32
+2026-11-29T23:18:29,sensitivity/weight_vs_activation/W8/A16/conv_7,val,5000,4341,86.82,-0.02,0.16,9,8,99.58,9.575e-05,conv_7=INT8/FP16,channel,max,mse,none,fp32
+2026-11-29T23:18:32,sensitivity/weight_vs_activation/W8/A16/conv_8,val,5000,4342,86.84,0.0,0.08,2,2,99.84,6.390e-05,conv_8=INT8/FP16,channel,max,mse,none,fp32
+2026-11-29T23:18:35,sensitivity/weight_vs_activation/W16/A8/conv_0,val,5000,4342,86.84,0.0,0.0,0,0,100.0,0.000e+00,conv_0=FP16/INT8,channel,max,mse,none,fp32
+2026-11-29T23:18:38,sensitivity/weight_vs_activation/W16/A8/conv_1,val,5000,4343,86.86,0.02,0.13,5,6,99.74,1.156e-04,conv_1=FP16/INT8,channel,max,mse,none,fp32
+2026-11-29T23:18:42,sensitivity/weight_vs_activation/W16/A8/conv_2,val,5000,4340,86.8,-0.04,0.1,4,2,99.74,8.808e-05,conv_2=FP16/INT8,channel,max,mse,none,fp32
+2026-11-29T23:18:46,sensitivity/weight_vs_activation/W16/A8/conv_3,val,5000,4342,86.84,0.0,0.08,2,2,99.9,4.740e-06,conv_3=FP16/INT8,channel,max,mse,none,fp32
+2026-11-29T23:18:52,sensitivity/weight_vs_activation/W16/A8/conv_4,val,5000,4340,86.8,-0.04,0.08,3,1,99.88,9.422e-05,conv_4=FP16/INT8,channel,max,mse,none,fp32
+2026-11-29T23:18:55,sensitivity/weight_vs_activation/W16/A8/conv_5,val,5000,4342,86.84,0.0,0.11,4,4,99.76,5.332e-05,conv_5=FP16/INT8,channel,max,mse,none,fp32
+2026-11-29T23:18:58,sensitivity/weight_vs_activation/W16/A8/conv_6,val,5000,4343,86.86,0.02,0.04,0,1,99.96,1.782e-06,conv_6=FP16/INT8,channel,max,mse,none,fp32
+2026-11-29T23:19:03,sensitivity/weight_vs_activation/W16/A8/conv_7,val,5000,4342,86.84,0.0,0.08,2,2,99.84,2.512e-05,conv_7=FP16/INT8,channel,max,mse,none,fp32
+2026-11-29T23:19:09,sensitivity/weight_vs_activation/W16/A8/conv_8,val,5000,4339,86.78,-0.06,0.09,4,1,99.86,3.245e-05,conv_8=FP16/INT8,channel,max,mse,none,fp32
+2026-11-29T23:19:13,sensitivity/weight_vs_activation/W-E4M3/A16/conv_0,val,5000,4162,83.24,-3.6,0.72,261,81,91.42,1.098e-01,conv_0=FP8_E4M3/FP16,channel,max,mse,none,fp32
+2026-11-29T23:19:16,sensitivity/weight_vs_activation/W-E4M3/A16/conv_1,val,5000,4318,86.36,-0.48,0.37,56,32,97.78,6.324e-03,conv_1=FP8_E4M3/FP16,channel,max,mse,none,fp32
+2026-11-29T23:19:21,sensitivity/weight_vs_activation/W-E4M3/A16/conv_2,val,5000,4342,86.84,0.0,0.32,33,33,98.3,2.784e-03,conv_2=FP8_E4M3/FP16,channel,max,mse,none,fp32
+2026-11-29T23:19:26,sensitivity/weight_vs_activation/W-E4M3/A16/conv_3,val,5000,4335,86.7,-0.14,0.16,12,5,99.54,2.777e-04,conv_3=FP8_E4M3/FP16,channel,max,mse,none,fp32
+2026-11-29T23:19:31,sensitivity/weight_vs_activation/W-E4M3/A16/conv_4,val,5000,4322,86.44,-0.4,0.27,33,13,98.72,1.412e-03,conv_4=FP8_E4M3/FP16,channel,max,mse,none,fp32
+2026-11-29T23:19:33,sensitivity/weight_vs_activation/W-E4M3/A16/conv_5,val,5000,4354,87.08,0.24,0.27,18,30,98.9,1.658e-03,conv_5=FP8_E4M3/FP16,channel,max,mse,none,fp32
+2026-11-29T23:19:36,sensitivity/weight_vs_activation/W-E4M3/A16/conv_6,val,5000,4343,86.86,0.02,0.14,6,7,99.58,2.641e-04,conv_6=FP8_E4M3/FP16,channel,max,mse,none,fp32
+2026-11-29T23:19:39,sensitivity/weight_vs_activation/W-E4M3/A16/conv_7,val,5000,4338,86.76,-0.08,0.27,26,22,98.68,2.077e-03,conv_7=FP8_E4M3/FP16,channel,max,mse,none,fp32
+2026-11-29T23:19:42,sensitivity/weight_vs_activation/W-E4M3/A16/conv_8,val,5000,4339,86.78,-0.06,0.26,24,21,98.82,1.952e-03,conv_8=FP8_E4M3/FP16,channel,max,mse,none,fp32
+2026-11-29T23:19:45,sensitivity/weight_vs_activation/W16/A-E4M3/conv_0,val,5000,4225,84.5,-2.34,0.65,198,81,93.08,7.465e-02,conv_0=FP16/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:19:51,sensitivity/weight_vs_activation/W16/A-E4M3/conv_1,val,5000,4348,86.96,0.12,0.25,18,24,98.94,9.893e-04,conv_1=FP16/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:19:56,sensitivity/weight_vs_activation/W16/A-E4M3/conv_2,val,5000,4340,86.8,-0.04,0.18,12,10,99.42,4.037e-04,conv_2=FP16/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:20:00,sensitivity/weight_vs_activation/W16/A-E4M3/conv_3,val,5000,4339,86.78,-0.06,0.1,5,2,99.74,3.725e-05,conv_3=FP16/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:20:03,sensitivity/weight_vs_activation/W16/A-E4M3/conv_4,val,5000,4343,86.86,0.02,0.2,12,13,99.42,4.690e-04,conv_4=FP16/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:20:08,sensitivity/weight_vs_activation/W16/A-E4M3/conv_5,val,5000,4340,86.8,-0.04,0.23,18,16,99.22,4.457e-04,conv_5=FP16/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:20:13,sensitivity/weight_vs_activation/W16/A-E4M3/conv_6,val,5000,4339,86.78,-0.06,0.07,3,0,99.86,3.030e-05,conv_6=FP16/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:20:18,sensitivity/weight_vs_activation/W16/A-E4M3/conv_7,val,5000,4337,86.74,-0.1,0.21,17,12,99.28,4.235e-04,conv_7=FP16/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:20:21,sensitivity/weight_vs_activation/W16/A-E4M3/conv_8,val,5000,4341,86.82,-0.02,0.19,12,11,99.46,3.793e-04,conv_8=FP16/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:20:24,sensitivity/int_weight_granularity/INT8 per-tensor W/conv_0,val,5000,4341,86.82,-0.02,0.34,39,38,98.1,5.127e-03,conv_0=INT8/INT8[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:26,sensitivity/int_weight_granularity/INT8 per-tensor W/conv_1,val,5000,4334,86.68,-0.16,0.31,36,28,98.38,2.694e-03,conv_1=INT8/INT8[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:29,sensitivity/int_weight_granularity/INT8 per-tensor W/conv_2,val,5000,4341,86.82,-0.02,0.16,9,8,99.52,2.928e-04,conv_2=INT8/INT8[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:32,sensitivity/int_weight_granularity/INT8 per-tensor W/conv_3,val,5000,4345,86.9,0.06,0.12,3,6,99.72,6.555e-05,conv_3=INT8/INT8[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:34,sensitivity/int_weight_granularity/INT8 per-tensor W/conv_4,val,5000,4339,86.78,-0.06,0.17,11,8,99.5,3.280e-04,conv_4=INT8/INT8[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:37,sensitivity/int_weight_granularity/INT8 per-tensor W/conv_5,val,5000,4343,86.86,0.02,0.15,7,8,99.54,3.623e-04,conv_5=INT8/INT8[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:39,sensitivity/int_weight_granularity/INT8 per-tensor W/conv_6,val,5000,4342,86.84,0.0,0.08,2,2,99.88,5.450e-05,conv_6=INT8/INT8[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:42,sensitivity/int_weight_granularity/INT8 per-tensor W/conv_7,val,5000,4331,86.62,-0.22,0.17,15,4,99.5,1.996e-04,conv_7=INT8/INT8[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:45,sensitivity/int_weight_granularity/INT8 per-tensor W/conv_8,val,5000,4346,86.92,0.08,0.18,8,12,99.46,3.071e-04,conv_8=INT8/INT8[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:49,sensitivity/int_weight_granularity/INT4 per-tensor W/conv_0,val,5000,3417,68.34,-18.5,1.23,1037,112,72.64,7.041e-01,conv_0=INT4/INT4[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:51,sensitivity/int_weight_granularity/INT4 per-tensor W/conv_1,val,5000,3898,77.96,-8.88,0.96,540,96,84.64,3.021e-01,conv_1=INT4/INT4[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:54,sensitivity/int_weight_granularity/INT4 per-tensor W/conv_2,val,5000,4080,81.6,-5.24,0.84,366,104,88.34,1.840e-01,conv_2=INT4/INT4[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:56,sensitivity/int_weight_granularity/INT4 per-tensor W/conv_3,val,5000,4319,86.38,-0.46,0.45,76,53,96.84,1.175e-02,conv_3=INT4/INT4[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:20:59,sensitivity/int_weight_granularity/INT4 per-tensor W/conv_4,val,5000,4224,84.48,-2.36,0.69,217,99,92.32,8.163e-02,conv_4=INT4/INT4[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:21:02,sensitivity/int_weight_granularity/INT4 per-tensor W/conv_5,val,5000,4239,84.78,-2.06,0.69,209,106,92.1,8.539e-02,conv_5=INT4/INT4[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:21:04,sensitivity/int_weight_granularity/INT4 per-tensor W/conv_6,val,5000,4321,86.42,-0.42,0.37,55,34,97.7,5.661e-03,conv_6=INT4/INT4[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:21:07,sensitivity/int_weight_granularity/INT4 per-tensor W/conv_7,val,5000,4279,85.58,-1.26,0.61,154,91,93.8,5.973e-02,conv_7=INT4/INT4[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:21:10,sensitivity/int_weight_granularity/INT4 per-tensor W/conv_8,val,5000,4240,84.8,-2.04,0.61,172,70,93.72,6.267e-02,conv_8=INT4/INT4[weight_granularity=tensor],channel,max,mse,none,fp32
+2026-11-29T23:21:13,sensitivity/fp8_format/E5M2/conv_0,val,5000,3728,74.56,-12.28,1.07,716,102,80.1,4.536e-01,conv_0=FP8_E5M2/FP8_E5M2,channel,max,mse,none,fp32
+2026-11-29T23:21:16,sensitivity/fp8_format/E5M2/conv_1,val,5000,4249,84.98,-1.86,0.6,166,73,93.94,5.106e-02,conv_1=FP8_E5M2/FP8_E5M2,channel,max,mse,none,fp32
+2026-11-29T23:21:19,sensitivity/fp8_format/E5M2/conv_2,val,5000,4351,87.02,0.18,0.37,41,50,97.68,7.475e-03,conv_2=FP8_E5M2/FP8_E5M2,channel,max,mse,none,fp32
+2026-11-29T23:21:23,sensitivity/fp8_format/E5M2/conv_3,val,5000,4344,86.88,0.04,0.27,23,25,98.82,1.349e-03,conv_3=FP8_E5M2/FP8_E5M2,channel,max,mse,none,fp32
+2026-11-29T23:21:26,sensitivity/fp8_format/E5M2/conv_4,val,5000,4334,86.68,-0.16,0.38,51,43,97.62,8.837e-03,conv_4=FP8_E5M2/FP8_E5M2,channel,max,mse,none,fp32
+2026-11-29T23:21:29,sensitivity/fp8_format/E5M2/conv_5,val,5000,4336,86.72,-0.12,0.39,53,47,97.6,8.678e-03,conv_5=FP8_E5M2/FP8_E5M2,channel,max,mse,none,fp32
+2026-11-29T23:21:34,sensitivity/fp8_format/E5M2/conv_6,val,5000,4341,86.82,-0.02,0.23,18,17,99.1,8.747e-04,conv_6=FP8_E5M2/FP8_E5M2,channel,max,mse,none,fp32
+2026-11-29T23:21:37,sensitivity/fp8_format/E5M2/conv_7,val,5000,4330,86.6,-0.24,0.4,59,47,97.36,7.702e-03,conv_7=FP8_E5M2/FP8_E5M2,channel,max,mse,none,fp32
+2026-11-29T23:21:40,sensitivity/fp8_format/E5M2/conv_8,val,5000,4347,86.94,0.1,0.39,48,53,97.64,7.385e-03,conv_8=FP8_E5M2/FP8_E5M2,channel,max,mse,none,fp32
+2026-11-29T23:21:44,sensitivity/fp8_format/E4M3 pow2-scaled/conv_0,val,5000,4093,81.86,-4.98,0.81,345,96,89.26,1.624e-01,conv_0=FP8_E4M3/FP8_E4M3[fp8_scaling=pow2],channel,max,mse,none,fp32
+2026-11-29T23:21:48,sensitivity/fp8_format/E4M3 pow2-scaled/conv_1,val,5000,4324,86.48,-0.36,0.36,52,34,97.76,7.076e-03,conv_1=FP8_E4M3/FP8_E4M3[fp8_scaling=pow2],channel,max,mse,none,fp32
+2026-11-29T23:21:51,sensitivity/fp8_format/E4M3 pow2-scaled/conv_2,val,5000,4336,86.72,-0.12,0.33,39,33,98.06,3.303e-03,conv_2=FP8_E4M3/FP8_E4M3[fp8_scaling=pow2],channel,max,mse,none,fp32
+2026-11-29T23:21:55,sensitivity/fp8_format/E4M3 pow2-scaled/conv_3,val,5000,4337,86.74,-0.1,0.16,11,6,99.52,3.134e-04,conv_3=FP8_E4M3/FP8_E4M3[fp8_scaling=pow2],channel,max,mse,none,fp32
+2026-11-29T23:21:59,sensitivity/fp8_format/E4M3 pow2-scaled/conv_4,val,5000,4317,86.34,-0.5,0.27,37,12,98.66,1.907e-03,conv_4=FP8_E4M3/FP8_E4M3[fp8_scaling=pow2],channel,max,mse,none,fp32
+2026-11-29T23:22:02,sensitivity/fp8_format/E4M3 pow2-scaled/conv_5,val,5000,4348,86.96,0.12,0.27,20,26,98.9,2.044e-03,conv_5=FP8_E4M3/FP8_E4M3[fp8_scaling=pow2],channel,max,mse,none,fp32
+2026-11-29T23:22:05,sensitivity/fp8_format/E4M3 pow2-scaled/conv_6,val,5000,4341,86.82,-0.02,0.17,10,9,99.48,2.921e-04,conv_6=FP8_E4M3/FP8_E4M3[fp8_scaling=pow2],channel,max,mse,none,fp32
+2026-11-29T23:22:09,sensitivity/fp8_format/E4M3 pow2-scaled/conv_7,val,5000,4340,86.8,-0.04,0.29,28,26,98.52,2.521e-03,conv_7=FP8_E4M3/FP8_E4M3[fp8_scaling=pow2],channel,max,mse,none,fp32
+2026-11-29T23:22:12,sensitivity/fp8_format/E4M3 pow2-scaled/conv_8,val,5000,4328,86.56,-0.28,0.28,33,19,98.68,2.147e-03,conv_8=FP8_E4M3/FP8_E4M3[fp8_scaling=pow2],channel,max,mse,none,fp32
+2026-11-29T23:22:16,sensitivity/fp8_accumulation/E4M3 + FP16 acc/conv_0,val,5000,4083,81.66,-5.18,0.81,352,93,89.16,1.657e-01,conv_0=FP8_E4M3/FP8_E4M3[accumulation=fp16],channel,max,mse,none,fp32
+2026-11-29T23:22:26,sensitivity/fp8_accumulation/E4M3 + FP16 acc/conv_1,val,5000,4323,86.46,-0.38,0.37,55,36,97.7,7.322e-03,conv_1=FP8_E4M3/FP8_E4M3[accumulation=fp16],channel,max,mse,none,fp32
+2026-11-29T23:22:36,sensitivity/fp8_accumulation/E4M3 + FP16 acc/conv_2,val,5000,4335,86.7,-0.14,0.33,39,32,98.12,3.235e-03,conv_2=FP8_E4M3/FP8_E4M3[accumulation=fp16],channel,max,mse,none,fp32
+2026-11-29T23:22:39,sensitivity/fp8_accumulation/E4M3 + FP16 acc/conv_3,val,5000,4338,86.76,-0.08,0.17,11,7,99.5,3.177e-04,conv_3=FP8_E4M3/FP8_E4M3[accumulation=fp16],channel,max,mse,none,fp32
+2026-11-29T23:22:44,sensitivity/fp8_accumulation/E4M3 + FP16 acc/conv_4,val,5000,4316,86.32,-0.52,0.27,37,11,98.7,1.880e-03,conv_4=FP8_E4M3/FP8_E4M3[accumulation=fp16],channel,max,mse,none,fp32
+2026-11-29T23:22:51,sensitivity/fp8_accumulation/E4M3 + FP16 acc/conv_5,val,5000,4347,86.94,0.1,0.26,19,24,98.94,2.094e-03,conv_5=FP8_E4M3/FP8_E4M3[accumulation=fp16],channel,max,mse,none,fp32
+2026-11-29T23:22:54,sensitivity/fp8_accumulation/E4M3 + FP16 acc/conv_6,val,5000,4341,86.82,-0.02,0.17,10,9,99.46,2.995e-04,conv_6=FP8_E4M3/FP8_E4M3[accumulation=fp16],channel,max,mse,none,fp32
+2026-11-29T23:22:57,sensitivity/fp8_accumulation/E4M3 + FP16 acc/conv_7,val,5000,4343,86.86,0.02,0.29,26,27,98.56,2.530e-03,conv_7=FP8_E4M3/FP8_E4M3[accumulation=fp16],channel,max,mse,none,fp32
+2026-11-29T23:23:01,sensitivity/fp8_accumulation/E4M3 + FP16 acc/conv_8,val,5000,4328,86.56,-0.28,0.29,34,20,98.66,2.311e-03,conv_8=FP8_E4M3/FP8_E4M3[accumulation=fp16],channel,max,mse,none,fp32
+2026-11-29T23:23:12,sensitivity/fp8_accumulation/E4M3 + FP8 acc (RNE)/conv_0,val,5000,3757,75.14,-11.7,1.08,707,122,79.92,4.506e-01,conv_0=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3],channel,max,mse,none,fp32
+2026-11-29T23:23:57,sensitivity/fp8_accumulation/E4M3 + FP8 acc (RNE)/conv_1,val,5000,4243,84.86,-1.98,0.63,179,80,93.8,5.479e-02,conv_1=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3],channel,max,mse,none,fp32
+2026-11-29T23:24:50,sensitivity/fp8_accumulation/E4M3 + FP8 acc (RNE)/conv_2,val,5000,4318,86.36,-0.48,0.45,78,54,96.36,1.771e-02,conv_2=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3],channel,max,mse,none,fp32
+2026-11-29T23:24:58,sensitivity/fp8_accumulation/E4M3 + FP8 acc (RNE)/conv_3,val,5000,4335,86.7,-0.14,0.2,16,9,99.34,6.072e-04,conv_3=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3],channel,max,mse,none,fp32
+2026-11-29T23:25:34,sensitivity/fp8_accumulation/E4M3 + FP8 acc (RNE)/conv_4,val,5000,4275,85.5,-1.34,0.62,158,91,93.72,5.781e-02,conv_4=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3],channel,max,mse,none,fp32
+2026-11-29T23:26:44,sensitivity/fp8_accumulation/E4M3 + FP8 acc (RNE)/conv_5,val,5000,4258,85.16,-1.68,0.65,181,97,92.92,6.745e-02,conv_5=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3],channel,max,mse,none,fp32
+2026-11-29T23:26:55,sensitivity/fp8_accumulation/E4M3 + FP8 acc (RNE)/conv_6,val,5000,4336,86.72,-0.12,0.21,18,12,99.22,6.323e-04,conv_6=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3],channel,max,mse,none,fp32
+2026-11-29T23:27:15,sensitivity/fp8_accumulation/E4M3 + FP8 acc (RNE)/conv_7,val,5000,4239,84.78,-2.06,0.7,213,110,91.7,9.846e-02,conv_7=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3],channel,max,mse,none,fp32
+2026-11-29T23:27:43,sensitivity/fp8_accumulation/E4M3 + FP8 acc (RNE)/conv_8,val,5000,4335,86.7,-0.14,0.48,79,72,96.1,2.422e-02,conv_8=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3],channel,max,mse,none,fp32
+2026-11-29T23:28:00,sensitivity/fp8_accumulation/E4M3 + FP8 acc (GVSoC)/conv_0,val,5000,838,16.76,-70.08,1.36,3580,76,16.96,nan,conv_0=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3_gvsoc],channel,max,mse,none,fp32
+2026-11-29T23:29:17,sensitivity/fp8_accumulation/E4M3 + FP8 acc (GVSoC)/conv_1,val,5000,1710,34.2,-52.64,1.5,2740,108,35.32,2.950e+00,conv_1=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3_gvsoc],channel,max,mse,none,fp32
+2026-11-29T23:30:35,sensitivity/fp8_accumulation/E4M3 + FP8 acc (GVSoC)/conv_2,val,5000,2816,56.32,-30.52,1.44,1670,144,57.86,1.538e+00,conv_2=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3_gvsoc],channel,max,mse,none,fp32
+2026-11-29T23:30:41,sensitivity/fp8_accumulation/E4M3 + FP8 acc (GVSoC)/conv_3,val,5000,4335,86.7,-0.14,0.41,59,52,97.26,9.661e-03,conv_3=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3_gvsoc],channel,max,mse,none,fp32
+2026-11-29T23:31:11,sensitivity/fp8_accumulation/E4M3 + FP8 acc (GVSoC)/conv_4,val,5000,859,17.18,-69.66,1.38,3576,93,17.8,5.589e+00,conv_4=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3_gvsoc],channel,max,mse,none,fp32
+2026-11-29T23:32:08,sensitivity/fp8_accumulation/E4M3 + FP8 acc (GVSoC)/conv_5,val,5000,920,18.4,-68.44,1.36,3486,64,19.2,1.587e+01,conv_5=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3_gvsoc],channel,max,mse,none,fp32
+2026-11-29T23:32:13,sensitivity/fp8_accumulation/E4M3 + FP8 acc (GVSoC)/conv_6,val,5000,4305,86.1,-0.74,0.49,96,59,96.14,2.621e-02,conv_6=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3_gvsoc],channel,max,mse,none,fp32
+2026-11-29T23:32:39,sensitivity/fp8_accumulation/E4M3 + FP8 acc (GVSoC)/conv_7,val,5000,976,19.52,-67.32,1.37,3429,63,20.34,1.033e+01,conv_7=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3_gvsoc],channel,max,mse,none,fp32
+2026-11-29T23:33:27,sensitivity/fp8_accumulation/E4M3 + FP8 acc (GVSoC)/conv_8,val,5000,1892,37.84,-49.0,1.5,2562,112,38.76,2.949e+00,conv_8=FP8_E4M3/FP8_E4M3[accumulation=fp8_e4m3_gvsoc],channel,max,mse,none,fp32
+2026-11-29T23:33:30,sensitivity/fc_layer/FP8/fc,val,5000,4347,86.94,0.1,0.3,27,32,98.44,3.502e-03,fc=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-29T23:33:33,sensitivity/fc_layer/INT8/fc,val,5000,4343,86.86,0.02,0.18,10,11,99.44,4.582e-04,fc=INT8/INT8,channel,max,mse,none,fp32
+2026-11-29T23:33:36,sensitivity/fc_layer/INT4/fc,val,5000,4167,83.34,-3.5,0.8,298,123,89.38,1.549e-01,fc=INT4/INT4,channel,max,mse,none,fp32
+2026-11-29T23:34:03,sensitivity/fp16_accumulation/all convs FP16 acc/all,val,5000,4340,86.8,-0.04,0.08,3,1,99.9,1.912e-05,conv_0=FP16/FP16[accumulation=fp16] conv_1=FP16/FP16[accumulation=fp16] conv_2=FP16/FP16[accumulation=fp16] conv_3=FP16/FP16[accumulation=fp16] conv_4=FP16/FP16[accumulation=fp16] conv_5=FP16/FP16[accumulation=fp16] conv_6=FP16/FP16[accumulation=fp16] conv_7=FP16/FP16[accumulation=fp16] conv_8=FP16/FP16[accumulation=fp16],channel,max,mse,none,fp32
+2026-11-29T23:35:30,combined/all_convs_int4+mse_weight_clip,val,5000,3282,65.64,-21.2,1.3,1196,136,68.86,1.002e+00,conv_0=INT4/INT4 conv_1=INT4/INT4 conv_2=INT4/INT4 conv_3=INT4/INT4 conv_4=INT4/INT4 conv_5=INT4/INT4 conv_6=INT4/INT4 conv_7=INT4/INT4 conv_8=INT4/INT4,channel,mse,mse,none,fp32
+2026-11-29T23:35:38,combined/conv0_int8_rest_int4+mse_weight_clip,val,5000,3604,72.08,-14.76,1.19,888,150,75.86,6.447e-01,conv_0=INT8/INT8 conv_1=INT4/INT4 conv_2=INT4/INT4 conv_3=INT4/INT4 conv_4=INT4/INT4 conv_5=INT4/INT4 conv_6=INT4/INT4 conv_7=INT4/INT4 conv_8=INT4/INT4,channel,mse,mse,none,fp32
+2026-11-30T00:13:50,haq/int4-8_at_greedy0.5/test,test,5000,4365,87.3,-0.22,0.42,64,53,96.84,1.869e-02,conv_0=INT8/INT8 conv_1=INT8/INT8 conv_2=INT8/INT8 conv_3=INT8/INT8 conv_4=INT8/INT4 conv_5=INT8/INT4 conv_6=INT8/INT8 conv_7=INT8/INT8 conv_8=INT8/INT4,channel,max,mse,none,fp32
+2026-11-30T00:16:22,haq/int4-8_at_greedy1.0/test,test,5000,4313,86.26,-1.26,0.55,131,68,94.9,4.361e-02,conv_0=INT8/INT8 conv_1=INT8/INT4 conv_2=INT8/INT4 conv_3=INT4/INT4 conv_4=INT8/INT4 conv_5=INT8/INT4 conv_6=INT4/INT4 conv_7=INT8/INT4 conv_8=INT8/INT4,channel,max,mse,none,fp32
+2026-11-30T00:22:50,haq/int2-8_at_greedy1.0/test,test,5000,4330,86.6,-0.92,0.53,115,69,95.28,3.795e-02,conv_0=INT8/INT8 conv_1=INT6/INT5 conv_2=INT5/INT5 conv_3=INT6/INT3 conv_4=INT6/INT6 conv_5=INT5/INT6 conv_6=INT6/INT6 conv_7=INT6/INT6 conv_8=INT5/INT7,channel,max,mse,none,fp32
+2026-11-30T02:08:51,greedy_cycles/fp16_fp8/0.25pp/test,test,5000,4379,87.58,0.06,0.36,41,44,97.7,8.661e-03,conv_2=FP8_E4M3/FP8_E4M3 conv_3=FP8_E4M3/FP8_E4M3 conv_4=FP8_E4M3/FP8_E4M3 conv_5=FP8_E4M3/FP8_E4M3 conv_6=FP8_E4M3/FP8_E4M3 conv_7=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-30T02:08:51,greedy_cycles/fp16_fp8/0.5pp/test,test,5000,4373,87.46,-0.06,0.38,48,45,97.58,1.041e-02,conv_2=FP8_E4M3/FP8_E4M3 conv_3=FP8_E4M3/FP8_E4M3 conv_4=FP8_E4M3/FP8_E4M3 conv_5=FP8_E4M3/FP8_E4M3 conv_6=FP8_E4M3/FP8_E4M3 conv_7=FP8_E4M3/FP8_E4M3 conv_8=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-30T02:08:51,greedy_cycles/fp16_fp8/1.0pp/test,test,5000,4332,86.64,-0.88,0.44,85,41,96.76,1.963e-02,conv_1=FP8_E4M3/FP8_E4M3 conv_2=FP8_E4M3/FP8_E4M3 conv_3=FP8_E4M3/FP8_E4M3 conv_4=FP8_E4M3/FP8_E4M3 conv_5=FP8_E4M3/FP8_E4M3 conv_6=FP8_E4M3/FP8_E4M3 conv_7=FP8_E4M3/FP8_E4M3 conv_8=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-30T02:12:11,greedy_cycles/int_uniform/0.25pp/test,test,5000,4382,87.64,0.12,0.38,44,50,97.76,8.594e-03,conv_0=INT8/INT8 conv_1=INT8/INT8 conv_2=INT8/INT8 conv_3=INT4/INT4 conv_4=INT8/INT8 conv_5=INT8/INT8 conv_6=INT4/INT4 conv_7=INT8/INT8 conv_8=INT8/INT8,channel,max,mse,none,fp32
+2026-11-30T02:16:48,greedy_cycles/all/0.25pp/test,test,5000,4375,87.5,-0.02,0.27,24,23,98.72,2.613e-03,conv_0=INT8/INT8 conv_1=INT8/INT8 conv_2=INT8/INT8 conv_3=FP8_E4M3/FP8_E4M3 conv_4=INT8/INT8 conv_5=INT8/INT8 conv_6=INT8/INT8 conv_7=INT8/INT8 conv_8=INT8/INT8,channel,max,mse,none,fp32
+2026-11-30T02:16:48,greedy_cycles/all/0.5pp/test,test,5000,4377,87.54,0.02,0.27,24,25,98.68,2.876e-03,conv_0=INT8/INT8 conv_1=INT8/INT8 conv_2=INT8/INT8 conv_3=FP8_E4M3/FP8_E4M3 conv_4=INT8/INT8 conv_5=INT8/INT8 conv_6=FP8_E4M3/FP8_E4M3 conv_7=INT8/INT8 conv_8=INT8/INT8,channel,max,mse,none,fp32
+2026-11-30T02:17:05,greedy/fp16_fp8/0.25pp/test,test,5000,4382,87.64,0.12,0.33,32,38,98.26,5.414e-03,conv_5=FP8_E4M3/FP8_E4M3 conv_7=FP8_E4M3/FP8_E4M3 conv_8=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-30T02:17:05,greedy/fp16_fp8/0.5pp/test,test,5000,4373,87.46,-0.06,0.38,48,45,97.58,1.041e-02,conv_2=FP8_E4M3/FP8_E4M3 conv_3=FP8_E4M3/FP8_E4M3 conv_4=FP8_E4M3/FP8_E4M3 conv_5=FP8_E4M3/FP8_E4M3 conv_6=FP8_E4M3/FP8_E4M3 conv_7=FP8_E4M3/FP8_E4M3 conv_8=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-30T02:17:05,greedy/fp16_fp8/1.0pp/test,test,5000,4332,86.64,-0.88,0.44,85,41,96.76,1.963e-02,conv_1=FP8_E4M3/FP8_E4M3 conv_2=FP8_E4M3/FP8_E4M3 conv_3=FP8_E4M3/FP8_E4M3 conv_4=FP8_E4M3/FP8_E4M3 conv_5=FP8_E4M3/FP8_E4M3 conv_6=FP8_E4M3/FP8_E4M3 conv_7=FP8_E4M3/FP8_E4M3 conv_8=FP8_E4M3/FP8_E4M3,channel,max,mse,none,fp32
+2026-11-30T02:17:08,greedy/int_uniform/0.25pp/test,test,5000,4380,87.6,0.08,0.27,21,25,98.76,2.341e-03,conv_0=INT8/INT8 conv_1=INT8/INT8 conv_2=INT8/INT8 conv_3=INT8/INT8 conv_4=INT8/INT8 conv_5=INT8/INT8 conv_6=INT8/INT8 conv_7=INT8/INT8 conv_8=INT8/INT8,channel,max,mse,none,fp32
+2026-11-30T02:17:08,greedy/int_uniform/2.0pp/test,test,5000,4317,86.34,-1.18,0.61,150,91,94.2,5.580e-02,conv_0=INT8/INT8 conv_1=INT8/INT8 conv_2=INT8/INT8 conv_3=INT4/INT4 conv_4=INT8/INT8 conv_5=INT8/INT8 conv_6=INT4/INT4 conv_7=INT4/INT4 conv_8=INT4/INT4,channel,max,mse,none,fp32
+2026-11-30T02:17:11,greedy/all/0.25pp/test,test,5000,4380,87.6,0.08,0.27,21,25,98.76,2.341e-03,conv_0=INT8/INT8 conv_1=INT8/INT8 conv_2=INT8/INT8 conv_3=INT8/INT8 conv_4=INT8/INT8 conv_5=INT8/INT8 conv_6=INT8/INT8 conv_7=INT8/INT8 conv_8=INT8/INT8,channel,max,mse,none,fp32
+2026-11-30T02:17:11,greedy/all/0.5pp/test,test,5000,4368,87.36,-0.16,0.4,56,48,97.28,1.084e-02,conv_0=INT8/INT8 conv_1=INT8/INT8 conv_2=INT8/INT8 conv_3=INT8/INT8 conv_4=INT8/INT8 conv_5=INT8/INT4 conv_6=INT8/INT4 conv_7=INT8/INT8 conv_8=INT8/INT4,channel,max,mse,none,fp32
+2026-11-30T02:17:11,greedy/all/1.0pp/test,test,5000,4313,86.26,-1.26,0.55,131,68,94.9,4.361e-02,conv_0=INT8/INT8 conv_1=INT8/INT4 conv_2=INT8/INT4 conv_3=INT4/INT4 conv_4=INT8/INT4 conv_5=INT8/INT4 conv_6=INT4/INT4 conv_7=INT8/INT4 conv_8=INT8/INT4,channel,max,mse,none,fp32
+2026-11-30T02:17:11,greedy/all/2.0pp/test,test,5000,4270,85.4,-2.12,0.66,194,88,92.76,8.292e-02,conv_0=INT8/INT8 conv_1=INT8/INT4 conv_2=INT8/INT4 conv_3=INT4/INT4 conv_4=INT8/INT4 conv_5=INT8/INT4 conv_6=INT4/INT4 conv_7=INT8/INT4 conv_8=INT4/INT4,channel,max,mse,none,fp32

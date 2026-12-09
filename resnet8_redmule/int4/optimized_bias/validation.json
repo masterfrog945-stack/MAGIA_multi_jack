@@ -1,0 +1,9 @@
+{
+  "split": "CIFAR-10 train heldout",
+  "samples": 1000,
+  "correct": 837,
+  "baseline_correct": 534,
+  "method": "bias",
+  "regularization": 0.01,
+  "calibration_samples": 1000
+}

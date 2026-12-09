@@ -1,0 +1,24 @@
+{
+  "table": "C:\\Users\\17961\\Desktop\\joy\\master_thesis\\resnet8_redmule\\haq\\results\\exhaustive_validation.json",
+  "cost_model": "packed_weight_bytes",
+  "reports": [
+    {
+      "search": "results\\policy.json",
+      "budget": 59520.0,
+      "feasible": 480,
+      "picked": {
+        "policy": "8888888448",
+        "validation": 0.916,
+        "cost": 52736,
+        "rank": 27
+      },
+      "oracle": {
+        "policy": "8488884448",
+        "validation": 0.929,
+        "cost": 51712
+      },
+      "gap_points": 1.3,
+      "unique_evaluated": 23
+    }
+  ]
+}

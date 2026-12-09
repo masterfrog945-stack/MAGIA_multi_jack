@@ -1,0 +1,3 @@
+  [23] .data             PROGBITS        cc010000 006000 02ae80 00  WA  0   0  4
+  [24] .rodata           PROGBITS        cc03ae80 030e80 0007f4 00   A  0   0  4
+  [26] .bss              NOBITS          cc03b674 000000 000000 00  WA  0   0  1

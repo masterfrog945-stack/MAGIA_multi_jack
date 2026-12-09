@@ -1,0 +1,28 @@
+{
+ "date": "2026-11-30T01:57:46",
+ "episodes": 300,
+ "warmup": 50,
+ "seed": 2026,
+ "runs": {
+  "int4-8_cycles_at_greedy0.5": {
+   "bits": [
+    4,
+    8
+   ],
+   "greedy": [
+    "all",
+    0.5
+   ],
+   "cost": "cycles",
+   "greedy_prefix": "greedy_cycles"
+  }
+ },
+ "fixed_layers": {
+  "conv_0": [
+   8,
+   8
+  ]
+ },
+ "reward": "0.1 * (val top-1 - FP16 val top-1)",
+ "cost": "BitOPs of the nine convs relative to all-FP16"
+}

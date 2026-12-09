@@ -1,0 +1,23 @@
+Tue Dec  8 17:30:13 CET 2026
+BUILD_OK fp16
+RUN fp16 rc=2 seconds=453 l2_uninit_warnings=0
+BUILD_OK e4m3
+RUN e4m3 rc=0 seconds=432 l2_uninit_warnings=0
+[mhartid 2] JACK_GEMM_DONE tile=2 errors=0
+[mhartid 0] JACK_GEMM_DONE tile=0 errors=0
+[mhartid 1] JACK_GEMM_DONE tile=1 errors=0
+[mhartid 3] JACK_GEMM_DONE tile=3 errors=0
+BUILD_OK int8
+RUN int8 rc=0 seconds=437 l2_uninit_warnings=0
+[mhartid 2] JACK_GEMM_DONE tile=2 errors=0
+[mhartid 0] JACK_GEMM_DONE tile=0 errors=0
+[mhartid 1] JACK_GEMM_DONE tile=1 errors=0
+[mhartid 3] JACK_GEMM_DONE tile=3 errors=0
+BUILD_OK int4
+RUN int4 rc=0 seconds=423 l2_uninit_warnings=0
+[mhartid 2] JACK_GEMM_DONE tile=2 errors=0
+[mhartid 0] JACK_GEMM_DONE tile=0 errors=0
+[mhartid 1] JACK_GEMM_DONE tile=1 errors=0
+[mhartid 3] JACK_GEMM_DONE tile=3 errors=0
+Tue Dec  8 17:59:45 CET 2026
+DONE

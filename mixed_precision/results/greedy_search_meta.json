@@ -1,0 +1,38 @@
+{
+ "date": "2026-11-30T02:17:11",
+ "cost": "bitops",
+ "metric": "kl",
+ "scenarios": {
+  "fp16_fp8": [
+   "FP16",
+   "FP8"
+  ],
+  "int_uniform": [
+   "FP16",
+   "INT8",
+   "INT4"
+  ],
+  "all": [
+   "FP16",
+   "FP8",
+   "INT8",
+   "W8A4",
+   "W4A8",
+   "INT4"
+  ]
+ },
+ "budgets_pp": [
+  0.25,
+  0.5,
+  1.0,
+  2.0
+ ],
+ "selection": "stop before the first trajectory step whose val drop exceeds the budget",
+ "val_images": 5000,
+ "test_images": 5000,
+ "val_fp16_top1": 86.84,
+ "test_fp16_top1": 87.52,
+ "val_evaluations": 448,
+ "test_evaluations": 8,
+ "search_minutes": 12.9
+}

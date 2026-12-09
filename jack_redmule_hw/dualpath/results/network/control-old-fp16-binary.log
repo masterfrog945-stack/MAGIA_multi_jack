@@ -1,0 +1,10 @@
+# control: old in-FMA FP16 binary on the dual-path simulator; rc=143 seconds=5301
+REDMULE_JOB tile=2 start=5556 cycles=128
+REDMULE_JOB tile=3 start=5743 cycles=128
+REDMULE_JOB tile=1 start=5745 cycles=128
+[mhartid 0] JACK_BEGIN sample=0 label=3 tiles=4 diagnostic=0
+[mhartid 2] JACK_ERROR hart=2 node=0 packed_gemm_smoke
+REDMULE_JOB tile=0 start=10282 cycles=128
+[mhartid 1] JACK_ERROR hart=1 node=0 packed_gemm_smoke
+[mhartid 3] JACK_ERROR hart=3 node=0 packed_gemm_smoke
+[mhartid 0] JACK_ERROR hart=0 node=0 packed_gemm_smoke

@@ -1,0 +1,40 @@
+{
+  "dataset": "CIFAR-10 test",
+  "quantization": "frozen calibration bank, no fine-tuning",
+  "nodes": [
+    0,
+    3,
+    6,
+    10,
+    11,
+    14,
+    18,
+    19,
+    22,
+    28
+  ],
+  "results": [
+    {
+      "policy": "4444444444",
+      "samples": 10000,
+      "correct": 8341,
+      "top1_percent": 83.41,
+      "scores_sha256": "1fd387e44ef0beb5cf4fc1ad9fe0f8521b0aeeb23233d35e2e7ff84f4c13ebe6",
+      "matches_archived_w4a4_scores": true
+    },
+    {
+      "policy": "8888888888",
+      "samples": 10000,
+      "correct": 8728,
+      "top1_percent": 87.28,
+      "scores_sha256": "30166f17d25d92c3d7aa15c88222be0debdbe78160e88ca16b19501fce8d9b8e"
+    },
+    {
+      "policy": "8888888448",
+      "samples": 10000,
+      "correct": 8689,
+      "top1_percent": 86.89,
+      "scores_sha256": "e57dba5ef0da7056776c503640aa8046af120592e50971164d665d17ebdb9b30"
+    }
+  ]
+}

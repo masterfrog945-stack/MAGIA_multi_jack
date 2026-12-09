@@ -1,0 +1,22 @@
+Tue Dec  8 17:30:13 CET 2026
+BUILD_OK
+/* node 0: FP16, K 27 padded to 32, scratch 14476 B */
+/* node 3: FP16, K 144 padded to 144, scratch 62912 B */
+/* node 6: FP16, K 144 padded to 144, scratch 62912 B */
+/* node 10: FP16, K 16 padded to 16, scratch 38240 B */
+/* node 11: FP16, K 144 padded to 144, scratch 67424 B */
+/* node 14: FP16, K 288 padded to 288, scratch 81536 B */
+/* node 18: FP16, K 32 padded to 32, scratch 31168 B */
+/* node 19: FP16, K 288 padded to 288, scratch 101824 B */
+/* node 22: FP16, K 576 padded to 576, scratch 171008 B */
+/* node 28: FP16, K 64 padded to 64, scratch 12928 B */
+3bf93dfaa6ddb4ae15c59ee114325591c6fe493ea4a313546626a7fbb743d5ba  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp-all16-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/main.c
+7f031eec5f529df11cb6c827150340b0cbd24f58cd18a6e818a79e4efe6f7a5f  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp-all16-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/CMakeLists.txt
+47e582bb986cf9775f08af9bc1716ee7051966808e04be76fab93bfbf20eb763  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp-all16-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/resnet8_fixture.h
+f51617126b399daa9b032f1a7eb800cb05620b8fcf7351a17d210b33ab4e4c7b  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp-all16-s0/sdk/build/bin/resnet8_jack_w4a4
+ab722216fc7116b6ce04adc298aa9dd39760504732dccc2847cdd4c823501e06  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp-all16-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/haq_mac.h
+JACK_RTL_INTERVAL tile=0 cycles=9275045
+[mhartid 0] JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS
+RUN_DONE rc=0 seconds=4213
+Tue Dec  8 18:40:36 CET 2026
+DONE

@@ -1,0 +1,27 @@
+Tue Dec  8 20:57:49 CET 2026
+BUILD_OK
+set(HAQ_MIXED ON CACHE BOOL "" FORCE)
+set(HAQ_DUALPATH ON CACHE BOOL "" FORCE)
+set(HAQ_OUTSHIFT ON CACHE BOOL "" FORCE)
+set(HAQ_FP16 OFF CACHE BOOL "" FORCE)
+set(HAQ_SELFTEST OFF CACHE BOOL "" FORCE)
+/* node 0: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 13560 B */
+/* node 3: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 34176 B */
+/* node 6: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 34176 B */
+/* node 10: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 32080 B */
+/* node 11: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 40784 B */
+/* node 14: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 40448 B */
+/* node 18: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 37280 B */
+/* node 19: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 56736 B */
+/* node 22: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 71424 B */
+/* node 28: W4A4, 1 plane(s) x 1 chunk(s), output shift 0, scratch 10304 B */
+e25f430190c314b75bf1b57cff197fcd14ed37fdd69862a9b477bb87e269e993  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dps2-all4-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/main.c
+abe4ece7ead9af76e54fc854c8cf72e56de742ffbcd9dffd5c9c7c8c172018bc  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dps2-all4-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/CMakeLists.txt
+6833d043a784d481acb9383528115d23260dcaa599479f568a0d302b09ff1b32  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dps2-all4-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/resnet8_fixture.h
+5f9732af89982a59fca01e7524eadfce4cb908ff08d218d66c055229431f27d0  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dps2-all4-s0/sdk/build/bin/resnet8_jack_w4a4
+c79e5924c28341a67e0c57b904c4a3409fce210189720f595982c3d863ba4a4f  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dps2-all4-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/haq_mac.h
+JACK_RTL_INTERVAL tile=0 cycles=11400920
+[mhartid 0] JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS
+RUN_DONE rc=0 seconds=5403
+Tue Dec  8 22:28:08 CET 2026
+DONE

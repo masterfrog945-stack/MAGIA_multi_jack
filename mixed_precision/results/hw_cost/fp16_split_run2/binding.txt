@@ -1,0 +1,14 @@
+{
+  "implementation": "MAGIA_conv2dgemm_fp16_redmule",
+  "bound_weights": {
+    "0": "conv2d_1",
+    "3": "conv2d_1_2",
+    "6": "conv2d_2_1",
+    "10": "conv2d_5_1",
+    "11": "conv2d_3_1",
+    "14": "conv2d_4_1",
+    "18": "conv2d_8_1",
+    "19": "conv2d_6_1",
+    "22": "conv2d_7_1"
+  }
+}

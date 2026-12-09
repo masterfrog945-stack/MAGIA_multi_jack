@@ -1,0 +1,18 @@
+calibrated activation ranges on 1000 training images
+scenario fp16_fp8: options ['FP16', 'FP8']
+  budget 0.25 pp -> step 3, bitops 0.646, network 1.034x, val 86.92 %, test 87.64 % (+0.12 pp)
+  budget 0.50 pp -> step 7, bitops 0.418, network 1.080x, val 86.4 %, test 87.46 % (-0.06 pp)
+  budget 1.00 pp -> step 8, bitops 0.277, network 1.115x, val 86.08 %, test 86.64 % (-0.88 pp)
+  budget 2.00 pp -> step 8, bitops 0.277, network 1.115x, val 86.08 %, test 86.64 % (-0.88 pp)
+scenario int_uniform: options ['FP16', 'INT8', 'INT4']
+  budget 0.25 pp -> step 9, bitops 0.250, network 1.146x, val 86.74 %, test 87.60 % (+0.08 pp)
+  budget 0.50 pp -> step 9, bitops 0.250, network 1.146x, val 86.74 %, test 87.60 % (+0.08 pp)
+  budget 1.00 pp -> step 9, bitops 0.250, network 1.146x, val 86.74 %, test 87.60 % (+0.08 pp)
+  budget 2.00 pp -> step 13, bitops 0.193, network 1.144x, val 85.32 %, test 86.34 % (-1.18 pp)
+scenario all: options ['FP16', 'FP8', 'INT8', 'W8A4', 'W4A8', 'INT4']
+  budget 0.25 pp -> step 9, bitops 0.250, network 1.146x, val 86.74 %, test 87.60 % (+0.08 pp)
+  budget 0.50 pp -> step 12, bitops 0.202, network 1.125x, val 86.66 %, test 87.36 % (-0.16 pp)
+  budget 1.00 pp -> step 19, bitops 0.128, network 1.066x, val 86.34 %, test 86.26 % (-1.26 pp)
+  budget 2.00 pp -> step 20, bitops 0.116, network 1.070x, val 84.92 %, test 85.40 % (-2.12 pp)
+0 val and 8 test evaluations in 0.2 min
+wrote results/greedy_*.{csv,md,png,svg} and configs/searched/greedy_*.json

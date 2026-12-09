@@ -1,0 +1,33 @@
+{
+  "checked_test_samples": 10000,
+  "train_calibration_samples": 1000,
+  "train_validation_samples": 1000,
+  "disjoint_training_splits": true,
+  "saved_predictions_match_scores": true,
+  "selected_artifact_hashes_match": true,
+  "correct": {
+    "w4a4_original": 5071,
+    "w4a4_optimized": 8341,
+    "fp32_interpreter": 8717,
+    "golden": 8718,
+    "spatz": 8712,
+    "redmule_allconv": 8712
+  },
+  "weight_values": 77360,
+  "packed_weight_bytes": 38680,
+  "mac_nodes": [
+    0,
+    3,
+    6,
+    10,
+    11,
+    14,
+    18,
+    19,
+    22,
+    28
+  ],
+  "python": "3.12.3",
+  "numpy": "2.5.3",
+  "onnx": "1.17.0"
+}

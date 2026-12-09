@@ -1,0 +1,22 @@
+## shift-all8: JACK_ZFINX=ON HAQ_MIXED=ON HAQ_DUALPATH=ON HAQ_OUTSHIFT=ON vs haqv3f-all8-s0
+function sizes (old / new):
+mac_part 1816 1834
+main 2560 2564
+  mac: 46 / 46 instructions, 4 differing lines
+< <mac>:	addi	s1,s1,1488
+> <mac>:	addi	s1,s1,1528
+< <mac>:	addi	a5,a5,1456
+> <mac>:	addi	a5,a5,1496
+  mac_part: 635 / 640 instructions, 19 differing lines
+< <mac_part>:	snez	a1,a3
+> <mac_part>:	seqz	a1,a3
+< <mac_part>:	addi	a1,a1,1
+> <mac_part>:	addi	a1,a1,11
+< <mac_part>:	lw	a2,52(s8)
+> <mac_part>:	lw	a1,52(s8)
+> <mac_part>:	lw	a2,100(s8)
+< <mac_part>:	or	a5,a5,a2
+> <mac_part>:	or	a5,a5,a1
+> <mac_part>:	slli	a5,a2,0x10
+> <mac_part>:	sw	a5,316(zero)
+< <mac_part>:	lw	a4,24(sp)

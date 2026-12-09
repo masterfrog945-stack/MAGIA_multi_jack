@@ -1,0 +1,101 @@
+{
+  "policy": "8488884448",
+  "sample": 0,
+  "label": 3,
+  "out_shift": true,
+  "predicted": 3,
+  "scores": [
+    4.772554348164704e-06,
+    0.00025382451713085175,
+    1.3220418622950092e-05,
+    0.99850994348526,
+    4.2282991330466757e-07,
+    0.0011319526238366961,
+    3.788676258409396e-05,
+    3.2163094147108495e-05,
+    1.575055102875922e-05,
+    4.015682719682445e-08
+  ],
+  "launch_plan": {
+    "0": {
+      "bits": 8,
+      "plane_bits": 8,
+      "chunks": 1,
+      "launches_per_block": 1,
+      "scratch_bytes": 13560,
+      "out_shift": 3
+    },
+    "3": {
+      "bits": 4,
+      "plane_bits": 4,
+      "chunks": 1,
+      "launches_per_block": 1,
+      "scratch_bytes": 34176,
+      "out_shift": 0
+    },
+    "6": {
+      "bits": 8,
+      "plane_bits": 8,
+      "chunks": 1,
+      "launches_per_block": 1,
+      "scratch_bytes": 39296,
+      "out_shift": 5
+    },
+    "10": {
+      "bits": 8,
+      "plane_bits": 8,
+      "chunks": 1,
+      "launches_per_block": 1,
+      "scratch_bytes": 32080,
+      "out_shift": 3
+    },
+    "11": {
+      "bits": 8,
+      "plane_bits": 8,
+      "chunks": 1,
+      "launches_per_block": 1,
+      "scratch_bytes": 46928,
+      "out_shift": 5
+    },
+    "14": {
+      "bits": 8,
+      "plane_bits": 8,
+      "chunks": 1,
+      "launches_per_block": 1,
+      "scratch_bytes": 52736,
+      "out_shift": 6
+    },
+    "18": {
+      "bits": 4,
+      "plane_bits": 4,
+      "chunks": 1,
+      "launches_per_block": 1,
+      "scratch_bytes": 37280,
+      "out_shift": 0
+    },
+    "19": {
+      "bits": 4,
+      "plane_bits": 4,
+      "chunks": 1,
+      "launches_per_block": 1,
+      "scratch_bytes": 56736,
+      "out_shift": 0
+    },
+    "22": {
+      "bits": 4,
+      "plane_bits": 4,
+      "chunks": 1,
+      "launches_per_block": 1,
+      "scratch_bytes": 71424,
+      "out_shift": 0
+    },
+    "28": {
+      "bits": 8,
+      "plane_bits": 8,
+      "chunks": 1,
+      "launches_per_block": 1,
+      "scratch_bytes": 12864,
+      "out_shift": 5
+    }
+  }
+}

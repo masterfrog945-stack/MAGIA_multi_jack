@@ -1,0 +1,50 @@
+calibrated activation ranges on 1000 training images
+run int4-8_at_greedy0.5: widths [4, 8], budget 0.20151 BitOPs (greedy ('all', 0.5)), 16 actions per episode
+  ep   0  sigma 0.500  val  81.44  best  81.44 (ep 0)  BitOPs 0.1543  forced  0  cache 1      2 s
+  ep  25  sigma 0.500  val  75.60  best  85.16 (ep 6)  BitOPs 0.1058  forced  0  cache 26     38 s
+  ep  50  sigma 0.495  val  79.74  best  86.62 (ep 41)  BitOPs 0.1465  forced  0  cache 51     77 s
+  ep  75  sigma 0.385  val  83.82  best  86.62 (ep 41)  BitOPs 0.2015  forced  0  cache 76    114 s
+  ep 100  sigma 0.299  val  82.12  best  86.76 (ep 79)  BitOPs 0.1897  forced  3  cache 92    145 s
+  ep 125  sigma 0.233  val  82.20  best  86.76 (ep 79)  BitOPs 0.1910  forced  3  cache 98    157 s
+  ep 150  sigma 0.181  val  82.20  best  86.76 (ep 79)  BitOPs 0.1910  forced  3  cache 100    162 s
+  ep 175  sigma 0.141  val  82.20  best  86.76 (ep 79)  BitOPs 0.1910  forced  3  cache 100    164 s
+  ep 200  sigma 0.110  val  82.20  best  86.76 (ep 79)  BitOPs 0.1910  forced  3  cache 100    166 s
+  ep 225  sigma 0.085  val  86.08  best  86.76 (ep 79)  BitOPs 0.1288  forced  0  cache 104    174 s
+  ep 250  sigma 0.066  val  85.72  best  86.76 (ep 79)  BitOPs 0.1294  forced  0  cache 109    184 s
+  ep 275  sigma 0.052  val  86.08  best  86.76 (ep 79)  BitOPs 0.1288  forced  0  cache 109    186 s
+  ep 299  sigma 0.041  val  86.08  best  86.76 (ep 79)  BitOPs 0.1288  forced  0  cache 109    188 s
+  best HAQ: 8/8 8/8 8/8 8/8 8/4 8/4 8/8 8/8 8/4  BitOPs 0.1910  val 86.76 (-0.08), test 87.3 (-0.22)
+  greedy  : 8/8 8/8 8/8 8/8 8/8 8/4 8/4 8/8 8/4  BitOPs 0.2015  val 86.66 (-0.18), test 87.36 (-0.16)
+run int4-8_at_greedy1.0: widths [4, 8], budget 0.12811 BitOPs (greedy ('all', 1.0)), 16 actions per episode
+  ep   0  sigma 0.500  val  77.18  best  77.18 (ep 0)  BitOPs 0.1242  forced  4  cache 111      2 s
+  ep  25  sigma 0.500  val  75.60  best  83.66 (ep 10)  BitOPs 0.1058  forced  0  cache 130     30 s
+  ep  50  sigma 0.495  val  77.60  best  84.86 (ep 40)  BitOPs 0.1229  forced  2  cache 146     54 s
+  ep  75  sigma 0.385  val  82.22  best  84.86 (ep 40)  BitOPs 0.1170  forced  1  cache 169     91 s
+  ep 100  sigma 0.299  val  85.16  best  85.16 (ep 88)  BitOPs 0.1170  forced  0  cache 188    123 s
+  ep 125  sigma 0.233  val  81.58  best  86.34 (ep 119)  BitOPs 0.1281  forced  3  cache 195    135 s
+  ep 150  sigma 0.181  val  83.02  best  86.34 (ep 119)  BitOPs 0.1170  forced  1  cache 198    141 s
+  ep 175  sigma 0.141  val  83.02  best  86.34 (ep 119)  BitOPs 0.1170  forced  1  cache 198    142 s
+  ep 200  sigma 0.110  val  83.02  best  86.34 (ep 119)  BitOPs 0.1170  forced  1  cache 198    144 s
+  ep 225  sigma 0.085  val  83.02  best  86.34 (ep 119)  BitOPs 0.1170  forced  1  cache 198    145 s
+  ep 250  sigma 0.066  val  83.02  best  86.34 (ep 119)  BitOPs 0.1170  forced  1  cache 198    147 s
+  ep 275  sigma 0.052  val  83.02  best  86.34 (ep 119)  BitOPs 0.1170  forced  1  cache 198    148 s
+  ep 299  sigma 0.041  val  83.02  best  86.34 (ep 119)  BitOPs 0.1170  forced  1  cache 198    150 s
+  best HAQ: 8/8 8/4 8/4 4/4 8/4 8/4 4/4 8/4 8/4  BitOPs 0.1281  val 86.34 (-0.5), test 86.26 (-1.26)
+  greedy  : 8/8 8/4 8/4 4/4 8/4 8/4 4/4 8/4 8/4  BitOPs 0.1281  val 86.34 (-0.5), test 86.26 (-1.26)
+run int2-8_at_greedy1.0: widths [2, 3, 4, 5, 6, 7, 8], budget 0.12811 BitOPs (greedy ('all', 1.0)), 16 actions per episode
+  ep   0  sigma 0.500  val  73.04  best  73.04 (ep 0)  BitOPs 0.1085  forced  0  cache 199      2 s
+  ep  25  sigma 0.500  val  13.38  best  82.44 (ep 2)  BitOPs 0.0671  forced  0  cache 224     45 s
+  ep  50  sigma 0.495  val  23.06  best  83.14 (ep 38)  BitOPs 0.1045  forced  0  cache 249     83 s
+  ep  75  sigma 0.385  val  29.02  best  85.74 (ep 67)  BitOPs 0.1276  forced 14  cache 274    123 s
+  ep 100  sigma 0.299  val  29.00  best  85.74 (ep 67)  BitOPs 0.1268  forced 19  cache 299    164 s
+  ep 125  sigma 0.233  val  77.60  best  86.48 (ep 114)  BitOPs 0.1272  forced 20  cache 324    205 s
+  ep 150  sigma 0.181  val  84.26  best  86.48 (ep 114)  BitOPs 0.1266  forced 31  cache 349    247 s
+  ep 175  sigma 0.141  val  84.94  best  86.52 (ep 162)  BitOPs 0.1277  forced 33  cache 374    288 s
+  ep 200  sigma 0.110  val  84.84  best  86.52 (ep 162)  BitOPs 0.1270  forced 34  cache 399    329 s
+  ep 225  sigma 0.085  val  85.64  best  86.52 (ep 162)  BitOPs 0.1280  forced 37  cache 417    360 s
+  ep 250  sigma 0.066  val  85.64  best  86.52 (ep 162)  BitOPs 0.1280  forced 37  cache 425    375 s
+  ep 275  sigma 0.052  val  85.64  best  86.52 (ep 162)  BitOPs 0.1280  forced 37  cache 430    385 s
+  ep 299  sigma 0.041  val  85.64  best  86.52 (ep 162)  BitOPs 0.1280  forced 37  cache 430    386 s
+  best HAQ: 8/8 6/5 5/5 6/3 6/6 5/6 6/6 6/6 5/7  BitOPs 0.1261  val 86.52 (-0.32), test 86.6 (-0.92)
+  greedy  : 8/8 8/4 8/4 4/4 8/4 8/4 4/4 8/4 8/4  BitOPs 0.1281  val 86.34 (-0.5), test 86.26 (-1.26)
+wrote results/haq_*.{csv,md,png,svg}, results/haq/*_episodes.csv, configs/searched/haq_*.json

@@ -1,0 +1,423 @@
+mkdir -p ./gvsoc_work
+Magia is available at https://github.com/pulp-platform/MAGIA.git
+please run "source setup_env.sh" in the magia folder before running this script
+and make sure the risc-v objdump binary is visible on path using "which riscv32-unknown-elf-objdump".
+./gvsoc/install/bin/gvrun --target=magia_v4:n_tiles_x=2,n_tiles_y=2,nb_pulp_cores=8 --param binary=/tmp/magia-split-RoDwdinW/sdk/build/bin/resnet-reduced_fp16_spatz --work-dir ./gvsoc_work --attr magia_v4/spatz_romfile=/tmp/magia-split-RoDwdinW/sdk/build/bin/bootrom/spatz_init.bin --trace-level=trace --trace=kill-module run --trace=tile--cv32-core/insn
+0: -1: [[34m/magia-v4-soc/kill-module/trace     [0m] New slave port (name: clock, port: 0x65152711dbb8)
+0: -1: [[34m/magia-v4-soc/kill-module/trace     [0m] New slave port (name: reset, port: 0x65152711d9c0)
+0: -1: [[34m/magia-v4-soc/kill-module/comp      [0m] New slave port (name: power_supply, port: 0x65152711da68)
+0: -1: [[34m/magia-v4-soc/kill-module/comp      [0m] New slave port (name: voltage, port: 0x65152711db10)
+0: -1: [[34m/magia-v4-soc/kill-module/comp      [0m] New master port (name: irq_done, port: 0x65152711dd58)
+0: -1: [[34m/magia-v4-soc/kill-module/comp      [0m] New slave port (name: input_0, port: 0x651527125350)
+0: -1: [[34m/magia-v4-soc/kill-module/comp      [0m] New slave port (name: input_1, port: 0x651527125430)
+0: -1: [[34m/magia-v4-soc/kill-module/comp      [0m] New slave port (name: input_2, port: 0x651527125510)
+0: -1: [[34m/magia-v4-soc/kill-module/comp      [0m] New slave port (name: input_3, port: 0x6515271255f0)
+0: -1: [[34m/magia-v4-soc/kill-module/comp                                                         [0m] Creating final bindings
+0: 0: [[34m/magia-v4-soc/kill-module/comp                                                         [0m] Reset (active: 1)
+0: 0: [[34m/magia-v4-soc/kill-module/comp                                                         [0m] Reset (active: 0)
+[CV32] Waiting for Spatz to be ready...
+[CV32] Waiting for Spatz to be ready...
+[CV32] Waiting for Spatz to be ready...
+[CV32] Waiting for Spatz to be ready...
+[SPLITIN] tile=0 M=16 N=256 xbytes=6144 wbytes=864 x_dma=391 w_dma=240 bias_bcast=29126
+[SPLITIN] tile=2 M=16 N=256 xbytes=6144 wbytes=864 x_dma=391 w_dma=240 bias_bcast=29126
+[SPLITIN] tile=3 M=16 N=256 xbytes=6144 wbytes=864 x_dma=417 w_dma=183 bias_bcast=29186
+[SPLITIN] tile=1 M=16 N=256 xbytes=6144 wbytes=864 x_dma=417 w_dma=183 bias_bcast=29186
+[SPLIT] tile=0 M=16 K=32 N=256 pack=16531 gemm=2417 bias=2277
+[SPLIT] tile=2 M=16 K=32 N=256 pack=16641 gemm=2393 bias=2277
+[SPLIT] tile=3 M=16 K=32 N=256 pack=16677 gemm=2441 bias=2299
+[SPLIT] tile=1 M=16 K=32 N=256 pack=16865 gemm=2441 bias=2299
+[SPLITIN] tile=2 M=16 N=256 xbytes=32768 wbytes=4608 x_dma=1116 w_dma=1170 bias_bcast=29043
+[SPLITIN] tile=0 M=16 N=256 xbytes=32768 wbytes=4608 x_dma=1132 w_dma=1152 bias_bcast=29043
+[SPLITIN] tile=1 M=16 N=256 xbytes=32768 wbytes=4608 x_dma=2040 w_dma=288 bias_bcast=29107
+[SPLITIN] tile=3 M=16 N=256 xbytes=32768 wbytes=4608 x_dma=2022 w_dma=282 bias_bcast=29107
+[SPLIT] tile=0 M=16 K=144 N=256 pack=72260 gemm=9469 bias=2233
+[SPLIT] tile=2 M=16 K=144 N=256 pack=73188 gemm=9451 bias=2233
+[SPLIT] tile=3 M=16 K=144 N=256 pack=72170 gemm=9455 bias=2245
+[SPLIT] tile=1 M=16 K=144 N=256 pack=73316 gemm=9455 bias=2245
+[SPLITIN] tile=0 M=16 N=256 xbytes=32768 wbytes=4608 x_dma=1116 w_dma=1170 bias_bcast=29043
+[SPLITIN] tile=2 M=16 N=256 xbytes=32768 wbytes=4608 x_dma=1116 w_dma=1170 bias_bcast=29043
+[SPLITIN] tile=1 M=16 N=256 xbytes=32768 wbytes=4608 x_dma=2052 w_dma=282 bias_bcast=29107
+[SPLITIN] tile=3 M=16 N=256 xbytes=32768 wbytes=4608 x_dma=2076 w_dma=288 bias_bcast=29107
+[SPLIT] tile=0 M=16 K=144 N=256 pack=72016 gemm=9437 bias=2233
+[SPLIT] tile=2 M=16 K=144 N=256 pack=72962 gemm=9495 bias=2233
+[SPLIT] tile=3 M=16 K=144 N=256 pack=71838 gemm=9509 bias=2245
+[SPLIT] tile=1 M=16 K=144 N=256 pack=73014 gemm=9509 bias=2245
+[SPLITIN] tile=2 M=32 N=64 xbytes=32768 wbytes=1024 x_dma=1116 w_dma=1056 bias_bcast=15059
+[SPLITIN] tile=0 M=32 N=64 xbytes=32768 wbytes=1024 x_dma=1116 w_dma=1056 bias_bcast=15073
+[SPLITIN] tile=3 M=32 N=64 xbytes=32768 wbytes=1024 x_dma=2088 w_dma=132 bias_bcast=15187
+[SPLITIN] tile=1 M=32 N=64 xbytes=32768 wbytes=1024 x_dma=2124 w_dma=132 bias_bcast=15187
+[SPLIT] tile=2 M=32 K=16 N=64 pack=6428 gemm=831 bias=1309
+[SPLIT] tile=0 M=32 K=16 N=64 pack=6398 gemm=833 bias=1309
+[SPLIT] tile=3 M=32 K=16 N=64 pack=6440 gemm=833 bias=1321
+[SPLIT] tile=1 M=32 K=16 N=64 pack=6482 gemm=833 bias=1327
+[SPLITIN] tile=0 M=32 N=64 xbytes=32768 wbytes=9216 x_dma=1116 w_dma=1314 bias_bcast=15059
+[SPLITIN] tile=2 M=32 N=64 xbytes=32768 wbytes=9216 x_dma=1130 w_dma=1314 bias_bcast=15059
+[SPLITIN] tile=1 M=32 N=64 xbytes=32768 wbytes=9216 x_dma=2046 w_dma=576 bias_bcast=15187
+[SPLITIN] tile=3 M=32 N=64 xbytes=32768 wbytes=9216 x_dma=2106 w_dma=576 bias_bcast=15187
+[SPLIT] tile=0 M=32 K=144 N=64 pack=41552 gemm=4817 bias=1237
+[SPLIT] tile=2 M=32 K=144 N=64 pack=41582 gemm=4817 bias=1237
+[SPLIT] tile=3 M=32 K=144 N=64 pack=40616 gemm=4817 bias=1237
+[SPLIT] tile=1 M=32 K=144 N=64 pack=41600 gemm=4817 bias=1237
+[SPLITIN] tile=0 M=32 N=64 xbytes=16384 wbytes=18432 x_dma=606 w_dma=1086 bias_bcast=15059
+[SPLITIN] tile=2 M=32 N=64 xbytes=16384 wbytes=18432 x_dma=606 w_dma=1086 bias_bcast=15059
+[SPLITIN] tile=1 M=32 N=64 xbytes=16384 wbytes=18432 x_dma=936 w_dma=1152 bias_bcast=15187
+[SPLITIN] tile=3 M=32 N=64 xbytes=16384 wbytes=18432 x_dma=1056 w_dma=1146 bias_bcast=15189
+[SPLIT] tile=0 M=32 K=288 N=64 pack=83202 gemm=9439 bias=1291
+[SPLIT] tile=2 M=32 K=288 N=64 pack=84878 gemm=9425 bias=1291
+[SPLIT] tile=3 M=32 K=288 N=64 pack=83076 gemm=9425 bias=1309
+[SPLIT] tile=1 M=32 K=288 N=64 pack=84924 gemm=9425 bias=1303
+[SPLITIN] tile=2 M=64 N=16 xbytes=16384 wbytes=4096 x_dma=606 w_dma=636 bias_bcast=8598
+[SPLITIN] tile=0 M=64 N=16 xbytes=16384 wbytes=4096 x_dma=606 w_dma=636 bias_bcast=8598
+[SPLITIN] tile=3 M=64 N=16 xbytes=16384 wbytes=4096 x_dma=1044 w_dma=252 bias_bcast=8860
+[SPLITIN] tile=1 M=64 N=16 xbytes=16384 wbytes=4096 x_dma=1086 w_dma=252 bias_bcast=8855
+[SPLIT] tile=2 M=64 K=32 N=16 pack=8990 gemm=707 bias=829
+[SPLIT] tile=0 M=64 K=32 N=16 pack=8990 gemm=707 bias=829
+[SPLIT] tile=3 M=64 K=32 N=16 pack=9026 gemm=707 bias=847
+[SPLIT] tile=1 M=64 K=32 N=16 pack=9026 gemm=707 bias=847
+[SPLITIN] tile=0 M=64 N=16 xbytes=16384 wbytes=36864 x_dma=606 w_dma=1662 bias_bcast=8597
+[SPLITIN] tile=2 M=64 N=16 xbytes=16384 wbytes=36864 x_dma=606 w_dma=1662 bias_bcast=8600
+[SPLITIN] tile=1 M=64 N=16 xbytes=16384 wbytes=36864 x_dma=1050 w_dma=2298 bias_bcast=8860
+[SPLITIN] tile=3 M=64 N=16 xbytes=16384 wbytes=36864 x_dma=1074 w_dma=2304 bias_bcast=8859
+[SPLIT] tile=0 M=64 K=288 N=16 pack=55874 gemm=4805 bias=769
+[SPLIT] tile=2 M=64 K=288 N=16 pack=55874 gemm=4805 bias=769
+[SPLIT] tile=3 M=64 K=288 N=16 pack=54152 gemm=4805 bias=769
+[SPLIT] tile=1 M=64 K=288 N=16 pack=55880 gemm=4805 bias=769
+[SPLITIN] tile=2 M=64 N=16 xbytes=8192 wbytes=73728 x_dma=348 w_dma=4506 bias_bcast=8600
+[SPLITIN] tile=0 M=64 N=16 xbytes=8192 wbytes=73728 x_dma=348 w_dma=4506 bias_bcast=8600
+[SPLITIN] tile=1 M=64 N=16 xbytes=8192 wbytes=73728 x_dma=522 w_dma=4602 bias_bcast=8859
+[SPLITIN] tile=3 M=64 N=16 xbytes=8192 wbytes=73728 x_dma=552 w_dma=4608 bias_bcast=8859
+[SPLIT] tile=0 M=64 K=576 N=16 pack=109982 gemm=9413 bias=817
+[SPLIT] tile=3 M=64 K=576 N=16 pack=110012 gemm=9413 bias=829
+[SPLIT] tile=2 M=64 K=576 N=16 pack=113312 gemm=9413 bias=817
+[SPLIT] tile=1 M=64 K=576 N=16 pack=113342 gemm=9413 bias=829
+[PROF] ### Profiling for Layer 0 (/model_1/conv2d_1) ###
+[PROF] hid=0 layer_idx=0 node_idx=0 node=model_1/conv2d_1/BiasAdd op=Conv node_cycles=70422 alloc=1150 in=37742 cmp=27181 out=599 snc=2945
+[PROF] hid=1 layer_idx=0 node_idx=0 node=model_1/conv2d_1/BiasAdd op=Conv node_cycles=70467 alloc=1283 in=39130 cmp=28407 out=658 snc=73
+[PROF] hid=2 layer_idx=0 node_idx=0 node=model_1/conv2d_1/BiasAdd op=Conv node_cycles=70432 alloc=1162 in=37813 cmp=27292 out=603 snc=2741
+[PROF] hid=3 layer_idx=0 node_idx=0 node=model_1/conv2d_1/BiasAdd op=Conv node_cycles=70424 alloc=1269 in=39084 cmp=28206 out=664 snc=285
+[PROF] Layer 0 recap:
+[PROF] hid=0 layer_idx=0 layer_cycles=70422 alloc=1150 in=37742 cmp=27181 out=599 snc=2945
+[PROF] hid=1 layer_idx=0 layer_cycles=70467 alloc=1283 in=39130 cmp=28407 out=658 snc=73
+[PROF] hid=2 layer_idx=0 layer_cycles=70432 alloc=1162 in=37813 cmp=27292 out=603 snc=2741
+[PROF] hid=3 layer_idx=0 layer_cycles=70424 alloc=1269 in=39084 cmp=28206 out=664 snc=285
+[PROF] ### Profiling for Layer 1 (/model_1_conv2d_1_BiasAdd_bn) ###
+[PROF] hid=0 layer_idx=1 node_idx=1 node=model_1_conv2d_1_BiasAdd_bn op=BatchNormalization node_cycles=7555 alloc=592 in=986 cmp=4785 out=474 snc=293
+[PROF] hid=1 layer_idx=1 node_idx=1 node=model_1_conv2d_1_BiasAdd_bn op=BatchNormalization node_cycles=7564 alloc=630 in=995 cmp=4828 out=524 snc=73
+[PROF] hid=2 layer_idx=1 node_idx=1 node=model_1_conv2d_1_BiasAdd_bn op=BatchNormalization node_cycles=7567 alloc=576 in=976 cmp=4797 out=460 snc=335
+[PROF] hid=3 layer_idx=1 node_idx=1 node=model_1_conv2d_1_BiasAdd_bn op=BatchNormalization node_cycles=7572 alloc=644 in=999 cmp=4831 out=518 snc=75
+[PROF] Layer 1 recap:
+[PROF] hid=0 layer_idx=1 layer_cycles=7555 alloc=592 in=986 cmp=4785 out=474 snc=293
+[PROF] hid=1 layer_idx=1 layer_cycles=7564 alloc=630 in=995 cmp=4828 out=524 snc=73
+[PROF] hid=2 layer_idx=1 layer_cycles=7567 alloc=576 in=976 cmp=4797 out=460 snc=335
+[PROF] hid=3 layer_idx=1 layer_cycles=7572 alloc=644 in=999 cmp=4831 out=518 snc=75
+[PROF] ### Profiling for Layer 2 (/model_1/activation_1) ###
+[PROF] hid=0 layer_idx=2 node_idx=2 node=model_1/activation_1/Relu op=Relu node_cycles=3244 alloc=233 in=403 cmp=1525 out=381 snc=353
+[PROF] hid=1 layer_idx=2 node_idx=2 node=model_1/activation_1/Relu op=Relu node_cycles=3218 alloc=268 in=535 cmp=1547 out=389 snc=73
+[PROF] hid=2 layer_idx=2 node_idx=2 node=model_1/activation_1/Relu op=Relu node_cycles=3242 alloc=233 in=408 cmp=1525 out=381 snc=341
+[PROF] hid=3 layer_idx=2 node_idx=2 node=model_1/activation_1/Relu op=Relu node_cycles=3267 alloc=267 in=577 cmp=1547 out=389 snc=73
+[PROF] Layer 2 recap:
+[PROF] hid=0 layer_idx=2 layer_cycles=3244 alloc=233 in=403 cmp=1525 out=381 snc=353
+[PROF] hid=1 layer_idx=2 layer_cycles=3218 alloc=268 in=535 cmp=1547 out=389 snc=73
+[PROF] hid=2 layer_idx=2 layer_cycles=3242 alloc=233 in=408 cmp=1525 out=381 snc=341
+[PROF] hid=3 layer_idx=2 layer_cycles=3267 alloc=267 in=577 cmp=1547 out=389 snc=73
+[PROF] ### Profiling for Layer 3 (/model_1/conv2d_1_2) ###
+[PROF] hid=0 layer_idx=3 node_idx=3 node=model_1/conv2d_1_2/BiasAdd op=Conv node_cycles=133744 alloc=617 in=39235 cmp=89966 out=417 snc=3023
+[PROF] hid=1 layer_idx=3 node_idx=3 node=model_1/conv2d_1_2/BiasAdd op=Conv node_cycles=133745 alloc=651 in=40236 cmp=91821 out=423 snc=73
+[PROF] hid=2 layer_idx=3 node_idx=3 node=model_1/conv2d_1_2/BiasAdd op=Conv node_cycles=133744 alloc=622 in=39154 cmp=90893 out=417 snc=2189
+[PROF] hid=3 layer_idx=3 node_idx=3 node=model_1/conv2d_1_2/BiasAdd op=Conv node_cycles=133714 alloc=648 in=40231 cmp=90671 out=429 snc=1206
+[PROF] Layer 3 recap:
+[PROF] hid=0 layer_idx=3 layer_cycles=133744 alloc=617 in=39235 cmp=89966 out=417 snc=3023
+[PROF] hid=1 layer_idx=3 layer_cycles=133745 alloc=651 in=40236 cmp=91821 out=423 snc=73
+[PROF] hid=2 layer_idx=3 layer_cycles=133744 alloc=622 in=39154 cmp=90893 out=417 snc=2189
+[PROF] hid=3 layer_idx=3 layer_cycles=133714 alloc=648 in=40231 cmp=90671 out=429 snc=1206
+[PROF] ### Profiling for Layer 4 (/model_1_conv2d_1_2_BiasAdd_bn) ###
+[PROF] hid=0 layer_idx=4 node_idx=4 node=model_1_conv2d_1_2_BiasAdd_bn op=BatchNormalization node_cycles=6928 alloc=373 in=941 cmp=4671 out=566 snc=69
+[PROF] hid=1 layer_idx=4 node_idx=4 node=model_1_conv2d_1_2_BiasAdd_bn op=BatchNormalization node_cycles=6876 alloc=317 in=877 cmp=4683 out=482 snc=177
+[PROF] hid=2 layer_idx=4 node_idx=4 node=model_1_conv2d_1_2_BiasAdd_bn op=BatchNormalization node_cycles=6895 alloc=317 in=857 cmp=4671 out=362 snc=395
+[PROF] hid=3 layer_idx=4 node_idx=4 node=model_1_conv2d_1_2_BiasAdd_bn op=BatchNormalization node_cycles=6895 alloc=317 in=907 cmp=4695 out=494 snc=135
+[PROF] Layer 4 recap:
+[PROF] hid=0 layer_idx=4 layer_cycles=6928 alloc=373 in=941 cmp=4671 out=566 snc=69
+[PROF] hid=1 layer_idx=4 layer_cycles=6876 alloc=317 in=877 cmp=4683 out=482 snc=177
+[PROF] hid=2 layer_idx=4 layer_cycles=6895 alloc=317 in=857 cmp=4671 out=362 snc=395
+[PROF] hid=3 layer_idx=4 layer_cycles=6895 alloc=317 in=907 cmp=4695 out=494 snc=135
+[PROF] ### Profiling for Layer 5 (/model_1/activation_1_2) ###
+[PROF] hid=0 layer_idx=5 node_idx=5 node=model_1/activation_1_2/Relu op=Relu node_cycles=3016 alloc=135 in=475 cmp=1487 out=367 snc=299
+[PROF] hid=1 layer_idx=5 node_idx=5 node=model_1/activation_1_2/Relu op=Relu node_cycles=3090 alloc=135 in=619 cmp=1493 out=479 snc=73
+[PROF] hid=2 layer_idx=5 node_idx=5 node=model_1/activation_1_2/Relu op=Relu node_cycles=3055 alloc=135 in=361 cmp=1487 out=353 snc=467
+[PROF] hid=3 layer_idx=5 node_idx=5 node=model_1/activation_1_2/Relu op=Relu node_cycles=3055 alloc=135 in=571 cmp=1493 out=353 snc=207
+[PROF] Layer 5 recap:
+[PROF] hid=0 layer_idx=5 layer_cycles=3016 alloc=135 in=475 cmp=1487 out=367 snc=299
+[PROF] hid=1 layer_idx=5 layer_cycles=3090 alloc=135 in=619 cmp=1493 out=479 snc=73
+[PROF] hid=2 layer_idx=5 layer_cycles=3055 alloc=135 in=361 cmp=1487 out=353 snc=467
+[PROF] hid=3 layer_idx=5 layer_cycles=3055 alloc=135 in=571 cmp=1493 out=353 snc=207
+[PROF] ### Profiling for Layer 6 (/model_1/conv2d_2_1) ###
+[PROF] hid=0 layer_idx=6 node_idx=6 node=model_1/conv2d_2_1/BiasAdd op=Conv node_cycles=133487 alloc=486 in=39154 cmp=89694 out=431 snc=3257
+[PROF] hid=1 layer_idx=6 node_idx=6 node=model_1/conv2d_2_1/BiasAdd op=Conv node_cycles=133464 alloc=486 in=40321 cmp=91586 out=495 snc=91
+[PROF] hid=2 layer_idx=6 node_idx=6 node=model_1/conv2d_2_1/BiasAdd op=Conv node_cycles=133477 alloc=486 in=39209 cmp=90715 out=476 snc=2161
+[PROF] hid=3 layer_idx=6 node_idx=6 node=model_1/conv2d_2_1/BiasAdd op=Conv node_cycles=133478 alloc=486 in=40355 cmp=90403 out=501 snc=1245
+[PROF] Layer 6 recap:
+[PROF] hid=0 layer_idx=6 layer_cycles=133487 alloc=486 in=39154 cmp=89694 out=431 snc=3257
+[PROF] hid=1 layer_idx=6 layer_cycles=133464 alloc=486 in=40321 cmp=91586 out=495 snc=91
+[PROF] hid=2 layer_idx=6 layer_cycles=133477 alloc=486 in=39209 cmp=90715 out=476 snc=2161
+[PROF] hid=3 layer_idx=6 layer_cycles=133478 alloc=486 in=40355 cmp=90403 out=501 snc=1245
+[PROF] ### Profiling for Layer 7 (/model_1_conv2d_2_1_BiasAdd_bn) ###
+[PROF] hid=0 layer_idx=7 node_idx=7 node=model_1_conv2d_2_1_BiasAdd_bn op=BatchNormalization node_cycles=6769 alloc=317 in=857 cmp=4623 out=476 snc=185
+[PROF] hid=1 layer_idx=7 node_idx=7 node=model_1_conv2d_2_1_BiasAdd_bn op=BatchNormalization node_cycles=6798 alloc=317 in=907 cmp=4623 out=518 snc=73
+[PROF] hid=2 layer_idx=7 node_idx=7 node=model_1_conv2d_2_1_BiasAdd_bn op=BatchNormalization node_cycles=6774 alloc=317 in=857 cmp=4623 out=476 snc=191
+[PROF] hid=3 layer_idx=7 node_idx=7 node=model_1_conv2d_2_1_BiasAdd_bn op=BatchNormalization node_cycles=6797 alloc=317 in=907 cmp=4623 out=518 snc=73
+[PROF] Layer 7 recap:
+[PROF] hid=0 layer_idx=7 layer_cycles=6769 alloc=317 in=857 cmp=4623 out=476 snc=185
+[PROF] hid=1 layer_idx=7 layer_cycles=6798 alloc=317 in=907 cmp=4623 out=518 snc=73
+[PROF] hid=2 layer_idx=7 layer_cycles=6774 alloc=317 in=857 cmp=4623 out=476 snc=191
+[PROF] hid=3 layer_idx=7 layer_cycles=6797 alloc=317 in=907 cmp=4623 out=518 snc=73
+[PROF] ### Profiling for Layer 8 (/model_1/add_1) ###
+[PROF] hid=0 layer_idx=8 node_idx=8 node=model_1/add_1/Add op=Add node_cycles=4410 alloc=338 in=913 cmp=2089 out=381 snc=365
+[PROF] hid=1 layer_idx=8 node_idx=8 node=model_1/add_1/Add op=Add node_cycles=4379 alloc=331 in=1106 cmp=2111 out=389 snc=73
+[PROF] hid=2 layer_idx=8 node_idx=8 node=model_1/add_1/Add op=Add node_cycles=4406 alloc=295 in=911 cmp=2089 out=377 snc=419
+[PROF] hid=3 layer_idx=8 node_idx=8 node=model_1/add_1/Add op=Add node_cycles=4381 alloc=331 in=1057 cmp=2111 out=389 snc=117
+[PROF] Layer 8 recap:
+[PROF] hid=0 layer_idx=8 layer_cycles=4410 alloc=338 in=913 cmp=2089 out=381 snc=365
+[PROF] hid=1 layer_idx=8 layer_cycles=4379 alloc=331 in=1106 cmp=2111 out=389 snc=73
+[PROF] hid=2 layer_idx=8 layer_cycles=4406 alloc=295 in=911 cmp=2089 out=377 snc=419
+[PROF] hid=3 layer_idx=8 layer_cycles=4381 alloc=331 in=1057 cmp=2111 out=389 snc=117
+[PROF] ### Profiling for Layer 9 (/model_1/activation_2_1) ###
+[PROF] hid=0 layer_idx=9 node_idx=9 node=model_1/activation_2_1/Relu op=Relu node_cycles=2931 alloc=135 in=361 cmp=1481 out=353 snc=365
+[PROF] hid=1 layer_idx=9 node_idx=9 node=model_1/activation_2_1/Relu op=Relu node_cycles=2926 alloc=153 in=511 cmp=1493 out=353 snc=99
+[PROF] hid=2 layer_idx=9 node_idx=9 node=model_1/activation_2_1/Relu op=Relu node_cycles=2944 alloc=151 in=361 cmp=1481 out=353 snc=323
+[PROF] hid=3 layer_idx=9 node_idx=9 node=model_1/activation_2_1/Relu op=Relu node_cycles=2950 alloc=153 in=565 cmp=1493 out=353 snc=73
+[PROF] Layer 9 recap:
+[PROF] hid=0 layer_idx=9 layer_cycles=2931 alloc=135 in=361 cmp=1481 out=353 snc=365
+[PROF] hid=1 layer_idx=9 layer_cycles=2926 alloc=153 in=511 cmp=1493 out=353 snc=99
+[PROF] hid=2 layer_idx=9 layer_cycles=2944 alloc=151 in=361 cmp=1481 out=353 snc=323
+[PROF] hid=3 layer_idx=9 layer_cycles=2950 alloc=153 in=565 cmp=1493 out=353 snc=73
+[PROF] ### Profiling for Layer 10 (/model_1/conv2d_5_1) ###
+[PROF] hid=0 layer_idx=10 node_idx=10 node=model_1/conv2d_5_1/BiasAdd op=Conv node_cycles=42591 alloc=508 in=25034 cmp=14187 out=309 snc=2087
+[PROF] hid=1 layer_idx=10 node_idx=10 node=model_1/conv2d_5_1/BiasAdd op=Conv node_cycles=42625 alloc=512 in=26175 cmp=15073 out=315 snc=73
+[PROF] hid=2 layer_idx=10 node_idx=10 node=model_1/conv2d_5_1/BiasAdd op=Conv node_cycles=42587 alloc=508 in=24996 cmp=14209 out=309 snc=2129
+[PROF] hid=3 layer_idx=10 node_idx=10 node=model_1/conv2d_5_1/BiasAdd op=Conv node_cycles=42582 alloc=512 in=26147 cmp=15030 out=309 snc=105
+[PROF] Layer 10 recap:
+[PROF] hid=0 layer_idx=10 layer_cycles=42591 alloc=508 in=25034 cmp=14187 out=309 snc=2087
+[PROF] hid=1 layer_idx=10 layer_cycles=42625 alloc=512 in=26175 cmp=15073 out=315 snc=73
+[PROF] hid=2 layer_idx=10 layer_cycles=42587 alloc=508 in=24996 cmp=14209 out=309 snc=2129
+[PROF] hid=3 layer_idx=10 layer_cycles=42582 alloc=512 in=26147 cmp=15030 out=309 snc=105
+[PROF] ### Profiling for Layer 11 (/model_1/conv2d_3_1) ###
+[PROF] hid=0 layer_idx=11 node_idx=11 node=model_1/conv2d_3_1/BiasAdd op=Conv node_cycles=82277 alloc=486 in=25224 cmp=53527 out=309 snc=2297
+[PROF] hid=1 layer_idx=11 node_idx=11 node=model_1/conv2d_3_1/BiasAdd op=Conv node_cycles=82276 alloc=486 in=26520 cmp=54373 out=315 snc=73
+[PROF] hid=2 layer_idx=11 node_idx=11 node=model_1/conv2d_3_1/BiasAdd op=Conv node_cycles=82289 alloc=486 in=25241 cmp=53562 out=309 snc=2225
+[PROF] hid=3 layer_idx=11 node_idx=11 node=model_1/conv2d_3_1/BiasAdd op=Conv node_cycles=82268 alloc=486 in=26580 cmp=53412 out=309 snc=981
+[PROF] Layer 11 recap:
+[PROF] hid=0 layer_idx=11 layer_cycles=82277 alloc=486 in=25224 cmp=53527 out=309 snc=2297
+[PROF] hid=1 layer_idx=11 layer_cycles=82276 alloc=486 in=26520 cmp=54373 out=315 snc=73
+[PROF] hid=2 layer_idx=11 layer_cycles=82289 alloc=486 in=25241 cmp=53562 out=309 snc=2225
+[PROF] hid=3 layer_idx=11 layer_cycles=82268 alloc=486 in=26580 cmp=53412 out=309 snc=981
+[PROF] ### Profiling for Layer 12 (/model_1_conv2d_3_1_BiasAdd_bn) ###
+[PROF] hid=0 layer_idx=12 node_idx=12 node=model_1_conv2d_3_1_BiasAdd_bn op=BatchNormalization node_cycles=4440 alloc=317 in=661 cmp=2637 out=230 snc=270
+[PROF] hid=1 layer_idx=12 node_idx=12 node=model_1_conv2d_3_1_BiasAdd_bn op=BatchNormalization node_cycles=4390 alloc=335 in=577 cmp=2643 out=284 snc=78
+[PROF] hid=2 layer_idx=12 node_idx=12 node=model_1_conv2d_3_1_BiasAdd_bn op=BatchNormalization node_cycles=4415 alloc=331 in=609 cmp=2637 out=244 snc=186
+[PROF] hid=3 layer_idx=12 node_idx=12 node=model_1_conv2d_3_1_BiasAdd_bn op=BatchNormalization node_cycles=4441 alloc=335 in=661 cmp=2643 out=278 snc=52
+[PROF] Layer 12 recap:
+[PROF] hid=0 layer_idx=12 layer_cycles=4440 alloc=317 in=661 cmp=2637 out=230 snc=270
+[PROF] hid=1 layer_idx=12 layer_cycles=4390 alloc=335 in=577 cmp=2643 out=284 snc=78
+[PROF] hid=2 layer_idx=12 layer_cycles=4415 alloc=331 in=609 cmp=2637 out=244 snc=186
+[PROF] hid=3 layer_idx=12 layer_cycles=4441 alloc=335 in=661 cmp=2643 out=278 snc=52
+[PROF] ### Profiling for Layer 13 (/model_1/activation_3_1) ###
+[PROF] hid=0 layer_idx=13 node_idx=13 node=model_1/activation_3_1/Relu op=Relu node_cycles=1862 alloc=149 in=229 cmp=815 out=235 snc=174
+[PROF] hid=1 layer_idx=13 node_idx=13 node=model_1/activation_3_1/Relu op=Relu node_cycles=1884 alloc=135 in=349 cmp=821 out=233 snc=52
+[PROF] hid=2 layer_idx=13 node_idx=13 node=model_1/activation_3_1/Relu op=Relu node_cycles=1868 alloc=135 in=229 cmp=815 out=221 snc=216
+[PROF] hid=3 layer_idx=13 node_idx=13 node=model_1/activation_3_1/Relu op=Relu node_cycles=1866 alloc=135 in=313 cmp=821 out=227 snc=72
+[PROF] Layer 13 recap:
+[PROF] hid=0 layer_idx=13 layer_cycles=1862 alloc=149 in=229 cmp=815 out=235 snc=174
+[PROF] hid=1 layer_idx=13 layer_cycles=1884 alloc=135 in=349 cmp=821 out=233 snc=52
+[PROF] hid=2 layer_idx=13 layer_cycles=1868 alloc=135 in=229 cmp=815 out=221 snc=216
+[PROF] hid=3 layer_idx=13 layer_cycles=1866 alloc=135 in=313 cmp=821 out=227 snc=72
+[PROF] ### Profiling for Layer 14 (/model_1/conv2d_4_1) ###
+[PROF] hid=0 layer_idx=14 node_idx=14 node=model_1/conv2d_4_1/BiasAdd op=Conv node_cycles=129962 alloc=486 in=24543 cmp=99853 out=309 snc=4308
+[PROF] hid=1 layer_idx=14 node_idx=14 node=model_1/conv2d_4_1/BiasAdd op=Conv node_cycles=129962 alloc=486 in=26068 cmp=102380 out=315 snc=52
+[PROF] hid=2 layer_idx=14 node_idx=14 node=model_1/conv2d_4_1/BiasAdd op=Conv node_cycles=129965 alloc=486 in=24478 cmp=101552 out=309 snc=2538
+[PROF] hid=3 layer_idx=14 node_idx=14 node=model_1/conv2d_4_1/BiasAdd op=Conv node_cycles=129962 alloc=486 in=26303 cmp=100555 out=309 snc=1638
+[PROF] Layer 14 recap:
+[PROF] hid=0 layer_idx=14 layer_cycles=129962 alloc=486 in=24543 cmp=99853 out=309 snc=4308
+[PROF] hid=1 layer_idx=14 layer_cycles=129962 alloc=486 in=26068 cmp=102380 out=315 snc=52
+[PROF] hid=2 layer_idx=14 layer_cycles=129965 alloc=486 in=24478 cmp=101552 out=309 snc=2538
+[PROF] hid=3 layer_idx=14 layer_cycles=129962 alloc=486 in=26303 cmp=100555 out=309 snc=1638
+[PROF] ### Profiling for Layer 15 (/model_1_conv2d_4_1_BiasAdd_bn) ###
+[PROF] hid=0 layer_idx=15 node_idx=15 node=model_1_conv2d_4_1_BiasAdd_bn op=BatchNormalization node_cycles=4252 alloc=317 in=607 cmp=2607 out=230 snc=197
+[PROF] hid=1 layer_idx=15 node_idx=15 node=model_1_conv2d_4_1_BiasAdd_bn op=BatchNormalization node_cycles=4252 alloc=317 in=649 cmp=2641 out=236 snc=73
+[PROF] hid=2 layer_idx=15 node_idx=15 node=model_1_conv2d_4_1_BiasAdd_bn op=BatchNormalization node_cycles=4253 alloc=317 in=607 cmp=2633 out=230 snc=173
+[PROF] hid=3 layer_idx=15 node_idx=15 node=model_1_conv2d_4_1_BiasAdd_bn op=BatchNormalization node_cycles=4283 alloc=317 in=655 cmp=2648 out=248 snc=73
+[PROF] Layer 15 recap:
+[PROF] hid=0 layer_idx=15 layer_cycles=4252 alloc=317 in=607 cmp=2607 out=230 snc=197
+[PROF] hid=1 layer_idx=15 layer_cycles=4252 alloc=317 in=649 cmp=2641 out=236 snc=73
+[PROF] hid=2 layer_idx=15 layer_cycles=4253 alloc=317 in=607 cmp=2633 out=230 snc=173
+[PROF] hid=3 layer_idx=15 layer_cycles=4283 alloc=317 in=655 cmp=2648 out=248 snc=73
+[PROF] ### Profiling for Layer 16 (/model_1/add_1_2) ###
+[PROF] hid=0 layer_idx=16 node_idx=16 node=model_1/add_1_2/Add op=Add node_cycles=2498 alloc=225 in=487 cmp=1085 out=221 snc=185
+[PROF] hid=1 layer_idx=16 node_idx=16 node=model_1/add_1_2/Add op=Add node_cycles=2531 alloc=169 in=649 cmp=1097 out=227 snc=73
+[PROF] hid=2 layer_idx=16 node_idx=16 node=model_1/add_1_2/Add op=Add node_cycles=2499 alloc=169 in=515 cmp=1085 out=221 snc=239
+[PROF] hid=3 layer_idx=16 node_idx=16 node=model_1/add_1_2/Add op=Add node_cycles=2472 alloc=169 in=571 cmp=1097 out=227 snc=93
+[PROF] Layer 16 recap:
+[PROF] hid=0 layer_idx=16 layer_cycles=2498 alloc=225 in=487 cmp=1085 out=221 snc=185
+[PROF] hid=1 layer_idx=16 layer_cycles=2531 alloc=169 in=649 cmp=1097 out=227 snc=73
+[PROF] hid=2 layer_idx=16 layer_cycles=2499 alloc=169 in=515 cmp=1085 out=221 snc=239
+[PROF] hid=3 layer_idx=16 layer_cycles=2472 alloc=169 in=571 cmp=1097 out=227 snc=93
+[PROF] ### Profiling for Layer 17 (/model_1/activation_4_1) ###
+[PROF] hid=0 layer_idx=17 node_idx=17 node=model_1/activation_4_1/Relu op=Relu node_cycles=1896 alloc=135 in=229 cmp=809 out=221 snc=251
+[PROF] hid=1 layer_idx=17 node_idx=17 node=model_1/activation_4_1/Relu op=Relu node_cycles=1868 alloc=153 in=265 cmp=857 out=227 snc=73
+[PROF] hid=2 layer_idx=17 node_idx=17 node=model_1/activation_4_1/Relu op=Relu node_cycles=1896 alloc=149 in=229 cmp=837 out=221 snc=209
+[PROF] hid=3 layer_idx=17 node_idx=17 node=model_1/activation_4_1/Relu op=Relu node_cycles=1926 alloc=153 in=313 cmp=868 out=227 snc=73
+[PROF] Layer 17 recap:
+[PROF] hid=0 layer_idx=17 layer_cycles=1896 alloc=135 in=229 cmp=809 out=221 snc=251
+[PROF] hid=1 layer_idx=17 layer_cycles=1868 alloc=153 in=265 cmp=857 out=227 snc=73
+[PROF] hid=2 layer_idx=17 layer_cycles=1896 alloc=149 in=229 cmp=837 out=221 snc=209
+[PROF] hid=3 layer_idx=17 layer_cycles=1926 alloc=153 in=313 cmp=868 out=227 snc=73
+[PROF] ### Profiling for Layer 18 (/model_1/conv2d_8_1) ###
+[PROF] hid=0 layer_idx=18 node_idx=18 node=model_1/conv2d_8_1/BiasAdd op=Conv node_cycles=37100 alloc=494 in=17307 cmp=16066 out=273 snc=2526
+[PROF] hid=1 layer_idx=18 node_idx=18 node=model_1/conv2d_8_1/BiasAdd op=Conv node_cycles=37106 alloc=494 in=18829 cmp=16887 out=351 snc=74
+[PROF] hid=2 layer_idx=18 node_idx=18 node=model_1/conv2d_8_1/BiasAdd op=Conv node_cycles=37114 alloc=494 in=17287 cmp=16066 out=329 snc=2503
+[PROF] hid=3 layer_idx=18 node_idx=18 node=model_1/conv2d_8_1/BiasAdd op=Conv node_cycles=37064 alloc=494 in=18781 cmp=16887 out=351 snc=82
+[PROF] Layer 18 recap:
+[PROF] hid=0 layer_idx=18 layer_cycles=37100 alloc=494 in=17307 cmp=16066 out=273 snc=2526
+[PROF] hid=1 layer_idx=18 layer_cycles=37106 alloc=494 in=18829 cmp=16887 out=351 snc=74
+[PROF] hid=2 layer_idx=18 layer_cycles=37114 alloc=494 in=17287 cmp=16066 out=329 snc=2503
+[PROF] hid=3 layer_idx=18 layer_cycles=37064 alloc=494 in=18781 cmp=16887 out=351 snc=82
+[PROF] ### Profiling for Layer 19 (/model_1/conv2d_6_1) ###
+[PROF] hid=0 layer_idx=19 node_idx=19 node=model_1/conv2d_6_1/BiasAdd op=Conv node_cycles=90416 alloc=486 in=18498 cmp=67261 out=273 snc=3467
+[PROF] hid=1 layer_idx=19 node_idx=19 node=model_1/conv2d_6_1/BiasAdd op=Conv node_cycles=90408 alloc=486 in=21019 cmp=68055 out=279 snc=91
+[PROF] hid=2 layer_idx=19 node_idx=19 node=model_1/conv2d_6_1/BiasAdd op=Conv node_cycles=90398 alloc=486 in=18516 cmp=67263 out=273 snc=3433
+[PROF] hid=3 layer_idx=19 node_idx=19 node=model_1/conv2d_6_1/BiasAdd op=Conv node_cycles=90415 alloc=486 in=21065 cmp=66327 out=279 snc=1778
+[PROF] Layer 19 recap:
+[PROF] hid=0 layer_idx=19 layer_cycles=90416 alloc=486 in=18498 cmp=67261 out=273 snc=3467
+[PROF] hid=1 layer_idx=19 layer_cycles=90408 alloc=486 in=21019 cmp=68055 out=279 snc=91
+[PROF] hid=2 layer_idx=19 layer_cycles=90398 alloc=486 in=18516 cmp=67263 out=273 snc=3433
+[PROF] hid=3 layer_idx=19 layer_cycles=90415 alloc=486 in=21065 cmp=66327 out=279 snc=1778
+[PROF] ### Profiling for Layer 20 (/model_1_conv2d_6_1_BiasAdd_bn) ###
+[PROF] hid=0 layer_idx=20 node_idx=20 node=model_1_conv2d_6_1_BiasAdd_bn op=BatchNormalization node_cycles=3324 alloc=317 in=511 cmp=1893 out=164 snc=143
+[PROF] hid=1 layer_idx=20 node_idx=20 node=model_1_conv2d_6_1_BiasAdd_bn op=BatchNormalization node_cycles=3321 alloc=317 in=541 cmp=1899 out=170 snc=73
+[PROF] hid=2 layer_idx=20 node_idx=20 node=model_1_conv2d_6_1_BiasAdd_bn op=BatchNormalization node_cycles=3321 alloc=317 in=511 cmp=1893 out=164 snc=155
+[PROF] hid=3 layer_idx=20 node_idx=20 node=model_1_conv2d_6_1_BiasAdd_bn op=BatchNormalization node_cycles=3325 alloc=317 in=541 cmp=1899 out=170 snc=75
+[PROF] Layer 20 recap:
+[PROF] hid=0 layer_idx=20 layer_cycles=3324 alloc=317 in=511 cmp=1893 out=164 snc=143
+[PROF] hid=1 layer_idx=20 layer_cycles=3321 alloc=317 in=541 cmp=1899 out=170 snc=73
+[PROF] hid=2 layer_idx=20 layer_cycles=3321 alloc=317 in=511 cmp=1893 out=164 snc=155
+[PROF] hid=3 layer_idx=20 layer_cycles=3325 alloc=317 in=541 cmp=1899 out=170 snc=75
+[PROF] ### Profiling for Layer 21 (/model_1/activation_5_1) ###
+[PROF] hid=0 layer_idx=21 node_idx=21 node=model_1/activation_5_1/Relu op=Relu node_cycles=1311 alloc=135 in=169 cmp=479 out=155 snc=137
+[PROF] hid=1 layer_idx=21 node_idx=21 node=model_1/activation_5_1/Relu op=Relu node_cycles=1314 alloc=135 in=187 cmp=485 out=161 snc=73
+[PROF] hid=2 layer_idx=21 node_idx=21 node=model_1/activation_5_1/Relu op=Relu node_cycles=1318 alloc=135 in=169 cmp=479 out=155 snc=144
+[PROF] hid=3 layer_idx=21 node_idx=21 node=model_1/activation_5_1/Relu op=Relu node_cycles=1315 alloc=135 in=187 cmp=485 out=161 snc=73
+[PROF] Layer 21 recap:
+[PROF] hid=0 layer_idx=21 layer_cycles=1311 alloc=135 in=169 cmp=479 out=155 snc=137
+[PROF] hid=1 layer_idx=21 layer_cycles=1314 alloc=135 in=187 cmp=485 out=161 snc=73
+[PROF] hid=2 layer_idx=21 layer_cycles=1318 alloc=135 in=169 cmp=479 out=155 snc=144
+[PROF] hid=3 layer_idx=21 layer_cycles=1315 alloc=135 in=187 cmp=485 out=161 snc=73
+[PROF] ### Profiling for Layer 22 (/model_1/conv2d_7_1) ###
+[PROF] hid=0 layer_idx=22 node_idx=22 node=model_1/conv2d_7_1/BiasAdd op=Conv node_cycles=154247 alloc=486 in=21032 cmp=126118 out=273 snc=5909
+[PROF] hid=1 layer_idx=22 node_idx=22 node=model_1/conv2d_7_1/BiasAdd op=Conv node_cycles=154272 alloc=504 in=22585 cmp=130276 out=351 snc=73
+[PROF] hid=2 layer_idx=22 node_idx=22 node=model_1/conv2d_7_1/BiasAdd op=Conv node_cycles=154253 alloc=500 in=20992 cmp=129462 out=329 snc=2537
+[PROF] hid=3 layer_idx=22 node_idx=22 node=model_1/conv2d_7_1/BiasAdd op=Conv node_cycles=154252 alloc=504 in=22626 cmp=126971 out=353 snc=3315
+[PROF] Layer 22 recap:
+[PROF] hid=0 layer_idx=22 layer_cycles=154247 alloc=486 in=21032 cmp=126118 out=273 snc=5909
+[PROF] hid=1 layer_idx=22 layer_cycles=154272 alloc=504 in=22585 cmp=130276 out=351 snc=73
+[PROF] hid=2 layer_idx=22 layer_cycles=154253 alloc=500 in=20992 cmp=129462 out=329 snc=2537
+[PROF] hid=3 layer_idx=22 layer_cycles=154252 alloc=504 in=22626 cmp=126971 out=353 snc=3315
+[PROF] ### Profiling for Layer 23 (/model_1_conv2d_7_1_BiasAdd_bn) ###
+[PROF] hid=0 layer_idx=23 node_idx=23 node=model_1_conv2d_7_1_BiasAdd_bn op=BatchNormalization node_cycles=3314 alloc=317 in=511 cmp=1863 out=164 snc=144
+[PROF] hid=1 layer_idx=23 node_idx=23 node=model_1_conv2d_7_1_BiasAdd_bn op=BatchNormalization node_cycles=3286 alloc=317 in=523 cmp=1863 out=170 snc=52
+[PROF] hid=2 layer_idx=23 node_idx=23 node=model_1_conv2d_7_1_BiasAdd_bn op=BatchNormalization node_cycles=3303 alloc=317 in=509 cmp=1863 out=164 snc=138
+[PROF] hid=3 layer_idx=23 node_idx=23 node=model_1_conv2d_7_1_BiasAdd_bn op=BatchNormalization node_cycles=3304 alloc=317 in=535 cmp=1863 out=170 snc=54
+[PROF] Layer 23 recap:
+[PROF] hid=0 layer_idx=23 layer_cycles=3314 alloc=317 in=511 cmp=1863 out=164 snc=144
+[PROF] hid=1 layer_idx=23 layer_cycles=3286 alloc=317 in=523 cmp=1863 out=170 snc=52
+[PROF] hid=2 layer_idx=23 layer_cycles=3303 alloc=317 in=509 cmp=1863 out=164 snc=138
+[PROF] hid=3 layer_idx=23 layer_cycles=3304 alloc=317 in=535 cmp=1863 out=170 snc=54
+[PROF] ### Profiling for Layer 24 (/model_1/add_2_1) ###
+[PROF] hid=0 layer_idx=24 node_idx=24 node=model_1/add_2_1/Add op=Add node_cycles=1650 alloc=169 in=307 cmp=617 out=155 snc=149
+[PROF] hid=1 layer_idx=24 node_idx=24 node=model_1/add_2_1/Add op=Add node_cycles=1650 alloc=169 in=331 cmp=635 out=161 snc=73
+[PROF] hid=2 layer_idx=24 node_idx=24 node=model_1/add_2_1/Add op=Add node_cycles=1648 alloc=169 in=307 cmp=617 out=155 snc=155
+[PROF] hid=3 layer_idx=24 node_idx=24 node=model_1/add_2_1/Add op=Add node_cycles=1652 alloc=169 in=337 cmp=629 out=161 snc=75
+[PROF] Layer 24 recap:
+[PROF] hid=0 layer_idx=24 layer_cycles=1650 alloc=169 in=307 cmp=617 out=155 snc=149
+[PROF] hid=1 layer_idx=24 layer_cycles=1650 alloc=169 in=331 cmp=635 out=161 snc=73
+[PROF] hid=2 layer_idx=24 layer_cycles=1648 alloc=169 in=307 cmp=617 out=155 snc=155
+[PROF] hid=3 layer_idx=24 layer_cycles=1652 alloc=169 in=337 cmp=629 out=161 snc=75
+[PROF] ### Profiling for Layer 25 (/model_1/activation_6_1) ###
+[PROF] hid=0 layer_idx=25 node_idx=25 node=model_1/activation_6_1/Relu op=Relu node_cycles=1306 alloc=135 in=169 cmp=473 out=155 snc=126
+[PROF] hid=1 layer_idx=25 node_idx=25 node=model_1/activation_6_1/Relu op=Relu node_cycles=1324 alloc=135 in=187 cmp=485 out=161 snc=73
+[PROF] hid=2 layer_idx=25 node_idx=25 node=model_1/activation_6_1/Relu op=Relu node_cycles=1314 alloc=135 in=183 cmp=473 out=155 snc=119
+[PROF] hid=3 layer_idx=25 node_idx=25 node=model_1/activation_6_1/Relu op=Relu node_cycles=1340 alloc=135 in=199 cmp=485 out=161 snc=73
+[PROF] Layer 25 recap:
+[PROF] hid=0 layer_idx=25 layer_cycles=1306 alloc=135 in=169 cmp=473 out=155 snc=126
+[PROF] hid=1 layer_idx=25 layer_cycles=1324 alloc=135 in=187 cmp=485 out=161 snc=73
+[PROF] hid=2 layer_idx=25 layer_cycles=1314 alloc=135 in=183 cmp=473 out=155 snc=119
+[PROF] hid=3 layer_idx=25 layer_cycles=1340 alloc=135 in=199 cmp=485 out=161 snc=73
+[PROF] ### Profiling for Layer 26 (/model_1/average_pooling2d_1) ###
+[PROF] hid=0 layer_idx=26 node_idx=26 node=model_1/average_pooling2d_1/AvgPool op=AveragePool node_cycles=6948 alloc=295 in=290 cmp=5696 out=176 snc=287
+[PROF] hid=1 layer_idx=26 node_idx=26 node=model_1/average_pooling2d_1/AvgPool op=AveragePool node_cycles=6926 alloc=329 in=292 cmp=5790 out=184 snc=75
+[PROF] hid=2 layer_idx=26 node_idx=26 node=model_1/average_pooling2d_1/AvgPool op=AveragePool node_cycles=6949 alloc=300 in=293 cmp=5696 out=176 snc=275
+[PROF] hid=3 layer_idx=26 node_idx=26 node=model_1/average_pooling2d_1/AvgPool op=AveragePool node_cycles=6923 alloc=329 in=292 cmp=5790 out=184 snc=73
+[PROF] Layer 26 recap:
+[PROF] hid=0 layer_idx=26 layer_cycles=6948 alloc=295 in=290 cmp=5696 out=176 snc=287
+[PROF] hid=1 layer_idx=26 layer_cycles=6926 alloc=329 in=292 cmp=5790 out=184 snc=75
+[PROF] hid=2 layer_idx=26 layer_cycles=6949 alloc=300 in=293 cmp=5696 out=176 snc=275
+[PROF] hid=3 layer_idx=26 layer_cycles=6923 alloc=329 in=292 cmp=5790 out=184 snc=73
+[PROF] ### Profiling for Layer 27 (/model_1/flatten_1) ###
+[PROF] hid=0 layer_idx=27 node_idx=27 node=model_1/flatten_1/Reshape op=Reshape node_cycles=261 alloc=0 in=0 cmp=0 out=0 snc=91
+[PROF] hid=1 layer_idx=27 node_idx=27 node=model_1/flatten_1/Reshape op=Reshape node_cycles=270 alloc=0 in=0 cmp=0 out=0 snc=71
+[PROF] hid=2 layer_idx=27 node_idx=27 node=model_1/flatten_1/Reshape op=Reshape node_cycles=246 alloc=0 in=0 cmp=0 out=0 snc=83
+[PROF] hid=3 layer_idx=27 node_idx=27 node=model_1/flatten_1/Reshape op=Reshape node_cycles=270 alloc=0 in=0 cmp=0 out=0 snc=71
+[PROF] Layer 27 recap:
+[PROF] hid=0 layer_idx=27 layer_cycles=261 alloc=0 in=0 cmp=0 out=0 snc=91
+[PROF] hid=1 layer_idx=27 layer_cycles=270 alloc=0 in=0 cmp=0 out=0 snc=71
+[PROF] hid=2 layer_idx=27 layer_cycles=246 alloc=0 in=0 cmp=0 out=0 snc=83
+[PROF] hid=3 layer_idx=27 layer_cycles=270 alloc=0 in=0 cmp=0 out=0 snc=71
+[PROF] ### Profiling for Layer 28 (/model_1/dense_1) ###
+[PROF] hid=0 layer_idx=28 node_idx=28 node=model_1/dense_1/MatMul_Gemm__7 op=Gemm node_cycles=3558 alloc=482 in=686 cmp=1587 out=151 snc=396
+[PROF] hid=1 layer_idx=28 node_idx=28 node=model_1/dense_1/MatMul_Gemm__7 op=Gemm node_cycles=3604 alloc=530 in=828 cmp=1680 out=163 snc=106
+[PROF] hid=2 layer_idx=28 node_idx=28 node=model_1/dense_1/MatMul_Gemm__7 op=Gemm node_cycles=3576 alloc=489 in=672 cmp=1604 out=151 snc=407
+[PROF] hid=3 layer_idx=28 node_idx=28 node=model_1/dense_1/MatMul_Gemm__7 op=Gemm node_cycles=3576 alloc=527 in=792 cmp=1687 out=163 snc=111
+[PROF] hid=0 layer_idx=28 node_idx=29 node=model_1/dense_1/Softmax op=Softmax node_cycles=1592 alloc=268 in=157 cmp=624 out=166 snc=69
+[PROF] hid=1 layer_idx=28 node_idx=29 node=model_1/dense_1/Softmax op=Softmax node_cycles=1542 alloc=310 in=50 cmp=370 out=84 snc=357
+[PROF] hid=2 layer_idx=28 node_idx=29 node=model_1/dense_1/Softmax op=Softmax node_cycles=1575 alloc=270 in=42 cmp=334 out=68 snc=551
+[PROF] hid=3 layer_idx=28 node_idx=29 node=model_1/dense_1/Softmax op=Softmax node_cycles=1574 alloc=315 in=50 cmp=352 out=70 snc=405
+[PROF] Layer 28 recap:
+[PROF] hid=0 layer_idx=28 layer_cycles=5150 alloc=750 in=843 cmp=2211 out=317 snc=465
+[PROF] hid=1 layer_idx=28 layer_cycles=5146 alloc=840 in=878 cmp=2050 out=247 snc=463
+[PROF] hid=2 layer_idx=28 layer_cycles=5151 alloc=759 in=714 cmp=1938 out=219 snc=958
+[PROF] hid=3 layer_idx=28 layer_cycles=5150 alloc=842 in=842 cmp=2039 out=233 snc=516
+[PROF] ### Final recap ###
+[PROF] hid=0 total_cycles=947311 alloc=10583 in=257718 cmp=625699 out=8614 snc=34367
+[PROF] hid=1 total_cycles=947338 alloc=10890 in=271861 cmp=640902 out=9097 snc=2616
+[PROF] hid=2 total_cycles=947323 alloc=10487 in=257292 cmp=632653 out=8441 snc=27977
+[PROF] hid=3 total_cycles=947343 alloc=10888 in=272201 cmp=630522 out=8965 snc=12761
+[CV32 (0)] Run completed in 947355 cycles
+[CV32 (2)] Run completed in 947360 cycles
+[CV32 (3)] Run completed in 947379 cycles
+[CV32 (1)] Run completed in 947374 cycles
+[CV32] Number of mismatch: 0 - Average ULP: 30
+[CV32] Test completed with 0 mismatches
+27269555000: 5453911: [[34m/magia-v4-soc/kill-module/trace                                                        [0m] Received kill request from port 2 at address 0xccff0004. Current kill count is 1. Number of cores to wait is 4. Received exit code is 2048.
+27269635000: 5453927: [[34m/magia-v4-soc/kill-module/trace                                                        [0m] Received kill request from port 1 at address 0xccff0002. Current kill count is 2. Number of cores to wait is 4. Received exit code is 2048.
+27269660000: 5453932: [[34m/magia-v4-soc/kill-module/trace                                                        [0m] Received kill request from port 3 at address 0xccff0006. Current kill count is 3. Number of cores to wait is 4. Received exit code is 2048.
+27269660000: 5453932: [[34m/magia-v4-soc/kill-module/trace                                                        [0m] Received kill request from port 0 at address 0xccff0000. Current kill count is 4. Number of cores to wait is 4. Received exit code is 2048.
+SNITCH_SPATZ complex enabled
+PULP complex enabled with 8 cores
+[0, 1]
+[2, 3]
+Placing 4 fsync in h+v tree at level 0
+Placing 1 fsync in root level 1
+Placing 0 neighbour fsync at level 0
+[NoC] Adding router and NI at position x=1 y=0
+[NoC] Adding router and NI at position x=2 y=0
+[NoC] Adding router and NI at position x=1 y=1
+[NoC] Adding router and NI at position x=2 y=1
+[NoC] L2-NI at position x=0 y=0
+[NoC] L2-NI at position x=0 y=1
+[NoC] Adding cluster 0 at position x=1 y=0
+[NoC] Adding cluster 1 at position x=2 y=0
+[NoC] Adding cluster 2 at position x=1 y=1
+[NoC] Adding cluster 3 at position x=2 y=1
+[NoC] Adding L2 at position x=0 y=0
+[NoC] Adding L2 at position x=0 y=1
+Current level is  0
+Current level is  1 . Connecting root node.

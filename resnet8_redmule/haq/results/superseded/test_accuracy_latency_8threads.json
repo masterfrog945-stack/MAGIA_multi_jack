@@ -1,0 +1,89 @@
+{
+  "dataset": "CIFAR-10 test",
+  "quantization": "frozen calibration bank, no fine-tuning",
+  "nodes": [
+    0,
+    3,
+    6,
+    10,
+    11,
+    14,
+    18,
+    19,
+    22,
+    28
+  ],
+  "results": [
+    {
+      "policy": "4444444444",
+      "samples": 10000,
+      "correct": 8341,
+      "top1_percent": 83.41,
+      "scores_sha256": "1fd387e44ef0beb5cf4fc1ad9fe0f8521b0aeeb23233d35e2e7ff84f4c13ebe6",
+      "matches_archived_w4a4_scores": true
+    },
+    {
+      "policy": "8888888888",
+      "samples": 10000,
+      "correct": 8728,
+      "top1_percent": 87.28,
+      "scores_sha256": "6781f85c2f6991b7dbfc4d42ced283e127b16a0ada1b17b2812c84f538b2883d"
+    },
+    {
+      "policy": "8444484448",
+      "samples": 10000,
+      "correct": 8637,
+      "top1_percent": 86.37,
+      "scores_sha256": "96cf53b9cd0b74eab6c516a183b72c5ba8ff8f818fa5eca5da6b5f416d4f500a"
+    },
+    {
+      "policy": "8444848448",
+      "samples": 10000,
+      "correct": 8600,
+      "top1_percent": 86.0,
+      "scores_sha256": "dd0a10ab40db62942ab1f1f1da9fb4899a8dca664d6d07d7ae41e6e607c748cd"
+    },
+    {
+      "policy": "8448888848",
+      "samples": 10000,
+      "correct": 8664,
+      "top1_percent": 86.64,
+      "scores_sha256": "cd757da21f4f8f734177c446203263e037eeb78d439cb62df176b1f494b13d99"
+    },
+    {
+      "policy": "8448888448",
+      "samples": 10000,
+      "correct": 8647,
+      "top1_percent": 86.47,
+      "scores_sha256": "5e0bcaf24a35d84d17d43c9a5462678aad43aa4c6e7d72bf08889d11f1ef4174"
+    },
+    {
+      "policy": "8448888888",
+      "samples": 10000,
+      "correct": 8704,
+      "top1_percent": 87.04,
+      "scores_sha256": "8ed982235f3a0aa7062906089dedb6e6f998a20e72daeecf951b9b978d3a4343"
+    },
+    {
+      "policy": "8488884448",
+      "samples": 10000,
+      "correct": 8681,
+      "top1_percent": 86.81,
+      "scores_sha256": "554482c3dbd28bc346412d768a9acbf49a43fc30c19fccc5962769c26a0bbb29"
+    },
+    {
+      "policy": "8888888448",
+      "samples": 10000,
+      "correct": 8689,
+      "top1_percent": 86.89,
+      "scores_sha256": "878089b7cf329c5ef445233ad8c1244d6040cf0d72545e82692b2fefd25004f6"
+    },
+    {
+      "policy": "4848484848",
+      "samples": 10000,
+      "correct": 8370,
+      "top1_percent": 83.7,
+      "scores_sha256": "4a5fdd8af49d31dab786ab3665f05ecf80fc83cbbc7bb24123ac2ff8cbb553a5"
+    }
+  ]
+}

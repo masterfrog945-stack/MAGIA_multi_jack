@@ -1,0 +1,49 @@
+{
+ "date": "2026-11-29T23:15:38",
+ "split": "val",
+ "images": 5000,
+ "config": {
+  "weight_granularity": "channel",
+  "weight_clip": "max",
+  "act_calibration": "mse",
+  "fp8_scaling": "none",
+  "accumulation": "fp32"
+ },
+ "calibration_images": 1000,
+ "torch": "2.15.0+cpu",
+ "python": "3.12.10",
+ "notes": "single-layer fake quantization; FP16 graph (every node output rounded to FP16)",
+ "baseline_top1_pct": "86.84",
+ "act_clips": {
+  "conv_0/INT8/mse": 255.0,
+  "conv_0/INT4/mse": 249.90000915527344,
+  "conv_1/INT8/mse": 6.420234203338623,
+  "conv_1/INT4/mse": 3.535781145095825,
+  "conv_2/INT8/mse": 10.46875,
+  "conv_2/INT4/mse": 5.46875,
+  "conv_3/INT8/mse": 10.151562690734863,
+  "conv_3/INT4/mse": 5.145312309265137,
+  "conv_4/INT8/mse": 10.151562690734863,
+  "conv_4/INT4/mse": 5.284374713897705,
+  "conv_5/INT8/mse": 8.367188453674316,
+  "conv_5/INT4/mse": 4.422656059265137,
+  "conv_6/INT8/mse": 11.484375953674316,
+  "conv_6/INT4/mse": 7.054687023162842,
+  "conv_7/INT8/mse": 11.3203125,
+  "conv_7/INT4/mse": 7.054687023162842,
+  "conv_8/INT8/mse": 5.679218769073486,
+  "conv_8/INT4/mse": 3.063789129257202
+ },
+ "act_amax": {
+  "conv_0": 255.0,
+  "conv_1": 9.3046875,
+  "conv_2": 15.625,
+  "conv_3": 13.90625,
+  "conv_4": 13.90625,
+  "conv_5": 11.953125,
+  "conv_6": 16.40625,
+  "conv_7": 16.40625,
+  "conv_8": 7.47265625,
+  "fc": 5.69921875
+ }
+}

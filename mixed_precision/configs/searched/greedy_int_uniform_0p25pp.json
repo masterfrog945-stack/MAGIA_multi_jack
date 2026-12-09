@@ -1,0 +1,39 @@
+{
+  "_comment": "Greedy search (int_uniform, cost bitops, metric kl); selected for val budgets [0.25, 0.5, 1.0] pp. val 86.74 % (-0.10 pp), test 87.6 % (+0.08 pp).",
+  "conv_0": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_1": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_2": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_3": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_4": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_5": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_6": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_7": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_8": {
+    "weight": "INT8",
+    "activation": "INT8"
+  }
+}

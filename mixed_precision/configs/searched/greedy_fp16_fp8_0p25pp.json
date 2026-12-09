@@ -1,0 +1,39 @@
+{
+  "_comment": "Greedy search (fp16_fp8, cost bitops, metric kl); selected for val budgets [0.25] pp. val 86.92 % (+0.08 pp), test 87.64 % (+0.12 pp).",
+  "conv_0": {
+    "weight": "FP16",
+    "activation": "FP16"
+  },
+  "conv_1": {
+    "weight": "FP16",
+    "activation": "FP16"
+  },
+  "conv_2": {
+    "weight": "FP16",
+    "activation": "FP16"
+  },
+  "conv_3": {
+    "weight": "FP16",
+    "activation": "FP16"
+  },
+  "conv_4": {
+    "weight": "FP16",
+    "activation": "FP16"
+  },
+  "conv_5": {
+    "weight": "FP8_E4M3",
+    "activation": "FP8_E4M3"
+  },
+  "conv_6": {
+    "weight": "FP16",
+    "activation": "FP16"
+  },
+  "conv_7": {
+    "weight": "FP8_E4M3",
+    "activation": "FP8_E4M3"
+  },
+  "conv_8": {
+    "weight": "FP8_E4M3",
+    "activation": "FP8_E4M3"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "_comment": "HAQ/DDPG int2-8_at_greedy1.0, 300 episodes, seed 2026; best val episode 162. BitOPs 0.12606, val 86.52 % (-0.32 pp), test 86.6 % (-0.92 pp).",
+  "conv_0": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_1": {
+    "weight": "INT6",
+    "activation": "INT5"
+  },
+  "conv_2": {
+    "weight": "INT5",
+    "activation": "INT5"
+  },
+  "conv_3": {
+    "weight": "INT6",
+    "activation": "INT3"
+  },
+  "conv_4": {
+    "weight": "INT6",
+    "activation": "INT6"
+  },
+  "conv_5": {
+    "weight": "INT5",
+    "activation": "INT6"
+  },
+  "conv_6": {
+    "weight": "INT6",
+    "activation": "INT6"
+  },
+  "conv_7": {
+    "weight": "INT6",
+    "activation": "INT6"
+  },
+  "conv_8": {
+    "weight": "INT5",
+    "activation": "INT7"
+  }
+}

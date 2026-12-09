@@ -1,0 +1,1996 @@
+{
+ "all16": {
+  "how": "RedMulE FP16 mode (E0)",
+  "top1": 87.13,
+  "old": {
+   "interval": 9401364,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 16,
+     "busy": 440172,
+     "layer": 471884
+    },
+    "3": {
+     "bits": 16,
+     "busy": 1417089,
+     "layer": 1497923
+    },
+    "6": {
+     "bits": 16,
+     "busy": 1411115,
+     "layer": 1493317
+    },
+    "10": {
+     "bits": 16,
+     "busy": 319413,
+     "layer": 344476
+    },
+    "11": {
+     "bits": 16,
+     "busy": 631685,
+     "layer": 670084
+    },
+    "14": {
+     "bits": 16,
+     "busy": 806153,
+     "layer": 875899
+    },
+    "18": {
+     "bits": 16,
+     "busy": 169534,
+     "layer": 184992
+    },
+    "19": {
+     "bits": 16,
+     "busy": 519179,
+     "layer": 575623
+    },
+    "22": {
+     "bits": 16,
+     "busy": 800106,
+     "layer": 920720
+    },
+    "28": {
+     "bits": 16,
+     "busy": 165,
+     "layer": 42044
+    }
+   },
+   "redmule_jobs": {},
+   "redmule_busy": {}
+  },
+  "exact": {
+   "interval": 9327479,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 16,
+     "busy": 433923,
+     "layer": 465712
+    },
+    "3": {
+     "bits": 16,
+     "busy": 1396464,
+     "layer": 1477294
+    },
+    "6": {
+     "bits": 16,
+     "busy": 1390127,
+     "layer": 1472770
+    },
+    "10": {
+     "bits": 16,
+     "busy": 317897,
+     "layer": 342958
+    },
+    "11": {
+     "bits": 16,
+     "busy": 626084,
+     "layer": 664483
+    },
+    "14": {
+     "bits": 16,
+     "busy": 795615,
+     "layer": 865730
+    },
+    "18": {
+     "bits": 16,
+     "busy": 168743,
+     "layer": 184147
+    },
+    "19": {
+     "bits": 16,
+     "busy": 516364,
+     "layer": 572808
+    },
+    "22": {
+     "bits": 16,
+     "busy": 794787,
+     "layer": 915554
+    },
+    "28": {
+     "bits": 16,
+     "busy": 167,
+     "layer": 41407
+    }
+   },
+   "redmule_jobs": {
+    "2": 21,
+    "1": 21,
+    "3": 22,
+    "0": 21
+   },
+   "redmule_busy": {
+    "2": 50991,
+    "1": 50991,
+    "3": 51311,
+    "0": 50991
+   }
+  },
+  "shift": null,
+  "accuracy": null
+ },
+ "all4": {
+  "how": "all W4A4",
+  "top1": 83.41,
+  "old": {
+   "interval": 11467753,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 4,
+     "busy": 548439,
+     "layer": 594029
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1744146,
+     "layer": 1904547
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1745043,
+     "layer": 1904769
+    },
+    "10": {
+     "bits": 4,
+     "busy": 629612,
+     "layer": 683787
+    },
+    "11": {
+     "bits": 4,
+     "busy": 993735,
+     "layer": 1065603
+    },
+    "14": {
+     "bits": 4,
+     "busy": 962833,
+     "layer": 1087603
+    },
+    "18": {
+     "bits": 4,
+     "busy": 297834,
+     "layer": 324865
+    },
+    "19": {
+     "bits": 4,
+     "busy": 636801,
+     "layer": 689022
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718303,
+     "layer": 844945
+    },
+    "28": {
+     "bits": 4,
+     "busy": 130,
+     "layer": 44085
+    }
+   },
+   "redmule_jobs": {},
+   "redmule_busy": {}
+  },
+  "exact": {
+   "interval": 11467753,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 4,
+     "busy": 548439,
+     "layer": 594029
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1744146,
+     "layer": 1904547
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1745043,
+     "layer": 1904769
+    },
+    "10": {
+     "bits": 4,
+     "busy": 629612,
+     "layer": 683787
+    },
+    "11": {
+     "bits": 4,
+     "busy": 993735,
+     "layer": 1065603
+    },
+    "14": {
+     "bits": 4,
+     "busy": 962833,
+     "layer": 1087603
+    },
+    "18": {
+     "bits": 4,
+     "busy": 297834,
+     "layer": 324865
+    },
+    "19": {
+     "bits": 4,
+     "busy": 636801,
+     "layer": 689022
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718303,
+     "layer": 844945
+    },
+    "28": {
+     "bits": 4,
+     "busy": 130,
+     "layer": 44085
+    }
+   },
+   "redmule_jobs": {
+    "2": 21,
+    "1": 21,
+    "3": 22,
+    "0": 21
+   },
+   "redmule_busy": {
+    "2": 17590,
+    "1": 17590,
+    "3": 17718,
+    "0": 17590
+   }
+  },
+  "shift": {
+   "interval": 11400920,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 4,
+     "busy": 539998,
+     "layer": 585517
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1730232,
+     "layer": 1890846
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1731231,
+     "layer": 1891206
+    },
+    "10": {
+     "bits": 4,
+     "busy": 626063,
+     "layer": 679973
+    },
+    "11": {
+     "bits": 4,
+     "busy": 988499,
+     "layer": 1060337
+    },
+    "14": {
+     "bits": 4,
+     "busy": 955940,
+     "layer": 1080671
+    },
+    "18": {
+     "bits": 4,
+     "busy": 295777,
+     "layer": 322777
+    },
+    "19": {
+     "bits": 4,
+     "busy": 632110,
+     "layer": 684319
+    },
+    "22": {
+     "bits": 4,
+     "busy": 710977,
+     "layer": 837715
+    },
+    "28": {
+     "bits": 4,
+     "busy": 129,
+     "layer": 43230
+    }
+   },
+   "redmule_jobs": {
+    "2": 21,
+    "1": 21,
+    "3": 22,
+    "0": 21
+   },
+   "redmule_busy": {
+    "2": 17590,
+    "1": 17590,
+    "3": 17718,
+    "0": 17590
+   }
+  },
+  "accuracy": {
+   "policy": "4444444444",
+   "samples": 10000,
+   "out_shift": {
+    "0": 0,
+    "3": 0,
+    "6": 0,
+    "10": 0,
+    "11": 0,
+    "14": 0,
+    "18": 0,
+    "19": 0,
+    "22": 0,
+    "28": 0
+   },
+   "exact_correct": 8341,
+   "exact_top1_percent": 83.41,
+   "exact_matches_archive": true,
+   "archived_top1_percent": 83.41,
+   "shifted_correct": 8341,
+   "shifted_top1_percent": 83.41,
+   "predictions_changed": 0,
+   "shifted_scores_sha256": "1fd387e44ef0beb5cf4fc1ad9fe0f8521b0aeeb23233d35e2e7ff84f4c13ebe6",
+   "delta_points": 0.0
+  }
+ },
+ "8444484448": {
+  "how": "HAQ, 25% budget",
+  "top1": 86.37,
+  "old": {
+   "interval": 13595169,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1743947,
+     "layer": 1904546
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1744936,
+     "layer": 1904833
+    },
+    "10": {
+     "bits": 4,
+     "busy": 629541,
+     "layer": 683729
+    },
+    "11": {
+     "bits": 4,
+     "busy": 993855,
+     "layer": 1065552
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684872,
+     "layer": 2852356
+    },
+    "18": {
+     "bits": 4,
+     "busy": 297800,
+     "layer": 324840
+    },
+    "19": {
+     "bits": 4,
+     "busy": 636729,
+     "layer": 689112
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718242,
+     "layer": 844884
+    },
+    "28": {
+     "bits": 8,
+     "busy": 130,
+     "layer": 67854
+    }
+   },
+   "redmule_jobs": {},
+   "redmule_busy": {}
+  },
+  "exact": {
+   "interval": 13595169,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1743947,
+     "layer": 1904546
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1744936,
+     "layer": 1904833
+    },
+    "10": {
+     "bits": 4,
+     "busy": 629541,
+     "layer": 683729
+    },
+    "11": {
+     "bits": 4,
+     "busy": 993855,
+     "layer": 1065552
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684872,
+     "layer": 2852356
+    },
+    "18": {
+     "bits": 4,
+     "busy": 297800,
+     "layer": 324840
+    },
+    "19": {
+     "bits": 4,
+     "busy": 636729,
+     "layer": 689112
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718242,
+     "layer": 844884
+    },
+    "28": {
+     "bits": 8,
+     "busy": 130,
+     "layer": 67854
+    }
+   },
+   "redmule_jobs": {
+    "2": 28,
+    "1": 28,
+    "3": 30,
+    "0": 28
+   },
+   "redmule_busy": {
+    "2": 35160,
+    "1": 35160,
+    "3": 35544,
+    "0": 35160
+   }
+  },
+  "shift": {
+   "interval": 11734286,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 601298,
+     "layer": 654085
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1730203,
+     "layer": 1890907
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1731198,
+     "layer": 1891056
+    },
+    "10": {
+     "bits": 4,
+     "busy": 625922,
+     "layer": 680003
+    },
+    "11": {
+     "bits": 4,
+     "busy": 988554,
+     "layer": 1060221
+    },
+    "14": {
+     "bits": 8,
+     "busy": 1168948,
+     "layer": 1333306
+    },
+    "18": {
+     "bits": 4,
+     "busy": 295727,
+     "layer": 322727
+    },
+    "19": {
+     "bits": 4,
+     "busy": 632091,
+     "layer": 684345
+    },
+    "22": {
+     "bits": 4,
+     "busy": 710982,
+     "layer": 837702
+    },
+    "28": {
+     "bits": 8,
+     "busy": 129,
+     "layer": 55884
+    }
+   },
+   "redmule_jobs": {
+    "2": 21,
+    "1": 21,
+    "3": 22,
+    "0": 21
+   },
+   "redmule_busy": {
+    "2": 19638,
+    "1": 19638,
+    "3": 19830,
+    "0": 19638
+   }
+  },
+  "accuracy": {
+   "policy": "8444484448",
+   "samples": 10000,
+   "out_shift": {
+    "0": 3,
+    "3": 0,
+    "6": 0,
+    "10": 0,
+    "11": 0,
+    "14": 6,
+    "18": 0,
+    "19": 0,
+    "22": 0,
+    "28": 5
+   },
+   "exact_correct": 8637,
+   "exact_top1_percent": 86.37,
+   "exact_matches_archive": true,
+   "archived_top1_percent": 86.37,
+   "shifted_correct": 8624,
+   "shifted_top1_percent": 86.24,
+   "predictions_changed": 203,
+   "shifted_scores_sha256": "00a4d7bca34eb7c1fa4dbf6f9beeefbd1decfb26b74f9cbb6e1f59aab69d5316",
+   "delta_points": -0.13
+  }
+ },
+ "8448884448": {
+  "how": "HAQ, 50% budget",
+  "top1": 86.47,
+  "old": {
+   "interval": 14658060,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1743947,
+     "layer": 1904546
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1744936,
+     "layer": 1904833
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936149,
+     "layer": 991448
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1739026,
+     "layer": 1821307
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684918,
+     "layer": 2852402
+    },
+    "18": {
+     "bits": 4,
+     "busy": 297852,
+     "layer": 324919
+    },
+    "19": {
+     "bits": 4,
+     "busy": 636828,
+     "layer": 689049
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718356,
+     "layer": 844899
+    },
+    "28": {
+     "bits": 8,
+     "busy": 130,
+     "layer": 67827
+    }
+   },
+   "redmule_jobs": {},
+   "redmule_busy": {}
+  },
+  "exact": {
+   "interval": 14658060,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1743947,
+     "layer": 1904546
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1744936,
+     "layer": 1904833
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936149,
+     "layer": 991448
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1739026,
+     "layer": 1821307
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684918,
+     "layer": 2852402
+    },
+    "18": {
+     "bits": 4,
+     "busy": 297852,
+     "layer": 324919
+    },
+    "19": {
+     "bits": 4,
+     "busy": 636828,
+     "layer": 689049
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718356,
+     "layer": 844899
+    },
+    "28": {
+     "bits": 8,
+     "busy": 130,
+     "layer": 67827
+    }
+   },
+   "redmule_jobs": {
+    "2": 32,
+    "1": 32,
+    "3": 34,
+    "0": 32
+   },
+   "redmule_busy": {
+    "2": 40715,
+    "1": 40715,
+    "3": 41099,
+    "0": 40715
+   }
+  },
+  "shift": {
+   "interval": 12300989,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 601298,
+     "layer": 654085
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1730203,
+     "layer": 1890907
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1731198,
+     "layer": 1891056
+    },
+    "10": {
+     "bits": 8,
+     "busy": 860492,
+     "layer": 915752
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1316366,
+     "layer": 1390868
+    },
+    "14": {
+     "bits": 8,
+     "busy": 1168918,
+     "layer": 1333168
+    },
+    "18": {
+     "bits": 4,
+     "busy": 295760,
+     "layer": 322742
+    },
+    "19": {
+     "bits": 4,
+     "busy": 632154,
+     "layer": 684363
+    },
+    "22": {
+     "bits": 4,
+     "busy": 710959,
+     "layer": 837724
+    },
+    "28": {
+     "bits": 8,
+     "busy": 129,
+     "layer": 55902
+    }
+   },
+   "redmule_jobs": {
+    "2": 21,
+    "1": 21,
+    "3": 22,
+    "0": 21
+   },
+   "redmule_busy": {
+    "2": 20662,
+    "1": 20662,
+    "3": 20854,
+    "0": 20662
+   }
+  },
+  "accuracy": {
+   "policy": "8448884448",
+   "samples": 10000,
+   "out_shift": {
+    "0": 3,
+    "3": 0,
+    "6": 0,
+    "10": 3,
+    "11": 5,
+    "14": 6,
+    "18": 0,
+    "19": 0,
+    "22": 0,
+    "28": 5
+   },
+   "exact_correct": 8647,
+   "exact_top1_percent": 86.47,
+   "exact_matches_archive": true,
+   "archived_top1_percent": 86.47,
+   "shifted_correct": 8658,
+   "shifted_top1_percent": 86.58,
+   "predictions_changed": 186,
+   "shifted_scores_sha256": "07c1841d4524e6e1f3be2006901a0a3074e34a2ba6c8271cfe4e77b38b00006e",
+   "delta_points": 0.11
+  }
+ },
+ "4848484848": {
+  "how": "alternating (table check)",
+  "top1": 83.7,
+  "old": {
+   "interval": 15884724,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 4,
+     "busy": 548439,
+     "layer": 594029
+    },
+    "3": {
+     "bits": 8,
+     "busy": 3341860,
+     "layer": 3545155
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1745041,
+     "layer": 1905028
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936042,
+     "layer": 991656
+    },
+    "11": {
+     "bits": 4,
+     "busy": 993856,
+     "layer": 1065616
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684837,
+     "layer": 2852357
+    },
+    "18": {
+     "bits": 4,
+     "busy": 297795,
+     "layer": 324861
+    },
+    "19": {
+     "bits": 8,
+     "busy": 1302112,
+     "layer": 1368724
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718289,
+     "layer": 844832
+    },
+    "28": {
+     "bits": 8,
+     "busy": 130,
+     "layer": 67845
+    }
+   },
+   "redmule_jobs": {},
+   "redmule_busy": {}
+  },
+  "exact": {
+   "interval": 15884724,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 4,
+     "busy": 548439,
+     "layer": 594029
+    },
+    "3": {
+     "bits": 8,
+     "busy": 3341860,
+     "layer": 3545155
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1745041,
+     "layer": 1905028
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936042,
+     "layer": 991656
+    },
+    "11": {
+     "bits": 4,
+     "busy": 993856,
+     "layer": 1065616
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684837,
+     "layer": 2852357
+    },
+    "18": {
+     "bits": 4,
+     "busy": 297795,
+     "layer": 324861
+    },
+    "19": {
+     "bits": 8,
+     "busy": 1302112,
+     "layer": 1368724
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718289,
+     "layer": 844832
+    },
+    "28": {
+     "bits": 8,
+     "busy": 130,
+     "layer": 67845
+    }
+   },
+   "redmule_jobs": {
+    "2": 40,
+    "1": 40,
+    "3": 42,
+    "0": 40
+   },
+   "redmule_busy": {
+    "2": 50623,
+    "1": 50623,
+    "3": 51007,
+    "0": 50623
+   }
+  },
+  "shift": {
+   "interval": 12542195,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 4,
+     "busy": 539998,
+     "layer": 585517
+    },
+    "3": {
+     "bits": 8,
+     "busy": 2088809,
+     "layer": 2289221
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1731170,
+     "layer": 1891361
+    },
+    "10": {
+     "bits": 8,
+     "busy": 860448,
+     "layer": 915771
+    },
+    "11": {
+     "bits": 4,
+     "busy": 988605,
+     "layer": 1060245
+    },
+    "14": {
+     "bits": 8,
+     "busy": 1168938,
+     "layer": 1333143
+    },
+    "18": {
+     "bits": 4,
+     "busy": 295701,
+     "layer": 322791
+    },
+    "19": {
+     "bits": 8,
+     "busy": 863055,
+     "layer": 926118
+    },
+    "22": {
+     "bits": 4,
+     "busy": 710960,
+     "layer": 837635
+    },
+    "28": {
+     "bits": 8,
+     "busy": 129,
+     "layer": 55929
+    }
+   },
+   "redmule_jobs": {
+    "2": 21,
+    "1": 21,
+    "3": 22,
+    "0": 21
+   },
+   "redmule_busy": {
+    "2": 22710,
+    "1": 22710,
+    "3": 22902,
+    "0": 22710
+   }
+  },
+  "accuracy": {
+   "policy": "4848484848",
+   "samples": 10000,
+   "out_shift": {
+    "0": 0,
+    "3": 5,
+    "6": 0,
+    "10": 3,
+    "11": 0,
+    "14": 6,
+    "18": 0,
+    "19": 6,
+    "22": 0,
+    "28": 5
+   },
+   "exact_correct": 8370,
+   "exact_top1_percent": 83.7,
+   "exact_matches_archive": true,
+   "archived_top1_percent": 83.7,
+   "shifted_correct": 8370,
+   "shifted_top1_percent": 83.7,
+   "predictions_changed": 230,
+   "shifted_scores_sha256": "131e78e495ad07717f052a10bbb6d649bcff0fa6528b2089d6a33d92b31e285b",
+   "delta_points": 0.0
+  }
+ },
+ "8488884448": {
+  "how": "exhaustive best, 75% budget",
+  "top1": 86.81,
+  "old": {
+   "interval": 16390833,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1743947,
+     "layer": 1904546
+    },
+    "6": {
+     "bits": 8,
+     "busy": 3418065,
+     "layer": 3637178
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936218,
+     "layer": 991436
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1738868,
+     "layer": 1821347
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684848,
+     "layer": 2852386
+    },
+    "18": {
+     "bits": 4,
+     "busy": 297893,
+     "layer": 324780
+    },
+    "19": {
+     "bits": 4,
+     "busy": 636900,
+     "layer": 688986
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718258,
+     "layer": 844900
+    },
+    "28": {
+     "bits": 8,
+     "busy": 130,
+     "layer": 67809
+    }
+   },
+   "redmule_jobs": {},
+   "redmule_busy": {}
+  },
+  "exact": {
+   "interval": 16390833,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1743947,
+     "layer": 1904546
+    },
+    "6": {
+     "bits": 8,
+     "busy": 3418065,
+     "layer": 3637178
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936218,
+     "layer": 991436
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1738868,
+     "layer": 1821347
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684848,
+     "layer": 2852386
+    },
+    "18": {
+     "bits": 4,
+     "busy": 297893,
+     "layer": 324780
+    },
+    "19": {
+     "bits": 4,
+     "busy": 636900,
+     "layer": 688986
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718258,
+     "layer": 844900
+    },
+    "28": {
+     "bits": 8,
+     "busy": 130,
+     "layer": 67809
+    }
+   },
+   "redmule_jobs": {
+    "2": 44,
+    "1": 44,
+    "3": 46,
+    "0": 44
+   },
+   "redmule_busy": {
+    "2": 48771,
+    "1": 48771,
+    "3": 49155,
+    "0": 48771
+   }
+  },
+  "shift": {
+   "interval": 12700609,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 601298,
+     "layer": 654085
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1730203,
+     "layer": 1890907
+    },
+    "6": {
+     "bits": 8,
+     "busy": 2091427,
+     "layer": 2291146
+    },
+    "10": {
+     "bits": 8,
+     "busy": 860526,
+     "layer": 915516
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1316330,
+     "layer": 1390634
+    },
+    "14": {
+     "bits": 8,
+     "busy": 1169071,
+     "layer": 1333411
+    },
+    "18": {
+     "bits": 4,
+     "busy": 295758,
+     "layer": 322731
+    },
+    "19": {
+     "bits": 4,
+     "busy": 632111,
+     "layer": 684329
+    },
+    "22": {
+     "bits": 4,
+     "busy": 711000,
+     "layer": 837666
+    },
+    "28": {
+     "bits": 8,
+     "busy": 129,
+     "layer": 55893
+    }
+   },
+   "redmule_jobs": {
+    "2": 21,
+    "1": 21,
+    "3": 22,
+    "0": 21
+   },
+   "redmule_busy": {
+    "2": 22710,
+    "1": 22710,
+    "3": 22902,
+    "0": 22710
+   }
+  },
+  "accuracy": {
+   "policy": "8488884448",
+   "samples": 10000,
+   "out_shift": {
+    "0": 3,
+    "3": 0,
+    "6": 5,
+    "10": 3,
+    "11": 5,
+    "14": 6,
+    "18": 0,
+    "19": 0,
+    "22": 0,
+    "28": 5
+   },
+   "exact_correct": 8681,
+   "exact_top1_percent": 86.81,
+   "exact_matches_archive": true,
+   "archived_top1_percent": 86.81,
+   "shifted_correct": 8678,
+   "shifted_top1_percent": 86.78,
+   "predictions_changed": 159,
+   "shifted_scores_sha256": "8479834558703758fa5c2544cbb77387c38e858d208af14cc5cbfc41999726a2",
+   "delta_points": -0.03
+  }
+ },
+ "8448888888": {
+  "how": "HAQ, 75% budget",
+  "top1": 87.04,
+  "old": {
+   "interval": 16717147,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1743947,
+     "layer": 1904546
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1744936,
+     "layer": 1904833
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936149,
+     "layer": 991448
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1739026,
+     "layer": 1821307
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684918,
+     "layer": 2852402
+    },
+    "18": {
+     "bits": 8,
+     "busy": 438161,
+     "layer": 467720
+    },
+    "19": {
+     "bits": 8,
+     "busy": 1302245,
+     "layer": 1368695
+    },
+    "22": {
+     "bits": 8,
+     "busy": 1884544,
+     "layer": 2081386
+    },
+    "28": {
+     "bits": 8,
+     "busy": 130,
+     "layer": 67818
+    }
+   },
+   "redmule_jobs": {},
+   "redmule_busy": {}
+  },
+  "exact": {
+   "interval": 16717147,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1743947,
+     "layer": 1904546
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1744936,
+     "layer": 1904833
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936149,
+     "layer": 991448
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1739026,
+     "layer": 1821307
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684918,
+     "layer": 2852402
+    },
+    "18": {
+     "bits": 8,
+     "busy": 438161,
+     "layer": 467720
+    },
+    "19": {
+     "bits": 8,
+     "busy": 1302245,
+     "layer": 1368695
+    },
+    "22": {
+     "bits": 8,
+     "busy": 1884544,
+     "layer": 2081386
+    },
+    "28": {
+     "bits": 8,
+     "busy": 130,
+     "layer": 67818
+    }
+   },
+   "redmule_jobs": {
+    "2": 43,
+    "1": 43,
+    "3": 45,
+    "0": 43
+   },
+   "redmule_busy": {
+    "2": 66900,
+    "1": 66900,
+    "3": 67284,
+    "0": 66900
+   }
+  },
+  "shift": {
+   "interval": 12927181,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 601298,
+     "layer": 654085
+    },
+    "3": {
+     "bits": 4,
+     "busy": 1730203,
+     "layer": 1890907
+    },
+    "6": {
+     "bits": 4,
+     "busy": 1731198,
+     "layer": 1891056
+    },
+    "10": {
+     "bits": 8,
+     "busy": 860492,
+     "layer": 915752
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1316366,
+     "layer": 1390868
+    },
+    "14": {
+     "bits": 8,
+     "busy": 1168918,
+     "layer": 1333168
+    },
+    "18": {
+     "bits": 8,
+     "busy": 400104,
+     "layer": 429516
+    },
+    "19": {
+     "bits": 8,
+     "busy": 862806,
+     "layer": 925950
+    },
+    "22": {
+     "bits": 8,
+     "busy": 934322,
+     "layer": 1115465
+    },
+    "28": {
+     "bits": 8,
+     "busy": 129,
+     "layer": 55902
+    }
+   },
+   "redmule_jobs": {
+    "2": 21,
+    "1": 21,
+    "3": 22,
+    "0": 21
+   },
+   "redmule_busy": {
+    "2": 23990,
+    "1": 23990,
+    "3": 24182,
+    "0": 23990
+   }
+  },
+  "accuracy": {
+   "policy": "8448888888",
+   "samples": 10000,
+   "out_shift": {
+    "0": 3,
+    "3": 0,
+    "6": 0,
+    "10": 3,
+    "11": 5,
+    "14": 6,
+    "18": 4,
+    "19": 6,
+    "22": 7,
+    "28": 5
+   },
+   "exact_correct": 8704,
+   "exact_top1_percent": 87.04,
+   "exact_matches_archive": true,
+   "archived_top1_percent": 87.04,
+   "shifted_correct": 8705,
+   "shifted_top1_percent": 87.05,
+   "predictions_changed": 62,
+   "shifted_scores_sha256": "a313442c9e2f6a8de9e8ffd147c52e3c619420310e22ad48b317a2872d5b8c7e",
+   "delta_points": 0.01
+  }
+ },
+ "8888888448": {
+  "how": "first search, byte budget",
+  "top1": 86.89,
+  "old": {
+   "interval": 18174953,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 8,
+     "busy": 3341698,
+     "layer": 3545236
+    },
+    "6": {
+     "bits": 8,
+     "busy": 3418504,
+     "layer": 3637396
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936062,
+     "layer": 991460
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1738858,
+     "layer": 1821274
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684765,
+     "layer": 2852384
+    },
+    "18": {
+     "bits": 8,
+     "busy": 438333,
+     "layer": 467955
+    },
+    "19": {
+     "bits": 4,
+     "busy": 636829,
+     "layer": 689113
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718301,
+     "layer": 844817
+    },
+    "28": {
+     "bits": 8,
+     "busy": 131,
+     "layer": 67864
+    }
+   },
+   "redmule_jobs": {},
+   "redmule_busy": {}
+  },
+  "exact": {
+   "interval": 18174953,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 8,
+     "busy": 3341698,
+     "layer": 3545236
+    },
+    "6": {
+     "bits": 8,
+     "busy": 3418504,
+     "layer": 3637396
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936062,
+     "layer": 991460
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1738858,
+     "layer": 1821274
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684765,
+     "layer": 2852384
+    },
+    "18": {
+     "bits": 8,
+     "busy": 438333,
+     "layer": 467955
+    },
+    "19": {
+     "bits": 4,
+     "busy": 636829,
+     "layer": 689113
+    },
+    "22": {
+     "bits": 4,
+     "busy": 718301,
+     "layer": 844817
+    },
+    "28": {
+     "bits": 8,
+     "busy": 131,
+     "layer": 67864
+    }
+   },
+   "redmule_jobs": {
+    "2": 57,
+    "1": 57,
+    "3": 59,
+    "0": 57
+   },
+   "redmule_busy": {
+    "2": 57184,
+    "1": 57184,
+    "3": 57568,
+    "0": 57184
+   }
+  },
+  "shift": {
+   "interval": 13205624,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 601298,
+     "layer": 654085
+    },
+    "3": {
+     "bits": 8,
+     "busy": 2088746,
+     "layer": 2289095
+    },
+    "6": {
+     "bits": 8,
+     "busy": 2091779,
+     "layer": 2291219
+    },
+    "10": {
+     "bits": 8,
+     "busy": 860448,
+     "layer": 915537
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1316121,
+     "layer": 1390434
+    },
+    "14": {
+     "bits": 8,
+     "busy": 1168915,
+     "layer": 1333210
+    },
+    "18": {
+     "bits": 8,
+     "busy": 400232,
+     "layer": 429707
+    },
+    "19": {
+     "bits": 4,
+     "busy": 632137,
+     "layer": 684355
+    },
+    "22": {
+     "bits": 4,
+     "busy": 710887,
+     "layer": 837742
+    },
+    "28": {
+     "bits": 8,
+     "busy": 129,
+     "layer": 55875
+    }
+   },
+   "redmule_jobs": {
+    "2": 21,
+    "1": 21,
+    "3": 22,
+    "0": 21
+   },
+   "redmule_busy": {
+    "2": 24758,
+    "1": 24758,
+    "3": 24950,
+    "0": 24758
+   }
+  },
+  "accuracy": {
+   "policy": "8888888448",
+   "samples": 10000,
+   "out_shift": {
+    "0": 3,
+    "3": 5,
+    "6": 5,
+    "10": 3,
+    "11": 5,
+    "14": 6,
+    "18": 4,
+    "19": 0,
+    "22": 0,
+    "28": 5
+   },
+   "exact_correct": 8689,
+   "exact_top1_percent": 86.89,
+   "exact_matches_archive": true,
+   "archived_top1_percent": 86.89,
+   "shifted_correct": 8679,
+   "shifted_top1_percent": 86.79,
+   "predictions_changed": 183,
+   "shifted_scores_sha256": "f66a850871081d0d02febc1345e06739d637c1f9ef8b52df3011ea26957ba42a",
+   "delta_points": -0.1
+  }
+ },
+ "all8": {
+  "how": "all W8A8",
+  "top1": 87.28,
+  "old": {
+   "interval": 20091197,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 8,
+     "busy": 3341698,
+     "layer": 3545236
+    },
+    "6": {
+     "bits": 8,
+     "busy": 3418504,
+     "layer": 3637396
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936062,
+     "layer": 991460
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1738858,
+     "layer": 1821274
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684765,
+     "layer": 2852384
+    },
+    "18": {
+     "bits": 8,
+     "busy": 438333,
+     "layer": 467955
+    },
+    "19": {
+     "bits": 8,
+     "busy": 1302490,
+     "layer": 1369075
+    },
+    "22": {
+     "bits": 8,
+     "busy": 1884541,
+     "layer": 2081662
+    },
+    "28": {
+     "bits": 8,
+     "busy": 132,
+     "layer": 67847
+    }
+   },
+   "redmule_jobs": {},
+   "redmule_busy": {}
+  },
+  "exact": {
+   "interval": 20091197,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 879126,
+     "layer": 932780
+    },
+    "3": {
+     "bits": 8,
+     "busy": 3341698,
+     "layer": 3545236
+    },
+    "6": {
+     "bits": 8,
+     "busy": 3418504,
+     "layer": 3637396
+    },
+    "10": {
+     "bits": 8,
+     "busy": 936062,
+     "layer": 991460
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1738858,
+     "layer": 1821274
+    },
+    "14": {
+     "bits": 8,
+     "busy": 2684765,
+     "layer": 2852384
+    },
+    "18": {
+     "bits": 8,
+     "busy": 438333,
+     "layer": 467955
+    },
+    "19": {
+     "bits": 8,
+     "busy": 1302490,
+     "layer": 1369075
+    },
+    "22": {
+     "bits": 8,
+     "busy": 1884541,
+     "layer": 2081662
+    },
+    "28": {
+     "bits": 8,
+     "busy": 132,
+     "layer": 67847
+    }
+   },
+   "redmule_jobs": {
+    "2": 67,
+    "1": 67,
+    "3": 69,
+    "0": 67
+   },
+   "redmule_busy": {
+    "2": 83012,
+    "1": 83012,
+    "3": 83396,
+    "0": 83012
+   }
+  },
+  "shift": {
+   "interval": 13725367,
+   "status": "PASS",
+   "predicted": 3,
+   "hashes": 40,
+   "bad": 0,
+   "nodes": {
+    "0": {
+     "bits": 8,
+     "busy": 601298,
+     "layer": 654085
+    },
+    "3": {
+     "bits": 8,
+     "busy": 2088746,
+     "layer": 2289095
+    },
+    "6": {
+     "bits": 8,
+     "busy": 2091779,
+     "layer": 2291219
+    },
+    "10": {
+     "bits": 8,
+     "busy": 860448,
+     "layer": 915537
+    },
+    "11": {
+     "bits": 8,
+     "busy": 1316121,
+     "layer": 1390434
+    },
+    "14": {
+     "bits": 8,
+     "busy": 1168915,
+     "layer": 1333210
+    },
+    "18": {
+     "bits": 8,
+     "busy": 400232,
+     "layer": 429707
+    },
+    "19": {
+     "bits": 8,
+     "busy": 862736,
+     "layer": 926222
+    },
+    "22": {
+     "bits": 8,
+     "busy": 934292,
+     "layer": 1115534
+    },
+    "28": {
+     "bits": 8,
+     "busy": 129,
+     "layer": 55884
+    }
+   },
+   "redmule_jobs": {
+    "2": 21,
+    "1": 21,
+    "3": 22,
+    "0": 21
+   },
+   "redmule_busy": {
+    "2": 28086,
+    "1": 28086,
+    "3": 28278,
+    "0": 28086
+   }
+  },
+  "accuracy": {
+   "policy": "8888888888",
+   "samples": 10000,
+   "out_shift": {
+    "0": 3,
+    "3": 5,
+    "6": 5,
+    "10": 3,
+    "11": 5,
+    "14": 6,
+    "18": 4,
+    "19": 6,
+    "22": 7,
+    "28": 5
+   },
+   "exact_correct": 8728,
+   "exact_top1_percent": 87.28,
+   "exact_matches_archive": true,
+   "archived_top1_percent": 87.28,
+   "shifted_correct": 8728,
+   "shifted_top1_percent": 87.28,
+   "predictions_changed": 73,
+   "shifted_scores_sha256": "150f2dc21123979ac43da271c29c352ef9feadbb3c39bfd1982d19adbd54a24e",
+   "delta_points": 0.0
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "images": 10000,
+ "magia_redmule_correct": 8712,
+ "ort_golden_correct": 8718,
+ "fp32_accumulation": {
+  "correct": 8718,
+  "same_prediction_as_magia": 9984,
+  "same_prediction_as_ort_golden": 9997,
+  "seconds": 12.7
+ },
+ "fp16_accumulation": {
+  "correct": 8715,
+  "same_prediction_as_magia": 9984,
+  "same_prediction_as_ort_golden": 9989,
+  "seconds": 136.0
+ }
+}

@@ -1,0 +1,15 @@
+Tue Dec  8 18:49:10 CET 2026
+BUILD_OK fp16-0-4 image_end=0xcc03b674
+RUN fp16-0-4 rc=0 seconds=391
+[mhartid 2] JACK_GEMM_DONE tile=2 errors=0
+[mhartid 0] JACK_GEMM_DONE tile=0 errors=0
+[mhartid 3] JACK_GEMM_DONE tile=3 errors=0
+[mhartid 1] JACK_GEMM_DONE tile=1 errors=0
+BUILD_OK fp16-4-8 image_end=0xcc046074
+RUN fp16-4-8 rc=0 seconds=346
+[mhartid 2] JACK_GEMM_DONE tile=2 errors=0
+[mhartid 0] JACK_GEMM_DONE tile=0 errors=0
+[mhartid 3] JACK_GEMM_DONE tile=3 errors=0
+[mhartid 1] JACK_GEMM_DONE tile=1 errors=0
+Tue Dec  8 19:01:33 CET 2026
+DONE

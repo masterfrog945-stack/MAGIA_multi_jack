@@ -1,0 +1,222 @@
+[
+ {
+  "node": 0,
+  "bits": 4,
+  "depth": 27,
+  "exact_jobs": 1,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 630,
+  "bound_lo": -750,
+  "shift": 0
+ },
+ {
+  "node": 3,
+  "bits": 4,
+  "depth": 144,
+  "exact_jobs": 1,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 3150,
+  "bound_lo": -3750,
+  "shift": 0
+ },
+ {
+  "node": 6,
+  "bits": 4,
+  "depth": 144,
+  "exact_jobs": 1,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 3285,
+  "bound_lo": -3000,
+  "shift": 0
+ },
+ {
+  "node": 10,
+  "bits": 4,
+  "depth": 16,
+  "exact_jobs": 1,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 630,
+  "bound_lo": -855,
+  "shift": 0
+ },
+ {
+  "node": 11,
+  "bits": 4,
+  "depth": 144,
+  "exact_jobs": 1,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 3285,
+  "bound_lo": -4365,
+  "shift": 0
+ },
+ {
+  "node": 14,
+  "bits": 4,
+  "depth": 288,
+  "exact_jobs": 1,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 6000,
+  "bound_lo": -8400,
+  "shift": 0
+ },
+ {
+  "node": 18,
+  "bits": 4,
+  "depth": 32,
+  "exact_jobs": 1,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 720,
+  "bound_lo": -1245,
+  "shift": 0
+ },
+ {
+  "node": 19,
+  "bits": 4,
+  "depth": 288,
+  "exact_jobs": 1,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 6600,
+  "bound_lo": -7320,
+  "shift": 0
+ },
+ {
+  "node": 22,
+  "bits": 4,
+  "depth": 576,
+  "exact_jobs": 1,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 10905,
+  "bound_lo": -12180,
+  "shift": 0
+ },
+ {
+  "node": 28,
+  "bits": 4,
+  "depth": 64,
+  "exact_jobs": 1,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 1185,
+  "bound_lo": -1740,
+  "shift": 0
+ },
+ {
+  "node": 0,
+  "bits": 8,
+  "depth": 27,
+  "exact_jobs": 2,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 199665,
+  "bound_lo": -221850,
+  "shift": 3
+ },
+ {
+  "node": 3,
+  "bits": 8,
+  "depth": 144,
+  "exact_jobs": 4,
+  "plane_bits": 4,
+  "chunks": 2,
+  "bound_hi": 791775,
+  "bound_lo": -931515,
+  "shift": 5
+ },
+ {
+  "node": 6,
+  "bits": 8,
+  "depth": 144,
+  "exact_jobs": 4,
+  "plane_bits": 4,
+  "chunks": 2,
+  "bound_hi": 907035,
+  "bound_lo": -828495,
+  "shift": 5
+ },
+ {
+  "node": 10,
+  "bits": 8,
+  "depth": 16,
+  "exact_jobs": 2,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 182580,
+  "bound_lo": -254235,
+  "shift": 3
+ },
+ {
+  "node": 11,
+  "bits": 8,
+  "depth": 144,
+  "exact_jobs": 4,
+  "plane_bits": 4,
+  "chunks": 2,
+  "bound_hi": 818550,
+  "bound_lo": -981750,
+  "shift": 5
+ },
+ {
+  "node": 14,
+  "bits": 8,
+  "depth": 288,
+  "exact_jobs": 4,
+  "plane_bits": 2,
+  "chunks": 1,
+  "bound_hi": 1549890,
+  "bound_lo": -1762815,
+  "shift": 6
+ },
+ {
+  "node": 18,
+  "bits": 8,
+  "depth": 32,
+  "exact_jobs": 2,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 212160,
+  "bound_lo": -353940,
+  "shift": 4
+ },
+ {
+  "node": 19,
+  "bits": 8,
+  "depth": 288,
+  "exact_jobs": 4,
+  "plane_bits": 2,
+  "chunks": 1,
+  "bound_hi": 1823760,
+  "bound_lo": -1803105,
+  "shift": 6
+ },
+ {
+  "node": 22,
+  "bits": 8,
+  "depth": 576,
+  "exact_jobs": 8,
+  "plane_bits": 2,
+  "chunks": 2,
+  "bound_hi": 2752980,
+  "bound_lo": -2914650,
+  "shift": 7
+ },
+ {
+  "node": 28,
+  "bits": 8,
+  "depth": 64,
+  "exact_jobs": 2,
+  "plane_bits": 4,
+  "chunks": 1,
+  "bound_hi": 363885,
+  "bound_lo": -534480,
+  "shift": 5
+ }
+]

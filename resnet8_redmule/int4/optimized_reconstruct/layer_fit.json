@@ -1,0 +1,172 @@
+[
+  {
+    "node": 0,
+    "teacher_output_mse": 51.876156192486285,
+    "activation": {
+      "scale": 16.65999984741211,
+      "zero_point": -8,
+      "min": 0.0,
+      "max": 249.9,
+      "observed_min": 0.0,
+      "observed_max": 255.0,
+      "clipping_ratio": 0.98,
+      "reconstruction_mse": 22.905396744957333,
+      "method": "mse",
+      "sampled_values": 2048000
+    },
+    "bias_correction_norm": 9.0327787399292
+  },
+  {
+    "node": 3,
+    "teacher_output_mse": 0.050955095265575436,
+    "activation": {
+      "scale": 0.2196028083562851,
+      "zero_point": -8,
+      "min": 0.0,
+      "max": 3.2940421485900884,
+      "observed_min": 0.0,
+      "observed_max": 7.842957496643066,
+      "clipping_ratio": 0.42000000000000004,
+      "reconstruction_mse": 0.0034521228428234466,
+      "method": "mse",
+      "sampled_values": 2048000
+    },
+    "bias_correction_norm": 0.3298019766807556
+  },
+  {
+    "node": 6,
+    "teacher_output_mse": 0.17935522160094042,
+    "activation": {
+      "scale": 0.32838356494903564,
+      "zero_point": -8,
+      "min": 0.0,
+      "max": 4.9257533073425295,
+      "observed_min": 0.0,
+      "observed_max": 14.487509727478027,
+      "clipping_ratio": 0.34,
+      "reconstruction_mse": 0.007456602217755567,
+      "method": "mse",
+      "sampled_values": 2048000
+    },
+    "bias_correction_norm": 0.5164253115653992
+  },
+  {
+    "node": 10,
+    "teacher_output_mse": 0.021170664865467266,
+    "activation": {
+      "scale": 0.31705498695373535,
+      "zero_point": -8,
+      "min": 0.0,
+      "max": 4.755824604034424,
+      "observed_min": 0.0,
+      "observed_max": 11.323391914367676,
+      "clipping_ratio": 0.42000000000000004,
+      "reconstruction_mse": 0.007755829295950822,
+      "method": "mse",
+      "sampled_values": 2048000
+    },
+    "bias_correction_norm": 0.22078657150268555
+  },
+  {
+    "node": 11,
+    "teacher_output_mse": 0.16909575757545428,
+    "activation": {
+      "scale": 0.31705498695373535,
+      "zero_point": -8,
+      "min": 0.0,
+      "max": 4.755824604034424,
+      "observed_min": 0.0,
+      "observed_max": 11.323391914367676,
+      "clipping_ratio": 0.42000000000000004,
+      "reconstruction_mse": 0.007755829295950822,
+      "method": "mse",
+      "sampled_values": 2048000
+    },
+    "bias_correction_norm": 0.8134820461273193
+  },
+  {
+    "node": 14,
+    "teacher_output_mse": 0.1506320422360355,
+    "activation": {
+      "scale": 0.2611291706562042,
+      "zero_point": -8,
+      "min": 0.0,
+      "max": 3.916937713623047,
+      "observed_min": 0.0,
+      "observed_max": 9.326042175292969,
+      "clipping_ratio": 0.42000000000000004,
+      "reconstruction_mse": 0.003840572784780115,
+      "method": "mse",
+      "sampled_values": 2048000
+    },
+    "bias_correction_norm": 0.603829562664032
+  },
+  {
+    "node": 18,
+    "teacher_output_mse": 0.14652482209596868,
+    "activation": {
+      "scale": 0.45005062222480774,
+      "zero_point": -8,
+      "min": 0.0,
+      "max": 6.750759201049805,
+      "observed_min": 0.0,
+      "observed_max": 12.982229232788086,
+      "clipping_ratio": 0.52,
+      "reconstruction_mse": 0.010282341936220997,
+      "method": "mse",
+      "sampled_values": 2048000
+    },
+    "bias_correction_norm": 0.8642463088035583
+  },
+  {
+    "node": 19,
+    "teacher_output_mse": 0.36050070010258844,
+    "activation": {
+      "scale": 0.45005062222480774,
+      "zero_point": -8,
+      "min": 0.0,
+      "max": 6.750759201049805,
+      "observed_min": 0.0,
+      "observed_max": 12.982229232788086,
+      "clipping_ratio": 0.52,
+      "reconstruction_mse": 0.010282341936220997,
+      "method": "mse",
+      "sampled_values": 2048000
+    },
+    "bias_correction_norm": 1.1220649480819702
+  },
+  {
+    "node": 22,
+    "teacher_output_mse": 0.04481742608146379,
+    "activation": {
+      "scale": 0.1843639612197876,
+      "zero_point": -8,
+      "min": 0.0,
+      "max": 2.765459518432617,
+      "observed_min": 0.0,
+      "observed_max": 6.285135269165039,
+      "clipping_ratio": 0.44,
+      "reconstruction_mse": 0.0009736167523626491,
+      "method": "mse",
+      "sampled_values": 2048000
+    },
+    "bias_correction_norm": 0.22770686447620392
+  },
+  {
+    "node": 28,
+    "teacher_output_mse": 2.0251724499509045,
+    "activation": {
+      "scale": 0.19552773237228394,
+      "zero_point": -8,
+      "min": 0.0,
+      "max": 2.932915878295899,
+      "observed_min": 0.0,
+      "observed_max": 4.888193130493164,
+      "clipping_ratio": 0.6000000000000001,
+      "reconstruction_mse": 0.0038805808615557675,
+      "method": "mse",
+      "sampled_values": 64000
+    },
+    "bias_correction_norm": 3.396935224533081
+  }
+]

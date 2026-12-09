@@ -1,0 +1,23 @@
+JACK_BEGIN sample=0 label=3 tiles=1 diagnostic=1
+JACK_CYCLES hart=0 cycles=0
+HAQ_NODE hart=0 node=0 bits=8 busy=0 layer=0 bad=0
+HAQ_NODE hart=0 node=3 bits=4 busy=0 layer=0 bad=0
+HAQ_NODE hart=0 node=6 bits=4 busy=0 layer=0 bad=0
+HAQ_NODE hart=0 node=10 bits=4 busy=0 layer=0 bad=0
+HAQ_NODE hart=0 node=11 bits=4 busy=0 layer=0 bad=0
+HAQ_NODE hart=0 node=14 bits=8 busy=0 layer=0 bad=0
+HAQ_NODE hart=0 node=18 bits=4 busy=0 layer=0 bad=0
+HAQ_NODE hart=0 node=19 bits=4 busy=0 layer=0 bad=0
+HAQ_NODE hart=0 node=22 bits=4 busy=0 layer=0 bad=0
+HAQ_NODE hart=0 node=28 bits=8 busy=0 layer=0 bad=0
+JACK_SCORE class=0 fp32=37822b8c
+JACK_SCORE class=1 fp32=3a393ac8
+JACK_SCORE class=2 fp32=3904f640
+JACK_SCORE class=3 fp32=3f7e15ff
+JACK_SCORE class=4 fp32=3503edf1
+JACK_SCORE class=5 fp32=3bd3b43c
+JACK_SCORE class=6 fp32=373f6ba1
+JACK_SCORE class=7 fp32=39032cfb
+JACK_SCORE class=8 fp32=37fced81
+JACK_SCORE class=9 fp32=33b2c677
+JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS

@@ -1,0 +1,6 @@
+Tue Dec  8 17:26:14 CET 2026
+BUILD_RTL rc=0 seconds=239
+a2b93486964535f7c620616559efc72b653d39a28e65d780e6b1ed2e78878a3b  /home/joy/master_thesis/dualpath-rtl-20261208/rtl-build/obj_dir/Vmagia_tb
+Tue Dec  8 17:30:13 CET 2026
+DONE
+MONITOR_OK

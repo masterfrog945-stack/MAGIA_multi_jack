@@ -1,0 +1,808 @@
+# fp16-all16-s0: run rc=0 seconds=4653; MAGIA 34e502323a54806960a85b6419839ec5a1a11fa0 SDK 20bb60c2be573da5f9bdbba10e80ecdf82d10946
+# run.log without per-10us progress lines
+make: Entering directory '/home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/sdk'
+Magia is available at https://github.com/pulp-platform/MAGIA.git
+please run "source setup_env.sh" in the magia folder before running this script
+and make sure the risc-v objdump binary is visible on path using "which riscv32-unknown-elf-objdump".
+make rtl_stimuli test=resnet8_jack_w4a4 core=CV32E40P
+make[1]: Entering directory '/home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/sdk'
+mkdir -p /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build
+cp /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/sdk/build/bin/resnet8_jack_w4a4 /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/verif
+riscv64-unknown-elf-objcopy --srec-len 1 --output-target=srec /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/verif /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/verif.s19
+/home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/sdk/build/tools/s19tomem /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/verif.s19 /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/stim_instr.txt /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/stim_data.txt
+riscv64-unknown-elf-objdump -d -S -Mmarch= /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/verif > /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/verif.dump
+riscv64-unknown-elf-objdump: unrecognized disassembler option with '=': march=
+riscv64-unknown-elf-objdump -d -l -s -Mmarch= /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/verif > /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/verif.objdump
+riscv64-unknown-elf-objdump: unrecognized disassembler option with '=': march=
+python3 scripts/objdump2itb.py /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/verif.objdump > /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run/build/verif.itb
+/home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/sdk/scripts/objdump2itb.py:77: SyntaxWarning: invalid escape sequence '\S'
+  FUNC_PATTERN     = "(?P<addr>[0-9a-f]{8}) <(?P<name>\S*)>:"
+/home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/sdk/scripts/objdump2itb.py:83: SyntaxWarning: invalid escape sequence '\s'
+  INST_PATTERN     = "(?P<addr>[0-9a-f]{1,8}):\t*(?P<mcode>[0-9a-f]{4}([0-9a-f]{4})?)\s{2,}(?P<asm>[a-z].*)$"
+/home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/sdk/scripts/objdump2itb.py:89: SyntaxWarning: invalid escape sequence '\S'
+  SRC_FILE_PATTERN = "^(?P<dir>/\S+)/(?P<file>[^/\s]+):(?P<line>[0-9]*)$" 
+make[1]: Leaving directory '/home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/sdk'
+set -o pipefail												 	 && \
+cd /home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/run												 	 && \
+"/home/joy/master_thesis/haq-redmule-integration-20261129/rtl-build/obj_dir/Vmagia_tb"											\
+  +INST_HEX=build/stim_instr.txt										\
+  +DATA_HEX=build/stim_data.txt										\
+  +INST_ENTRY=0xCC000000											\
+  +DATA_ENTRY=0xCC010000											\
+  +BOOT_ADDR=0xCC000080											\
+  +itb_file=build/verif.itb												\
+  					\
+  2>&1 | tee transcript_verilator
+[CORE_TRACER 39] Output filename is: trace_core_00000027.log
+[CORE_TRACER 38] Output filename is: trace_core_00000026.log
+[CORE_TRACER 37] Output filename is: trace_core_00000025.log
+[CORE_TRACER 36] Output filename is: trace_core_00000024.log
+[CORE_TRACER 35] Output filename is: trace_core_00000023.log
+[CORE_TRACER 34] Output filename is: trace_core_00000022.log
+[CORE_TRACER 33] Output filename is: trace_core_00000021.log
+[CORE_TRACER 32] Output filename is: trace_core_00000020.log
+[CORE_TRACER  3] Output filename is: trace_core_00000003.log
+[CORE_TRACER 23] Output filename is: trace_core_00000017.log
+[CORE_TRACER 22] Output filename is: trace_core_00000016.log
+[CORE_TRACER 21] Output filename is: trace_core_00000015.log
+[CORE_TRACER 20] Output filename is: trace_core_00000014.log
+[CORE_TRACER 19] Output filename is: trace_core_00000013.log
+[CORE_TRACER 18] Output filename is: trace_core_00000012.log
+[CORE_TRACER 17] Output filename is: trace_core_00000011.log
+[CORE_TRACER 16] Output filename is: trace_core_00000010.log
+[CORE_TRACER  1] Output filename is: trace_core_00000001.log
+[CORE_TRACER 31] Output filename is: trace_core_0000001f.log
+[CORE_TRACER 30] Output filename is: trace_core_0000001e.log
+[CORE_TRACER 29] Output filename is: trace_core_0000001d.log
+[CORE_TRACER 28] Output filename is: trace_core_0000001c.log
+[CORE_TRACER 27] Output filename is: trace_core_0000001b.log
+[CORE_TRACER 26] Output filename is: trace_core_0000001a.log
+[CORE_TRACER 25] Output filename is: trace_core_00000019.log
+[CORE_TRACER 24] Output filename is: trace_core_00000018.log
+[CORE_TRACER  2] Output filename is: trace_core_00000002.log
+[CORE_TRACER 15] Output filename is: trace_core_0000000f.log
+[CORE_TRACER 14] Output filename is: trace_core_0000000e.log
+[CORE_TRACER 13] Output filename is: trace_core_0000000d.log
+[CORE_TRACER 12] Output filename is: trace_core_0000000c.log
+[CORE_TRACER 11] Output filename is: trace_core_0000000b.log
+[CORE_TRACER 10] Output filename is: trace_core_0000000a.log
+[CORE_TRACER  9] Output filename is: trace_core_00000009.log
+[CORE_TRACER  8] Output filename is: trace_core_00000008.log
+[CORE_TRACER  0] Output filename is: trace_core_00000000.log
+[mhartid 0] JACK_BEGIN sample=0 label=3 tiles=4 diagnostic=0
+JACK_RTL_START tile=0 tick=269515
+[2471141000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd0c by ID 0x7.
+[2471141000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd0d by ID 0x7.
+[2471141000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd0e by ID 0x7.
+[2471141000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd0f by ID 0x7.
+[2498091000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400cc by ID 0x7.
+[2498091000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400cd by ID 0x7.
+[2498091000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400ce by ID 0x7.
+[2498091000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400cf by ID 0x7.
+[2603406000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402ac by ID 0x7.
+[2603406000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402ad by ID 0x7.
+[2603406000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402ae by ID 0x7.
+[2603406000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402af by ID 0x7.
+[2629041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13feec by ID 0x7.
+[2629041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13feed by ID 0x7.
+[2629041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13feee by ID 0x7.
+[2629041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13feef by ID 0x7.
+[11713636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd3c by ID 0x7.
+[11713636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd3d by ID 0x7.
+[11713636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd3e by ID 0x7.
+[11713636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd3f by ID 0x7.
+[11830526000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400fc by ID 0x7.
+[11830526000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400fd by ID 0x7.
+[11830526000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400fe by ID 0x7.
+[11830526000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400ff by ID 0x7.
+[12018546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402dc by ID 0x7.
+[12018546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402dd by ID 0x7.
+[12018546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402de by ID 0x7.
+[12018546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402df by ID 0x7.
+[12117211000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff1c by ID 0x7.
+[12117211000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff1d by ID 0x7.
+[12117211000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff1e by ID 0x7.
+[12117211000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff1f by ID 0x7.
+[21173751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd6c by ID 0x7.
+[21173751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd6d by ID 0x7.
+[21173751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd6e by ID 0x7.
+[21173751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd6f by ID 0x7.
+[21287561000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14012c by ID 0x7.
+[21287561000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14012d by ID 0x7.
+[21287561000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14012e by ID 0x7.
+[21287561000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14012f by ID 0x7.
+[21475866000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14030c by ID 0x7.
+[21475866000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14030d by ID 0x7.
+[21475866000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14030e by ID 0x7.
+[21475866000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14030f by ID 0x7.
+[21584201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff4c by ID 0x7.
+[21584201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff4d by ID 0x7.
+[21584201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff4e by ID 0x7.
+[21584201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff4f by ID 0x7.
+[26423971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14016c by ID 0x7.
+[26423971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14016d by ID 0x7.
+[26423971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14016e by ID 0x7.
+[26423971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14016f by ID 0x7.
+[26441596000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdac by ID 0x7.
+[26441596000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdad by ID 0x7.
+[26441596000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdae by ID 0x7.
+[26441596000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdaf by ID 0x7.
+[26565666000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff8c by ID 0x7.
+[26565666000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff8d by ID 0x7.
+[26565666000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff8e by ID 0x7.
+[26565666000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff8f by ID 0x7.
+[26566356000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14034c by ID 0x7.
+[26566356000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14034d by ID 0x7.
+[26566356000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14034e by ID 0x7.
+[26566356000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14034f by ID 0x7.
+[29707936000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14017c by ID 0x7.
+[29707936000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14017d by ID 0x7.
+[29707936000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14017e by ID 0x7.
+[29707936000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14017f by ID 0x7.
+[29726041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdbc by ID 0x7.
+[29726041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdbd by ID 0x7.
+[29726041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdbe by ID 0x7.
+[29726041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdbf by ID 0x7.
+[29794636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14035c by ID 0x7.
+[29794636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14035d by ID 0x7.
+[29794636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14035e by ID 0x7.
+[29794636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14035f by ID 0x7.
+[29917446000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff9c by ID 0x7.
+[29917446000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff9d by ID 0x7.
+[29917446000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff9e by ID 0x7.
+[29917446000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff9f by ID 0x7.
+[34951816000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdec by ID 0x7.
+[34951816000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fded by ID 0x7.
+[34951816000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdee by ID 0x7.
+[34951816000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdef by ID 0x7.
+[35078891000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401ac by ID 0x7.
+[35078891000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401ad by ID 0x7.
+[35078891000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401ae by ID 0x7.
+[35078891000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401af by ID 0x7.
+[35172961000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14038c by ID 0x7.
+[35172961000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14038d by ID 0x7.
+[35172961000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14038e by ID 0x7.
+[35172961000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14038f by ID 0x7.
+[35299951000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffcc by ID 0x7.
+[35299951000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffcd by ID 0x7.
+[35299951000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffce by ID 0x7.
+[35299951000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffcf by ID 0x7.
+[37775486000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401ec by ID 0x7.
+[37775486000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401ed by ID 0x7.
+[37775486000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401ee by ID 0x7.
+[37775486000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401ef by ID 0x7.
+[37783051000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe2c by ID 0x7.
+[37783051000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe2d by ID 0x7.
+[37783051000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe2e by ID 0x7.
+[37783051000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe2f by ID 0x7.
+[37858156000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403cc by ID 0x7.
+[37858156000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403cd by ID 0x7.
+[37858156000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403ce by ID 0x7.
+[37858156000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403cf by ID 0x7.
+[37859751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14000c by ID 0x7.
+[37859751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14000d by ID 0x7.
+[37859751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14000e by ID 0x7.
+[37859751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14000f by ID 0x7.
+[40450766000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401fc by ID 0x7.
+[40450766000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401fd by ID 0x7.
+[40450766000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401fe by ID 0x7.
+[40450766000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401ff by ID 0x7.
+[40456971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe3c by ID 0x7.
+[40456971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe3d by ID 0x7.
+[40456971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe3e by ID 0x7.
+[40456971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe3f by ID 0x7.
+[40618431000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403dc by ID 0x7.
+[40618431000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403dd by ID 0x7.
+[40618431000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403de by ID 0x7.
+[40618431000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403df by ID 0x7.
+[40738621000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14001c by ID 0x7.
+[40738621000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14001d by ID 0x7.
+[40738621000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14001e by ID 0x7.
+[40738621000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14001f by ID 0x7.
+[45247646000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe6c by ID 0x7.
+[45247646000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe6d by ID 0x7.
+[45247646000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe6e by ID 0x7.
+[45247646000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe6f by ID 0x7.
+[45362166000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14022c by ID 0x7.
+[45362166000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14022d by ID 0x7.
+[45362166000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14022e by ID 0x7.
+[45362166000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14022f by ID 0x7.
+[45733426000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14040c by ID 0x7.
+[45733426000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14040d by ID 0x7.
+[45733426000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14040e by ID 0x7.
+[45733426000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14040f by ID 0x7.
+[45850146000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14004c by ID 0x7.
+[45850146000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14004d by ID 0x7.
+[45850146000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14004e by ID 0x7.
+[45850146000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14004f by ID 0x7.
+[46779906000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fecc by ID 0x7.
+[46779906000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fecd by ID 0x7.
+[46779906000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fece by ID 0x7.
+[46779906000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fecf by ID 0x7.
+[46779971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14028c by ID 0x7.
+[46779971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14028d by ID 0x7.
+[46779971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14028e by ID 0x7.
+[46779971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14028f by ID 0x7.
+[46780111000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400ac by ID 0x7.
+[46780111000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400ad by ID 0x7.
+[46780111000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400ae by ID 0x7.
+[46780111000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400af by ID 0x7.
+[46988771000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14046c by ID 0x7.
+[46988771000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14046d by ID 0x7.
+[46988771000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14046e by ID 0x7.
+[46988771000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14046f by ID 0x7.
+JACK_RTL_INTERVAL tile=0 cycles=9401364
+[mhartid 0] JACK_CYCLES hart=0 cycles=9401415
+[47290511000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce1 by ID 0x7.
+[47290511000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[mhartid 2] JACK_CYCLES hart=2 cycles=9401344
+[47291516000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce1 by ID 0x7.
+[47291516000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[mhartid 1] JACK_CYCLES hart=1 cycles=9401283
+[mhartid 3] JACK_CYCLES hart=3 cycles=9401288
+[47294101000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce1 by ID 0x7.
+[47294101000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[47294161000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce1 by ID 0x7.
+[47294161000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[mhartid 0] HAQ_NODE hart=0 node=0 bits=16 busy=440172 layer=471884 bad=0
+[47317886000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce1 by ID 0x7.
+[47317886000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[47318006000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[mhartid 2] HAQ_NODE hart=2 node=0 bits=16 busy=445581 layer=471890 bad=0
+[47318871000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce1 by ID 0x7.
+[47318871000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[47318991000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[mhartid 1] HAQ_NODE hart=1 node=0 bits=16 busy=471683 layer=471815 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=0 bits=16 busy=466550 layer=471813 bad=0
+[47325566000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce1 by ID 0x7.
+[47325566000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[47325706000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[47325756000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce1 by ID 0x7.
+[47325756000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[47325896000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce2 by ID 0x7.
+[mhartid 0] HAQ_NODE hart=0 node=3 bits=16 busy=1417089 layer=1497923 bad=0
+[47345541000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce4 by ID 0x7.
+[47345541000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce5 by ID 0x7.
+[47345541000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47345661000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce5 by ID 0x7.
+[47345661000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47345766000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[mhartid 2] HAQ_NODE hart=2 node=3 bits=16 busy=1440470 layer=1497924 bad=0
+[47346546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce4 by ID 0x7.
+[47346546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce5 by ID 0x7.
+[47346546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47346666000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce5 by ID 0x7.
+[47346666000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47346771000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[mhartid 1] HAQ_NODE hart=1 node=3 bits=16 busy=1497786 layer=1497913 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=3 bits=16 busy=1478031 layer=1497880 bad=0
+[47357381000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce4 by ID 0x7.
+[47357381000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce5 by ID 0x7.
+[47357381000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47357471000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce4 by ID 0x7.
+[47357471000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce5 by ID 0x7.
+[47357471000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47357526000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce5 by ID 0x7.
+[47357526000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47357611000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce5 by ID 0x7.
+[47357611000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47357651000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47357746000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[mhartid 0] HAQ_NODE hart=0 node=6 bits=16 busy=1411115 layer=1493317 bad=0
+[47373291000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47373411000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce8 by ID 0x7.
+[47373411000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce9 by ID 0x7.
+[47373516000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce9 by ID 0x7.
+[mhartid 2] HAQ_NODE hart=2 node=6 bits=16 busy=1433870 layer=1493315 bad=0
+[47374246000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47374366000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce8 by ID 0x7.
+[47374366000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce9 by ID 0x7.
+[47374471000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce9 by ID 0x7.
+[mhartid 1] HAQ_NODE hart=1 node=6 bits=16 busy=1493187 layer=1493314 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=6 bits=16 busy=1471538 layer=1493322 bad=0
+[47389056000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47389196000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce8 by ID 0x7.
+[47389196000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce9 by ID 0x7.
+[47389226000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce7 by ID 0x7.
+[47389336000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce9 by ID 0x7.
+[47389366000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce8 by ID 0x7.
+[47389366000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce9 by ID 0x7.
+[47389491000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fce9 by ID 0x7.
+[mhartid 0] HAQ_NODE hart=0 node=10 bits=16 busy=319413 layer=344476 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=10 bits=16 busy=315901 layer=344492 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=10 bits=16 busy=344234 layer=344481 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=10 bits=16 busy=344366 layer=344493 bad=0
+[mhartid 0] HAQ_NODE hart=0 node=11 bits=16 busy=631685 layer=670084 bad=0
+[47427986000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcec by ID 0x7.
+[47427986000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fced by ID 0x7.
+[47427986000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47428106000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fced by ID 0x7.
+[47428106000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47428211000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[mhartid 2] HAQ_NODE hart=2 node=11 bits=16 busy=628058 layer=670075 bad=0
+[47429016000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcec by ID 0x7.
+[47429016000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fced by ID 0x7.
+[47429016000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47429136000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fced by ID 0x7.
+[47429136000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47429241000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[mhartid 1] HAQ_NODE hart=1 node=11 bits=16 busy=669946 layer=670073 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=11 bits=16 busy=645367 layer=670040 bad=0
+[47452116000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcec by ID 0x7.
+[47452116000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fced by ID 0x7.
+[47452116000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47452246000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcec by ID 0x7.
+[47452246000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fced by ID 0x7.
+[47452246000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47452256000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fced by ID 0x7.
+[47452256000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47452381000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47452386000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fced by ID 0x7.
+[47452386000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47452511000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[mhartid 0] HAQ_NODE hart=0 node=14 bits=16 busy=806153 layer=875899 bad=0
+[47455386000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47455506000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf0 by ID 0x7.
+[47455506000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf1 by ID 0x7.
+[47455611000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf1 by ID 0x7.
+[mhartid 2] HAQ_NODE hart=2 node=14 bits=16 busy=831567 layer=875897 bad=0
+[47456426000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47456546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf0 by ID 0x7.
+[47456546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf1 by ID 0x7.
+[47456651000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf1 by ID 0x7.
+[mhartid 0] HAQ_NODE hart=0 node=18 bits=16 busy=169534 layer=184992 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=14 bits=16 busy=875734 layer=875861 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=14 bits=16 busy=850374 layer=875884 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=18 bits=16 busy=168018 layer=184988 bad=0
+[47483666000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47483706000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcef by ID 0x7.
+[47483806000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf0 by ID 0x7.
+[47483806000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf1 by ID 0x7.
+[47483846000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf0 by ID 0x7.
+[47483846000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf1 by ID 0x7.
+[47483951000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf1 by ID 0x7.
+[47483971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf1 by ID 0x7.
+[mhartid 0] HAQ_NODE hart=0 node=19 bits=16 busy=519179 layer=575623 bad=0
+[47510106000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf4 by ID 0x7.
+[47510106000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf5 by ID 0x7.
+[47510106000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47510231000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf5 by ID 0x7.
+[47510231000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47510336000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[mhartid 2] HAQ_NODE hart=2 node=19 bits=16 busy=517942 layer=575628 bad=0
+[47511161000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf4 by ID 0x7.
+[47511161000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf5 by ID 0x7.
+[47511161000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47511281000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf5 by ID 0x7.
+[47511281000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47511386000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[mhartid 1] HAQ_NODE hart=1 node=18 bits=16 busy=184863 layer=184990 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=18 bits=16 busy=184541 layer=184977 bad=0
+[mhartid 0] HAQ_NODE hart=0 node=22 bits=16 busy=800106 layer=920720 bad=0
+[47537556000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47537691000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf8 by ID 0x7.
+[47537691000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf9 by ID 0x7.
+[47537691000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47537691000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47537796000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf9 by ID 0x7.
+[47537796000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47537796000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47537921000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47537921000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47538026000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[mhartid 2] HAQ_NODE hart=2 node=22 bits=16 busy=823005 layer=920714 bad=0
+[47538131000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfd by ID 0x7.
+[47538131000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfe by ID 0x7.
+[47538131000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcff by ID 0x7.
+[47538581000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47538701000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf8 by ID 0x7.
+[47538701000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf9 by ID 0x7.
+[47538701000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47538701000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47538806000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf9 by ID 0x7.
+[47538806000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47538806000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47538911000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47538911000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47539016000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47539121000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfd by ID 0x7.
+[47539121000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfe by ID 0x7.
+[47539121000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcff by ID 0x7.
+[mhartid 1] HAQ_NODE hart=1 node=19 bits=16 busy=575483 layer=575610 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=19 bits=16 busy=551455 layer=575606 bad=0
+[47546586000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf4 by ID 0x7.
+[47546586000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf5 by ID 0x7.
+[47546586000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47546591000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf4 by ID 0x7.
+[47546591000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf5 by ID 0x7.
+[47546591000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47546741000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf5 by ID 0x7.
+[47546741000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47546746000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf5 by ID 0x7.
+[47546746000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47546866000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47546871000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[mhartid 0] HAQ_NODE hart=0 node=28 bits=16 busy=165 layer=42044 bad=0
+[47564116000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfd by ID 0x7.
+[47564116000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfe by ID 0x7.
+[47564116000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcff by ID 0x7.
+[mhartid 2] HAQ_NODE hart=2 node=28 bits=16 busy=183 layer=42053 bad=0
+[47565186000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfd by ID 0x7.
+[47565186000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfe by ID 0x7.
+[47565186000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcff by ID 0x7.
+[mhartid 3] HAQ_NODE hart=3 node=22 bits=16 busy=897239 layer=920697 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=22 bits=16 busy=920588 layer=920715 bad=0
+[47577991000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47578131000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf8 by ID 0x7.
+[47578131000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf9 by ID 0x7.
+[47578131000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47578131000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47578186000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf7 by ID 0x7.
+[47578256000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf9 by ID 0x7.
+[47578256000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47578256000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47578326000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf8 by ID 0x7.
+[47578326000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf9 by ID 0x7.
+[47578326000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47578326000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47578381000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47578381000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47578466000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcf9 by ID 0x7.
+[47578466000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47578466000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47578506000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[mhartid 0] JACK_SCORE class=0 fp32=37082cd4
+[47578591000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfa by ID 0x7.
+[47578591000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47578631000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfd by ID 0x7.
+[47578631000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfe by ID 0x7.
+[47578631000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcff by ID 0x7.
+[47578746000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfb by ID 0x7.
+[47578871000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfd by ID 0x7.
+[47578871000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfe by ID 0x7.
+[47578871000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcff by ID 0x7.
+[mhartid 0] JACK_SCORE class=1 fp32=394e0339
+[mhartid 0] JACK_SCORE class=2 fp32=38731e03
+[mhartid 3] HAQ_NODE hart=3 node=28 bits=16 busy=41925 layer=42052 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=28 bits=16 busy=188 layer=42030 bad=0
+[47608971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfd by ID 0x7.
+[47608971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfe by ID 0x7.
+[47608971000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[1].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcff by ID 0x7.
+[47609021000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfd by ID 0x7.
+[47609021000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcfe by ID 0x7.
+[47609021000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fcff by ID 0x7.
+[mhartid 0] JACK_SCORE class=3 fp32=3f7fa1e5
+[mhartid 0] JACK_SCORE class=4 fp32=343e1489
+[mhartid 0] JACK_SCORE class=5 fp32=3a8702cf
+[mhartid 0] JACK_SCORE class=6 fp32=390247a8
+[mhartid 0] JACK_SCORE class=7 fp32=369f6efe
+[mhartid 0] JACK_SCORE class=8 fp32=376c403c
+[mhartid 0] JACK_SCORE class=9 fp32=33916816
+[47698681000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd1c by ID 0x7.
+[47698681000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd1d by ID 0x7.
+[47698681000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd1e by ID 0x7.
+[47698681000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd1f by ID 0x7.
+[47698771000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd2c by ID 0x7.
+[47698771000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd2d by ID 0x7.
+[47698771000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd2e by ID 0x7.
+[47698771000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd2f by ID 0x7.
+[47698951000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd4c by ID 0x7.
+[47698951000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd4d by ID 0x7.
+[47698951000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd4e by ID 0x7.
+[47698951000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd4f by ID 0x7.
+[47699041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd5c by ID 0x7.
+[47699041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd5d by ID 0x7.
+[47699041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd5e by ID 0x7.
+[47699041000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd5f by ID 0x7.
+[47699221000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd7c by ID 0x7.
+[47699221000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd7d by ID 0x7.
+[47699221000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd7e by ID 0x7.
+[47699221000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd7f by ID 0x7.
+[47699311000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd8c by ID 0x7.
+[47699311000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd8d by ID 0x7.
+[47699311000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd8e by ID 0x7.
+[47699311000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd8f by ID 0x7.
+[47699401000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd9c by ID 0x7.
+[47699401000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd9d by ID 0x7.
+[47699401000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd9e by ID 0x7.
+[47699401000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fd9f by ID 0x7.
+[47699671000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdcc by ID 0x7.
+[47699671000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdcd by ID 0x7.
+[47699671000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdce by ID 0x7.
+[47699671000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdcf by ID 0x7.
+[47699761000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fddc by ID 0x7.
+[47699761000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fddd by ID 0x7.
+[47699761000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdde by ID 0x7.
+[47699761000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fddf by ID 0x7.
+[47699941000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdfc by ID 0x7.
+[47699941000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdfd by ID 0x7.
+[47699941000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdfe by ID 0x7.
+[47699941000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fdff by ID 0x7.
+[47700031000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe0c by ID 0x7.
+[47700031000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe0d by ID 0x7.
+[47700031000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe0e by ID 0x7.
+[47700031000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe0f by ID 0x7.
+[47700121000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe1c by ID 0x7.
+[47700121000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe1d by ID 0x7.
+[47700121000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe1e by ID 0x7.
+[47700121000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe1f by ID 0x7.
+[47700391000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe4c by ID 0x7.
+[47700391000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe4d by ID 0x7.
+[47700391000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe4e by ID 0x7.
+[47700391000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe4f by ID 0x7.
+[47700481000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe5c by ID 0x7.
+[47700481000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe5d by ID 0x7.
+[47700481000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe5e by ID 0x7.
+[47700481000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe5f by ID 0x7.
+[47700661000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe7c by ID 0x7.
+[47700661000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe7d by ID 0x7.
+[47700661000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe7e by ID 0x7.
+[47700661000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe7f by ID 0x7.
+[47700751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe8c by ID 0x7.
+[47700751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe8d by ID 0x7.
+[47700751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe8e by ID 0x7.
+[47700751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe8f by ID 0x7.
+[47700841000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe9c by ID 0x7.
+[47700841000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe9d by ID 0x7.
+[47700841000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe9e by ID 0x7.
+[47700841000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fe9f by ID 0x7.
+[47700931000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13feac by ID 0x7.
+[47700931000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fead by ID 0x7.
+[47700931000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13feae by ID 0x7.
+[47700931000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13feaf by ID 0x7.
+[47701021000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13febc by ID 0x7.
+[47701021000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13febd by ID 0x7.
+[47701021000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13febe by ID 0x7.
+[47701021000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13febf by ID 0x7.
+[47701201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fedc by ID 0x7.
+[47701201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fedd by ID 0x7.
+[47701201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fede by ID 0x7.
+[47701201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fedf by ID 0x7.
+[47701481000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fefc by ID 0x7.
+[47701481000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fefd by ID 0x7.
+[47701481000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fefe by ID 0x7.
+[47701481000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13feff by ID 0x7.
+[47701571000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff0c by ID 0x7.
+[47701571000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff0d by ID 0x7.
+[47701571000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff0e by ID 0x7.
+[47701571000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff0f by ID 0x7.
+[47701751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff2c by ID 0x7.
+[47701751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff2d by ID 0x7.
+[47701751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff2e by ID 0x7.
+[47701751000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff2f by ID 0x7.
+[47701841000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff3c by ID 0x7.
+[47701841000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff3d by ID 0x7.
+[47701841000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff3e by ID 0x7.
+[47701841000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff3f by ID 0x7.
+[47702021000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff5c by ID 0x7.
+[47702021000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff5d by ID 0x7.
+[47702021000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff5e by ID 0x7.
+[47702021000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff5f by ID 0x7.
+[47702111000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff6c by ID 0x7.
+[47702111000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff6d by ID 0x7.
+[47702111000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff6e by ID 0x7.
+[47702111000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff6f by ID 0x7.
+[47702201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff7c by ID 0x7.
+[47702201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff7d by ID 0x7.
+[47702201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff7e by ID 0x7.
+[47702201000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ff7f by ID 0x7.
+[47702471000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffac by ID 0x7.
+[47702471000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffad by ID 0x7.
+[47702471000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffae by ID 0x7.
+[47702471000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffaf by ID 0x7.
+[47702561000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffbc by ID 0x7.
+[47702561000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffbd by ID 0x7.
+[47702561000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffbe by ID 0x7.
+[47702561000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffbf by ID 0x7.
+[47702741000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffdc by ID 0x7.
+[47702741000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffdd by ID 0x7.
+[47702741000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffde by ID 0x7.
+[47702741000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffdf by ID 0x7.
+[47702831000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffec by ID 0x7.
+[47702831000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffed by ID 0x7.
+[47702831000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffee by ID 0x7.
+[47702831000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffef by ID 0x7.
+[47702921000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fffc by ID 0x7.
+[47702921000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fffd by ID 0x7.
+[47702921000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13fffe by ID 0x7.
+[47702921000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc13ffff by ID 0x7.
+[47703191000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14002c by ID 0x7.
+[47703191000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14002d by ID 0x7.
+[47703191000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14002e by ID 0x7.
+[47703191000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14002f by ID 0x7.
+[47703281000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14003c by ID 0x7.
+[47703281000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14003d by ID 0x7.
+[47703281000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14003e by ID 0x7.
+[47703281000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14003f by ID 0x7.
+[47703461000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14005c by ID 0x7.
+[47703461000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14005d by ID 0x7.
+[47703461000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14005e by ID 0x7.
+[47703461000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14005f by ID 0x7.
+[47703551000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14006c by ID 0x7.
+[47703551000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14006d by ID 0x7.
+[47703551000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14006e by ID 0x7.
+[47703551000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14006f by ID 0x7.
+[47703641000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14007c by ID 0x7.
+[47703641000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14007d by ID 0x7.
+[47703641000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14007e by ID 0x7.
+[47703641000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14007f by ID 0x7.
+[47703731000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14008c by ID 0x7.
+[47703731000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14008d by ID 0x7.
+[47703731000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14008e by ID 0x7.
+[47703731000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14008f by ID 0x7.
+[47703821000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14009c by ID 0x7.
+[47703821000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14009d by ID 0x7.
+[47703821000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14009e by ID 0x7.
+[47703821000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14009f by ID 0x7.
+[47704001000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400bc by ID 0x7.
+[47704001000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400bd by ID 0x7.
+[47704001000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400be by ID 0x7.
+[47704001000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400bf by ID 0x7.
+[47704196000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400dc by ID 0x7.
+[47704196000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400dd by ID 0x7.
+[47704196000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400de by ID 0x7.
+[47704196000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400df by ID 0x7.
+[47704286000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400ec by ID 0x7.
+[47704286000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400ed by ID 0x7.
+[47704286000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400ee by ID 0x7.
+[47704286000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1400ef by ID 0x7.
+[47704466000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14010c by ID 0x7.
+[47704466000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14010d by ID 0x7.
+[47704466000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14010e by ID 0x7.
+[47704466000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14010f by ID 0x7.
+[47704556000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14011c by ID 0x7.
+[47704556000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14011d by ID 0x7.
+[47704556000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14011e by ID 0x7.
+[47704556000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14011f by ID 0x7.
+[47704736000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14013c by ID 0x7.
+[47704736000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14013d by ID 0x7.
+[47704736000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14013e by ID 0x7.
+[47704736000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14013f by ID 0x7.
+[47704826000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14014c by ID 0x7.
+[47704826000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14014d by ID 0x7.
+[47704826000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14014e by ID 0x7.
+[47704826000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14014f by ID 0x7.
+[47704916000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14015c by ID 0x7.
+[47704916000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14015d by ID 0x7.
+[47704916000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14015e by ID 0x7.
+[47704916000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14015f by ID 0x7.
+[47705186000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14018c by ID 0x7.
+[47705186000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14018d by ID 0x7.
+[47705186000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14018e by ID 0x7.
+[47705186000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14018f by ID 0x7.
+[47705276000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14019c by ID 0x7.
+[47705276000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14019d by ID 0x7.
+[47705276000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14019e by ID 0x7.
+[47705276000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14019f by ID 0x7.
+[47705456000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401bc by ID 0x7.
+[47705456000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401bd by ID 0x7.
+[47705456000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401be by ID 0x7.
+[47705456000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401bf by ID 0x7.
+[47705546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401cc by ID 0x7.
+[47705546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401cd by ID 0x7.
+[47705546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401ce by ID 0x7.
+[47705546000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401cf by ID 0x7.
+[47705636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401dc by ID 0x7.
+[47705636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401dd by ID 0x7.
+[47705636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401de by ID 0x7.
+[47705636000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1401df by ID 0x7.
+[47705906000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14020c by ID 0x7.
+[47705906000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14020d by ID 0x7.
+[47705906000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14020e by ID 0x7.
+[47705906000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14020f by ID 0x7.
+[47705996000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14021c by ID 0x7.
+[47705996000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14021d by ID 0x7.
+[47705996000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14021e by ID 0x7.
+[47705996000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14021f by ID 0x7.
+[47706176000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14023c by ID 0x7.
+[47706176000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14023d by ID 0x7.
+[47706176000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14023e by ID 0x7.
+[47706176000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14023f by ID 0x7.
+[47706266000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14024c by ID 0x7.
+[47706266000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14024d by ID 0x7.
+[47706266000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14024e by ID 0x7.
+[47706266000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14024f by ID 0x7.
+[47706356000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14025c by ID 0x7.
+[47706356000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14025d by ID 0x7.
+[47706356000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14025e by ID 0x7.
+[47706356000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14025f by ID 0x7.
+[47706446000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14026c by ID 0x7.
+[47706446000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14026d by ID 0x7.
+[47706446000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14026e by ID 0x7.
+[47706446000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14026f by ID 0x7.
+[47706536000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14027c by ID 0x7.
+[47706536000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14027d by ID 0x7.
+[47706536000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14027e by ID 0x7.
+[47706536000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14027f by ID 0x7.
+[47706716000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14029c by ID 0x7.
+[47706716000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14029d by ID 0x7.
+[47706716000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14029e by ID 0x7.
+[47706716000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14029f by ID 0x7.
+[47706911000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402bc by ID 0x7.
+[47706911000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402bd by ID 0x7.
+[47706911000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402be by ID 0x7.
+[47706911000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402bf by ID 0x7.
+[47707001000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402cc by ID 0x7.
+[47707001000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402cd by ID 0x7.
+[47707001000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402ce by ID 0x7.
+[47707001000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402cf by ID 0x7.
+[47707181000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402ec by ID 0x7.
+[47707181000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402ed by ID 0x7.
+[47707181000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402ee by ID 0x7.
+[47707181000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402ef by ID 0x7.
+[47707271000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402fc by ID 0x7.
+[47707271000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402fd by ID 0x7.
+[47707271000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402fe by ID 0x7.
+[47707271000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1402ff by ID 0x7.
+[47707451000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14031c by ID 0x7.
+[47707451000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14031d by ID 0x7.
+[47707451000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14031e by ID 0x7.
+[47707451000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14031f by ID 0x7.
+[47707541000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14032c by ID 0x7.
+[47707541000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14032d by ID 0x7.
+[47707541000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14032e by ID 0x7.
+[47707541000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14032f by ID 0x7.
+[47707631000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14033c by ID 0x7.
+[47707631000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14033d by ID 0x7.
+[47707631000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14033e by ID 0x7.
+[47707631000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14033f by ID 0x7.
+[47707901000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14036c by ID 0x7.
+[47707901000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14036d by ID 0x7.
+[47707901000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14036e by ID 0x7.
+[47707901000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14036f by ID 0x7.
+[47707991000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14037c by ID 0x7.
+[47707991000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14037d by ID 0x7.
+[47707991000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14037e by ID 0x7.
+[47707991000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14037f by ID 0x7.
+[47708171000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14039c by ID 0x7.
+[47708171000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14039d by ID 0x7.
+[47708171000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14039e by ID 0x7.
+[47708171000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14039f by ID 0x7.
+[47708261000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403ac by ID 0x7.
+[47708261000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403ad by ID 0x7.
+[47708261000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403ae by ID 0x7.
+[47708261000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403af by ID 0x7.
+[47708351000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403bc by ID 0x7.
+[47708351000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403bd by ID 0x7.
+[47708351000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403be by ID 0x7.
+[47708351000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403bf by ID 0x7.
+[47708621000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403ec by ID 0x7.
+[47708621000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403ed by ID 0x7.
+[47708621000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403ee by ID 0x7.
+[47708621000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403ef by ID 0x7.
+[47708711000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403fc by ID 0x7.
+[47708711000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403fd by ID 0x7.
+[47708711000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403fe by ID 0x7.
+[47708711000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc1403ff by ID 0x7.
+[47708891000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14041c by ID 0x7.
+[47708891000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14041d by ID 0x7.
+[47708891000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14041e by ID 0x7.
+[47708891000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14041f by ID 0x7.
+[47708981000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14042c by ID 0x7.
+[47708981000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14042d by ID 0x7.
+[47708981000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14042e by ID 0x7.
+[47708981000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14042f by ID 0x7.
+[47709071000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14043c by ID 0x7.
+[47709071000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14043d by ID 0x7.
+[47709071000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14043e by ID 0x7.
+[47709071000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14043f by ID 0x7.
+[47709161000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14044c by ID 0x7.
+[47709161000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14044d by ID 0x7.
+[47709161000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14044e by ID 0x7.
+[47709161000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14044f by ID 0x7.
+[47709251000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14045c by ID 0x7.
+[47709251000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14045d by ID 0x7.
+[47709251000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14045e by ID 0x7.
+[47709251000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14045f by ID 0x7.
+[47709431000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14047c by ID 0x7.
+[47709431000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14047d by ID 0x7.
+[47709431000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14047e by ID 0x7.
+[47709431000] %Warning: axi_sim_mem.sv:250: TOP.magia_tb.fixture.vip.i_l2_mem.i_l2_mem.genblk1[0].unnamedblk1.unnamedblk8.unnamedblk9.unnamedblk10: Access to non-initialized byte at address 0x00000000cc14047f by ID 0x7.
+[mhartid 0] JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS
+SIMULATION FINISHED WITH EXIT CODE: 0
+
+- /home/joy/master_thesis/haq-redmule-integration-20261129/MAGIA/target/sim/src/mesh/magia_tb.sv:67: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.052 2026-09-05
+- Verilator: $finish at 48ms; walltime 4467.601 s; speed 10.689 us/s
+- Verilator: cpu 4652.864 s on 5 threads; allocated 142 MB
+make: Leaving directory '/home/joy/master_thesis/haq-redmule-integration-20261129/variants/fp16-all16-s0/sdk'

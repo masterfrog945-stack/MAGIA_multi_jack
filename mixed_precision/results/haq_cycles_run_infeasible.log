@@ -1,0 +1,22 @@
+calibrated activation ranges on 1000 training images
+run int4-8_cycles_at_greedy0.5: widths [4, 8], budget 0.85850 cycles (greedy ('all', 0.5)), 16 actions per episode
+  ep   0  sigma 0.500  val  78.26  best   none yet  cost 0.8918  forced -1  cache 1      2 s
+  ep  25  sigma 0.500  val  75.48  best   none yet  cost 0.9013  forced -1  cache 25     30 s
+  ep  50  sigma 0.495  val  78.56  best   none yet  cost 0.8837  forced -1  cache 48     57 s
+  ep  75  sigma 0.385  val  75.96  best   none yet  cost 0.8835  forced -1  cache 72     87 s
+  ep 100  sigma 0.299  val  83.48  best   none yet  cost 0.8814  forced -1  cache 97    119 s
+  ep 125  sigma 0.233  val  84.44  best   none yet  cost 0.8634  forced -1  cache 118    145 s
+  ep 150  sigma 0.181  val  80.20  best   none yet  cost 0.8634  forced -1  cache 133    163 s
+  ep 175  sigma 0.141  val  82.74  best   none yet  cost 0.8814  forced -1  cache 141    173 s
+  ep 200  sigma 0.110  val  78.56  best   none yet  cost 0.8920  forced -1  cache 146    180 s
+  ep 225  sigma 0.085  val  77.80  best   none yet  cost 0.9123  forced -1  cache 151    186 s
+  ep 250  sigma 0.066  val  77.80  best   none yet  cost 0.9123  forced -1  cache 153    190 s
+  ep 275  sigma 0.052  val  77.80  best   none yet  cost 0.9123  forced -1  cache 154    192 s
+  ep 299  sigma 0.041  val  76.00  best   none yet  cost 0.9135  forced -1  cache 155    194 s
+Traceback (most recent call last):
+  File "C:\Users\17961\Desktop\joy\master_thesis\mixed_precision\search\haq_search.py", line 502, in <module>
+    main()
+  File "C:\Users\17961\Desktop\joy\master_thesis\mixed_precision\search\haq_search.py", line 434, in main
+    haq_t = test(b["bits"])
+                 ~^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

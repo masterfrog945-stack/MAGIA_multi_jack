@@ -1,0 +1,9 @@
+HAQ_SWEEP16 m=16 k=32 n=64 hash=64e6a51 c0=d6e6 c1=ccbc
+HAQ_SWEEP16 m=16 k=144 n=64 hash=f80d2cab c0=d293 c1=502d
+HAQ_SWEEP16 m=32 k=16 n=64 hash=2adb91dd c0=c58e c1=c667
+HAQ_SWEEP16 m=32 k=144 n=64 hash=934bf260 c0=cfcb c1=573c
+HAQ_SWEEP16 m=32 k=288 n=64 hash=4d078674 c0=4c51 c1=cc8c
+HAQ_SWEEP16 m=64 k=32 n=16 hash=9ccfa9a c0=42f2 c1=c48d
+HAQ_SWEEP16 m=64 k=288 n=16 hash=cbd857e6 c0=daa8 c1=d533
+HAQ_SWEEP16 m=64 k=576 n=16 hash=f149a7c7 c0=d9a3 c1=d8b0
+HAQ_SWEEP16 m=16 k=64 n=16 hash=3c120125 c0=3e43 c1=4fd5

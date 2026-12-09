@@ -1,0 +1,17 @@
+## fp16: JACK_ZFINX=ON HAQ_MIXED=ON HAQ_DUALPATH=ON HAQ_FP16=ON vs fp16-all16-s0
+function sizes (old / new):
+main 2566 2568
+  mac: 46 / 46 instructions, 0 differing lines
+  mac_part: 1059 / 1061 instructions, 650 differing lines
+< <mac_part>:	addi	sp,sp,-464
+< <mac_part>:	sw	s8,424(sp)
+> <mac_part>:	addi	sp,sp,-448
+> <mac_part>:	sw	s8,408(sp)
+< <mac_part>:	sw	a5,84(sp)
+< <mac_part>:	sw	a2,56(sp)
+< <mac_part>:	sw	s6,432(sp)
+> <mac_part>:	sw	a5,72(sp)
+> <mac_part>:	sw	a2,44(sp)
+> <mac_part>:	sw	s6,416(sp)
+< <mac_part>:	sw	s2,448(sp)
+< <mac_part>:	sw	s9,420(sp)

@@ -1,0 +1,189 @@
+# dp2-all16-s0: run rc=0 seconds=4524; MAGIA 34e502323a54806960a85b6419839ec5a1a11fa0 SDK 20bb60c2be573da5f9bdbba10e80ecdf82d10946
+# dual-path RedMulE (dual_path_redmule_2026-12-08), firmware v2 (exact);
+# run.log without per-10us progress and tracer lines
+make: Entering directory '/home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk'
+mkdir -p ./gvsoc_work
+Magia is available at https://github.com/pulp-platform/MAGIA.git
+please run "source setup_env.sh" in the magia folder before running this script
+and make sure the risc-v objdump binary is visible on path using "which riscv32-unknown-elf-objdump".
+make rtl_stimuli test=resnet8_jack_w4a4 core=CV32E40P
+make[1]: Entering directory '/home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk'
+mkdir -p /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/build/tools/
+rustc -O -o /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/build/tools/s19tomem scripts/s19tomem.rs
+mkdir -p /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build
+cp /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/build/bin/resnet8_jack_w4a4 /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/verif
+riscv64-unknown-elf-objcopy --srec-len 1 --output-target=srec /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/verif /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/verif.s19
+/home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/build/tools/s19tomem /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/verif.s19 /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/stim_instr.txt /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/stim_data.txt
+riscv64-unknown-elf-objdump -d -S -Mmarch= /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/verif > /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/verif.dump
+riscv64-unknown-elf-objdump: unrecognized disassembler option with '=': march=
+riscv64-unknown-elf-objdump -d -l -s -Mmarch= /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/verif > /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/verif.objdump
+riscv64-unknown-elf-objdump: unrecognized disassembler option with '=': march=
+python3 scripts/objdump2itb.py /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/verif.objdump > /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run/build/verif.itb
+/home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/scripts/objdump2itb.py:77: SyntaxWarning: invalid escape sequence '\S'
+  FUNC_PATTERN     = "(?P<addr>[0-9a-f]{8}) <(?P<name>\S*)>:"
+/home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/scripts/objdump2itb.py:83: SyntaxWarning: invalid escape sequence '\s'
+  INST_PATTERN     = "(?P<addr>[0-9a-f]{1,8}):\t*(?P<mcode>[0-9a-f]{4}([0-9a-f]{4})?)\s{2,}(?P<asm>[a-z].*)$"
+/home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/scripts/objdump2itb.py:89: SyntaxWarning: invalid escape sequence '\S'
+  SRC_FILE_PATTERN = "^(?P<dir>/\S+)/(?P<file>[^/\s]+):(?P<line>[0-9]*)$" 
+make[1]: Leaving directory '/home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk'
+set -o pipefail												 	 && \
+cd /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/run												 	 && \
+"/home/joy/master_thesis/dualpath-rtl-20261208/rtl-build/obj_dir/Vmagia_tb"											\
+  +INST_HEX=build/stim_instr.txt										\
+  +DATA_HEX=build/stim_data.txt										\
+  +INST_ENTRY=0xCC000000											\
+  +DATA_ENTRY=0xCC010000											\
+  +BOOT_ADDR=0xCC000080											\
+  +itb_file=build/verif.itb												\
+  					\
+  2>&1 | tee transcript_verilator
+REDMULE_JOB tile=2 start=5174 cycles=128
+REDMULE_JOB tile=1 start=5355 cycles=128
+REDMULE_JOB tile=3 start=5357 cycles=128
+[mhartid 0] JACK_BEGIN sample=0 label=3 tiles=4 diagnostic=0
+REDMULE_JOB tile=0 start=9905 cycles=128
+REDMULE_JOB tile=2 start=11144 cycles=128
+REDMULE_JOB tile=1 start=11545 cycles=128
+REDMULE_JOB tile=3 start=11552 cycles=128
+REDMULE_JOB tile=0 start=15837 cycles=128
+REDMULE_JOB tile=2 start=17112 cycles=128
+REDMULE_JOB tile=1 start=17680 cycles=128
+REDMULE_JOB tile=3 start=17703 cycles=128
+REDMULE_JOB tile=0 start=21763 cycles=128
+JACK_RTL_START tile=0 tick=263125
+REDMULE_JOB tile=0 start=159258 cycles=586
+REDMULE_JOB tile=2 start=164595 cycles=586
+REDMULE_JOB tile=3 start=164844 cycles=586
+REDMULE_JOB tile=1 start=170405 cycles=586
+REDMULE_JOB tile=0 start=253148 cycles=586
+REDMULE_JOB tile=2 start=258513 cycles=586
+REDMULE_JOB tile=3 start=264264 cycles=586
+REDMULE_JOB tile=1 start=269734 cycles=586
+REDMULE_JOB tile=0 start=346902 cycles=586
+REDMULE_JOB tile=2 start=352282 cycles=586
+REDMULE_JOB tile=3 start=363471 cycles=586
+REDMULE_JOB tile=1 start=368853 cycles=586
+REDMULE_JOB tile=0 start=440643 cycles=586
+REDMULE_JOB tile=2 start=446039 cycles=586
+REDMULE_JOB tile=3 start=462637 cycles=586
+REDMULE_JOB tile=1 start=467926 cycles=586
+REDMULE_JOB tile=0 start=1425842 cycles=2378
+REDMULE_JOB tile=2 start=1448652 cycles=2378
+REDMULE_JOB tile=3 start=1454765 cycles=2378
+REDMULE_JOB tile=1 start=1476045 cycles=2378
+REDMULE_JOB tile=0 start=1706282 cycles=2378
+REDMULE_JOB tile=2 start=1729347 cycles=2378
+REDMULE_JOB tile=3 start=1744753 cycles=2378
+REDMULE_JOB tile=1 start=1765215 cycles=2378
+REDMULE_JOB tile=0 start=1986713 cycles=2378
+REDMULE_JOB tile=2 start=2009901 cycles=2378
+REDMULE_JOB tile=3 start=2034217 cycles=2378
+REDMULE_JOB tile=1 start=2054348 cycles=2378
+REDMULE_JOB tile=0 start=2267014 cycles=2378
+REDMULE_JOB tile=2 start=2290426 cycles=2378
+REDMULE_JOB tile=3 start=2323574 cycles=2378
+REDMULE_JOB tile=1 start=2343451 cycles=2378
+REDMULE_JOB tile=0 start=3296989 cycles=2378
+REDMULE_JOB tile=2 start=3319502 cycles=2378
+REDMULE_JOB tile=3 start=3325755 cycles=2378
+REDMULE_JOB tile=1 start=3348969 cycles=2378
+REDMULE_JOB tile=0 start=3577420 cycles=2378
+REDMULE_JOB tile=2 start=3600193 cycles=2378
+REDMULE_JOB tile=3 start=3615660 cycles=2378
+REDMULE_JOB tile=1 start=3638130 cycles=2378
+REDMULE_JOB tile=0 start=3857773 cycles=2378
+REDMULE_JOB tile=2 start=3880741 cycles=2378
+REDMULE_JOB tile=3 start=3905123 cycles=2378
+REDMULE_JOB tile=1 start=3927256 cycles=2378
+REDMULE_JOB tile=0 start=4138072 cycles=2378
+REDMULE_JOB tile=2 start=4161265 cycles=2378
+REDMULE_JOB tile=3 start=4194476 cycles=2378
+REDMULE_JOB tile=1 start=4216359 cycles=2378
+REDMULE_JOB tile=2 start=5143453 cycles=677
+REDMULE_JOB tile=0 start=5146968 cycles=677
+REDMULE_JOB tile=1 start=5162917 cycles=677
+REDMULE_JOB tile=3 start=5163053 cycles=677
+REDMULE_JOB tile=2 start=5790618 cycles=4698
+REDMULE_JOB tile=0 start=5794302 cycles=4698
+REDMULE_JOB tile=3 start=5798782 cycles=4698
+REDMULE_JOB tile=1 start=5823752 cycles=4698
+REDMULE_JOB tile=0 start=6824381 cycles=9306
+REDMULE_JOB tile=2 start=6849966 cycles=9306
+REDMULE_JOB tile=3 start=6859660 cycles=9306
+REDMULE_JOB tile=1 start=6885747 cycles=9306
+REDMULE_JOB tile=2 start=7439298 cycles=586
+REDMULE_JOB tile=0 start=7440800 cycles=586
+REDMULE_JOB tile=3 start=7451064 cycles=586
+REDMULE_JOB tile=1 start=7451302 cycles=586
+REDMULE_JOB tile=2 start=7967425 cycles=4682
+REDMULE_JOB tile=0 start=7968720 cycles=4682
+REDMULE_JOB tile=3 start=7996135 cycles=4682
+REDMULE_JOB tile=1 start=8020424 cycles=4682
+REDMULE_JOB tile=0 start=8916958 cycles=9290
+REDMULE_JOB tile=2 start=8940100 cycles=9290
+REDMULE_JOB tile=3 start=9009360 cycles=9290
+REDMULE_JOB tile=1 start=9033026 cycles=9290
+REDMULE_JOB tile=3 start=9320793 cycles=320
+JACK_RTL_INTERVAL tile=0 cycles=9327479
+[mhartid 0] JACK_CYCLES hart=0 cycles=9327545
+[mhartid 2] JACK_CYCLES hart=2 cycles=9327456
+[mhartid 1] JACK_CYCLES hart=1 cycles=9327374
+[mhartid 3] JACK_CYCLES hart=3 cycles=9327380
+[mhartid 0] HAQ_NODE hart=0 node=0 bits=16 busy=433923 layer=465712 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=0 bits=16 busy=439398 layer=465760 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=0 bits=16 busy=465530 layer=465662 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=0 bits=16 busy=460366 layer=465683 bad=0
+[mhartid 0] HAQ_NODE hart=0 node=3 bits=16 busy=1396464 layer=1477294 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=3 bits=16 busy=1419935 layer=1477297 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=3 bits=16 busy=1477162 layer=1477289 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=3 bits=16 busy=1457314 layer=1477253 bad=0
+[mhartid 0] HAQ_NODE hart=0 node=6 bits=16 busy=1390127 layer=1472770 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=6 bits=16 busy=1413390 layer=1472759 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=6 bits=16 busy=1472638 layer=1472765 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=6 bits=16 busy=1450866 layer=1472767 bad=0
+[mhartid 0] HAQ_NODE hart=0 node=10 bits=16 busy=317897 layer=342958 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=10 bits=16 busy=314356 layer=342970 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=10 bits=16 busy=342720 layer=342958 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=10 bits=16 busy=342841 layer=342968 bad=0
+[mhartid 0] HAQ_NODE hart=0 node=11 bits=16 busy=626084 layer=664483 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=11 bits=16 busy=622448 layer=664474 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=11 bits=16 busy=664349 layer=664476 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=11 bits=16 busy=639535 layer=664442 bad=0
+[mhartid 0] HAQ_NODE hart=0 node=14 bits=16 busy=795615 layer=865730 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=14 bits=16 busy=821325 layer=865736 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=14 bits=16 busy=865599 layer=865726 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=14 bits=16 busy=839924 layer=865713 bad=0
+[mhartid 0] HAQ_NODE hart=0 node=18 bits=16 busy=168743 layer=184147 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=18 bits=16 busy=167247 layer=184154 bad=0
+[mhartid 0] HAQ_NODE hart=0 node=19 bits=16 busy=516364 layer=572808 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=19 bits=16 busy=515126 layer=572803 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=18 bits=16 busy=184023 layer=184150 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=18 bits=16 busy=183770 layer=184143 bad=0
+[mhartid 0] HAQ_NODE hart=0 node=22 bits=16 busy=794787 layer=915554 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=22 bits=16 busy=817927 layer=915546 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=19 bits=16 busy=572663 layer=572790 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=19 bits=16 busy=548514 layer=572782 bad=0
+[mhartid 0] HAQ_NODE hart=0 node=28 bits=16 busy=167 layer=41407 bad=0
+[mhartid 2] HAQ_NODE hart=2 node=28 bits=16 busy=165 layer=41405 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=22 bits=16 busy=891741 layer=915532 bad=0
+[mhartid 1] HAQ_NODE hart=1 node=22 bits=16 busy=915425 layer=915552 bad=0
+[mhartid 0] JACK_SCORE class=0 fp32=37082cd4
+[mhartid 0] JACK_SCORE class=1 fp32=394e0339
+[mhartid 0] JACK_SCORE class=2 fp32=38731e03
+[mhartid 1] HAQ_NODE hart=1 node=28 bits=16 busy=232 layer=41390 bad=0
+[mhartid 3] HAQ_NODE hart=3 node=28 bits=16 busy=41282 layer=41409 bad=0
+[mhartid 0] JACK_SCORE class=3 fp32=3f7fa1e5
+[mhartid 0] JACK_SCORE class=4 fp32=343e1489
+[mhartid 0] JACK_SCORE class=5 fp32=3a8702cf
+[mhartid 0] JACK_SCORE class=6 fp32=390247a8
+[mhartid 0] JACK_SCORE class=7 fp32=369f6efe
+[mhartid 0] JACK_SCORE class=8 fp32=376c403c
+[mhartid 0] JACK_SCORE class=9 fp32=33916816
+[mhartid 0] JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS
+SIMULATION FINISHED WITH EXIT CODE: 0
+
+- /home/joy/master_thesis/dualpath-rtl-20261208/MAGIA/target/sim/src/mesh/magia_tb.sv:67: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.052 2026-09-05
+- Verilator: $finish at 47ms; walltime 4281.580 s; speed 11.066 us/s
+- Verilator: cpu 4512.476 s on 5 threads; allocated 145 MB
+make: Leaving directory '/home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk'

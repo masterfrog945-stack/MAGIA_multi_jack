@@ -1,0 +1,14 @@
+{
+  "files_sha256": {
+    "reference.py": "c01bd8b2762baa9139b5cd96d91ba15a0b234fd04617fba77e8755c10133e920",
+    "evaluate.py": "52daec57a19731c41ad946310888dce377744561ab8778a9681ef1213da742fd",
+    "verify_reference.py": "ba2695b0b4a3bb40a527bb914175793a3b8c2be1f18c5c00066f2dc8f91b031a",
+    "results/calibration.json": "7fe161c09251d4cadf29dd75fc4547653f58b212874fbcaa4915e60f98f95cfd",
+    "results/weights_int4.npz": "d0f47147b0dc2b076c1e5539f9d027ed24e95c9e2729de877a36b0c7fb5dbe84",
+    "results/outputs.npz": "0ea79f9c6d7cf7438a18b2f556d2e865715b32d4c3a0a67b34ca0a0d54ca94b1",
+    "results/predictions.csv": "f7881fc1c73f449b5fb3cda0276f852ee3edee4306b2e3a391250e10f4c9505a",
+    "results/accuracy.json": "5b1a8d513acdce0de21c744e6fd82acf6814c449fe32dd2778ab0eec7c87e572",
+    "results/verification.json": "a28d22f3503f9e504c6f749ce5c34c471f814003e094f99333ccf7633720c414"
+  },
+  "validation": "10000 unique ordered test indices; recomputed correct=5071; 1000 unique training calibration indices"
+}

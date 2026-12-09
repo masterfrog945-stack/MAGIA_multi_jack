@@ -1,0 +1,12 @@
+{
+  "_comment": "All nine convolutions (RedMulE layers) at INT4 weights and activations; fc stays FP16 (it runs on Spatz).",
+  "conv_0": "INT4",
+  "conv_1": "INT4",
+  "conv_2": "INT4",
+  "conv_3": "INT4",
+  "conv_4": "INT4",
+  "conv_5": "INT4",
+  "conv_6": "INT4",
+  "conv_7": "INT4",
+  "conv_8": "INT4"
+}

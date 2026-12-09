@@ -1,0 +1,39 @@
+{
+  "_comment": "HAQ/DDPG int4-8_at_greedy0.5, 300 episodes, seed 2026; best val episode 79. BitOPs 0.19102, val 86.76 % (-0.08 pp), test 87.3 % (-0.22 pp).",
+  "conv_0": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_1": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_2": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_3": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_4": {
+    "weight": "INT8",
+    "activation": "INT4"
+  },
+  "conv_5": {
+    "weight": "INT8",
+    "activation": "INT4"
+  },
+  "conv_6": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_7": {
+    "weight": "INT8",
+    "activation": "INT8"
+  },
+  "conv_8": {
+    "weight": "INT8",
+    "activation": "INT4"
+  }
+}

@@ -1,0 +1,2 @@
+  [23] .data             PROGBITS        cc010000 006000 024e80 00  WA  0   0  4
+  [26] .bss              NOBITS          cc0356c4 000000 000000 00  WA  0   0  1

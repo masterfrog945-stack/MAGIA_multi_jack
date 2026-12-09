@@ -1,0 +1,37 @@
+### format fp16 first=0
+REDMULE_JOB tile=2 start=5382 cycles=2170
+REDMULE_JOB tile=0 start=5394 cycles=2170
+REDMULE_JOB tile=1 start=5426 cycles=2170
+REDMULE_JOB tile=3 start=5508 cycles=2170
+[mhartid 2] JACK_GEMM tile=2 case=0 core_cycles=0 bad=0 outputs=4096 name=L0 fp16 16x32x256
+[mhartid 0] JACK_GEMM tile=0 case=0 core_cycles=0 bad=0 outputs=4096 name=L0 fp16 16x32x256
+[mhartid 1] JACK_GEMM tile=1 case=0 core_cycles=0 bad=0 outputs=4096 name=L0 fp16 16x32x256
+[mhartid 3] JACK_GEMM tile=3 case=0 core_cycles=0 bad=0 outputs=4096 name=L0 fp16 16x32x256
+REDMULE_JOB tile=0 start=224983 cycles=9338
+REDMULE_JOB tile=2 start=224996 cycles=9338
+REDMULE_JOB tile=1 start=225019 cycles=9338
+REDMULE_JOB tile=3 start=225036 cycles=9338
+[mhartid 2] JACK_GEMM tile=2 case=1 core_cycles=0 bad=0 outputs=4096 name=L3 fp16 16x144x256
+[mhartid 0] JACK_GEMM tile=0 case=1 core_cycles=0 bad=0 outputs=4096 name=L3 fp16 16x144x256
+[mhartid 3] JACK_GEMM tile=3 case=1 core_cycles=0 bad=0 outputs=4096 name=L3 fp16 16x144x256
+[mhartid 1] JACK_GEMM tile=1 case=1 core_cycles=0 bad=0 outputs=4096 name=L3 fp16 16x144x256
+REDMULE_JOB tile=2 start=448027 cycles=677
+REDMULE_JOB tile=0 start=448028 cycles=677
+REDMULE_JOB tile=3 start=448081 cycles=677
+REDMULE_JOB tile=1 start=448082 cycles=677
+[mhartid 2] JACK_GEMM tile=2 case=2 core_cycles=0 bad=0 outputs=2048 name=L10 fp16 32x16x64
+[mhartid 0] JACK_GEMM tile=0 case=2 core_cycles=0 bad=0 outputs=2048 name=L10 fp16 32x16x64
+[mhartid 3] JACK_GEMM tile=3 case=2 core_cycles=0 bad=0 outputs=2048 name=L10 fp16 32x16x64
+[mhartid 1] JACK_GEMM tile=1 case=2 core_cycles=0 bad=0 outputs=2048 name=L10 fp16 32x16x64
+REDMULE_JOB tile=2 start=560368 cycles=4698
+REDMULE_JOB tile=0 start=560369 cycles=4698
+REDMULE_JOB tile=3 start=560422 cycles=4698
+REDMULE_JOB tile=1 start=560423 cycles=4698
+[mhartid 2] JACK_GEMM tile=2 case=3 core_cycles=0 bad=0 outputs=2048 name=L11 fp16 32x144x64
+[mhartid 0] JACK_GEMM tile=0 case=3 core_cycles=0 bad=0 outputs=2048 name=L11 fp16 32x144x64
+[mhartid 2] JACK_GEMM_DONE tile=2 errors=0
+[mhartid 0] JACK_GEMM_DONE tile=0 errors=0
+[mhartid 3] JACK_GEMM tile=3 case=3 core_cycles=0 bad=0 outputs=2048 name=L11 fp16 32x144x64
+[mhartid 1] JACK_GEMM tile=1 case=3 core_cycles=0 bad=0 outputs=2048 name=L11 fp16 32x144x64
+[mhartid 3] JACK_GEMM_DONE tile=3 errors=0
+[mhartid 1] JACK_GEMM_DONE tile=1 errors=0

@@ -1,0 +1,7 @@
+# CPU-only PyTorch wheel index (WSL/Linux: the same line works)
+--extra-index-url https://download.pytorch.org/whl/cpu
+matplotlib==3.11.2
+numpy==2.5.5
+onnx==1.23.2
+onnxruntime==1.32.0
+torch==2.15.0+cpu

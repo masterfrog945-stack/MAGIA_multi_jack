@@ -1,0 +1,200 @@
+{
+  "runs": {
+    "FP16": {
+      "interval": 9401364,
+      "layers": {
+        "0": {
+          "bits": 16,
+          "busy": 440172,
+          "layer": 471884
+        },
+        "3": {
+          "bits": 16,
+          "busy": 1417089,
+          "layer": 1497923
+        },
+        "6": {
+          "bits": 16,
+          "busy": 1411115,
+          "layer": 1493317
+        },
+        "10": {
+          "bits": 16,
+          "busy": 319413,
+          "layer": 344476
+        },
+        "11": {
+          "bits": 16,
+          "busy": 631685,
+          "layer": 670084
+        },
+        "14": {
+          "bits": 16,
+          "busy": 806153,
+          "layer": 875899
+        },
+        "18": {
+          "bits": 16,
+          "busy": 169534,
+          "layer": 184992
+        },
+        "19": {
+          "bits": 16,
+          "busy": 519179,
+          "layer": 575623
+        },
+        "22": {
+          "bits": 16,
+          "busy": 800106,
+          "layer": 920720
+        },
+        "28": {
+          "bits": 16,
+          "busy": 165,
+          "layer": 42044
+        }
+      },
+      "hash_checks": 40,
+      "hash_failures": 0,
+      "predicted": 3,
+      "mismatches": 0,
+      "status": "PASS",
+      "mac_total": 7076962,
+      "non_mac": 2324402
+    },
+    "W4A4": {
+      "interval": 11467753,
+      "layers": {
+        "0": {
+          "bits": 4,
+          "busy": 548439,
+          "layer": 594029
+        },
+        "3": {
+          "bits": 4,
+          "busy": 1744146,
+          "layer": 1904547
+        },
+        "6": {
+          "bits": 4,
+          "busy": 1745043,
+          "layer": 1904769
+        },
+        "10": {
+          "bits": 4,
+          "busy": 629612,
+          "layer": 683787
+        },
+        "11": {
+          "bits": 4,
+          "busy": 993735,
+          "layer": 1065603
+        },
+        "14": {
+          "bits": 4,
+          "busy": 962833,
+          "layer": 1087603
+        },
+        "18": {
+          "bits": 4,
+          "busy": 297834,
+          "layer": 324865
+        },
+        "19": {
+          "bits": 4,
+          "busy": 636801,
+          "layer": 689022
+        },
+        "22": {
+          "bits": 4,
+          "busy": 718303,
+          "layer": 844945
+        },
+        "28": {
+          "bits": 4,
+          "busy": 130,
+          "layer": 44085
+        }
+      },
+      "hash_checks": 40,
+      "hash_failures": 0,
+      "predicted": 3,
+      "mismatches": 0,
+      "status": "PASS",
+      "mac_total": 9143255,
+      "non_mac": 2324498
+    },
+    "W8A8": {
+      "interval": 20091197,
+      "layers": {
+        "0": {
+          "bits": 8,
+          "busy": 879126,
+          "layer": 932780
+        },
+        "3": {
+          "bits": 8,
+          "busy": 3341698,
+          "layer": 3545236
+        },
+        "6": {
+          "bits": 8,
+          "busy": 3418504,
+          "layer": 3637396
+        },
+        "10": {
+          "bits": 8,
+          "busy": 936062,
+          "layer": 991460
+        },
+        "11": {
+          "bits": 8,
+          "busy": 1738858,
+          "layer": 1821274
+        },
+        "14": {
+          "bits": 8,
+          "busy": 2684765,
+          "layer": 2852384
+        },
+        "18": {
+          "bits": 8,
+          "busy": 438333,
+          "layer": 467955
+        },
+        "19": {
+          "bits": 8,
+          "busy": 1302490,
+          "layer": 1369075
+        },
+        "22": {
+          "bits": 8,
+          "busy": 1884541,
+          "layer": 2081662
+        },
+        "28": {
+          "bits": 8,
+          "busy": 132,
+          "layer": 67847
+        }
+      },
+      "hash_checks": 40,
+      "hash_failures": 0,
+      "predicted": 3,
+      "mismatches": 0,
+      "status": "PASS",
+      "mac_total": 17767069,
+      "non_mac": 2324128
+    }
+  },
+  "top1": {
+    "FP16": 87.13,
+    "W4A4": 83.41,
+    "W8A8": 87.28
+  },
+  "speedup_vs_fp16": {
+    "FP16": 1.0,
+    "W4A4": 0.8198087280045184,
+    "W8A8": 0.46793448892069495
+  }
+}

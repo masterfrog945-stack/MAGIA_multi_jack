@@ -1,0 +1,11 @@
+layer,onnx_node,op,node_name,input_shape,weight_shape,output_shape,kernel,stride,pads_tlbr,group,params,M,K,N,MACs,redmule_M,redmule_K,redmule_N_per_tile,on_redmule,precision
+conv_0,0,Conv,model_1/conv2d_1/BiasAdd,1x3x32x32,16x3x3x3,1x16x32x32,3x3,1x1,"1,1,1,1",1,448,1024,27,16,442368,16,32,256,True,FP16
+conv_1,3,Conv,model_1/conv2d_1_2/BiasAdd,1x16x32x32,16x16x3x3,1x16x32x32,3x3,1x1,"1,1,1,1",1,2320,1024,144,16,2359296,16,144,256,True,FP16
+conv_2,6,Conv,model_1/conv2d_2_1/BiasAdd,1x16x32x32,16x16x3x3,1x16x32x32,3x3,1x1,"1,1,1,1",1,2320,1024,144,16,2359296,16,144,256,True,FP16
+conv_3,10,Conv,model_1/conv2d_5_1/BiasAdd,1x16x32x32,32x16x1x1,1x32x16x16,1x1,2x2,"0,0,0,0",1,544,256,16,32,131072,32,16,64,True,FP16
+conv_4,11,Conv,model_1/conv2d_3_1/BiasAdd,1x16x32x32,32x16x3x3,1x32x16x16,3x3,2x2,"0,0,1,1",1,4640,256,144,32,1179648,32,144,64,True,FP16
+conv_5,14,Conv,model_1/conv2d_4_1/BiasAdd,1x32x16x16,32x32x3x3,1x32x16x16,3x3,1x1,"1,1,1,1",1,9248,256,288,32,2359296,32,288,64,True,FP16
+conv_6,18,Conv,model_1/conv2d_8_1/BiasAdd,1x32x16x16,64x32x1x1,1x64x8x8,1x1,2x2,"0,0,0,0",1,2112,64,32,64,131072,64,32,16,True,FP16
+conv_7,19,Conv,model_1/conv2d_6_1/BiasAdd,1x32x16x16,64x32x3x3,1x64x8x8,3x3,2x2,"0,0,1,1",1,18496,64,288,64,1179648,64,288,16,True,FP16
+conv_8,22,Conv,model_1/conv2d_7_1/BiasAdd,1x64x8x8,64x64x3x3,1x64x8x8,3x3,1x1,"1,1,1,1",1,36928,64,576,64,2359296,64,576,16,True,FP16
+fc,28,Gemm,model_1/dense_1/MatMul_Gemm__7,1x64,64x10,1x10,-,1x1,"0,0,0,0",1,650,1,64,10,640,,,,False,FP16

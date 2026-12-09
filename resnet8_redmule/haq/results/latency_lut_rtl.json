@@ -1,0 +1,148 @@
+{
+  "model_sha256": "d3429b37be86245841473548a6679cacf1f3b3b73925b8ee16b18efa342d4316",
+  "platform": "MAGIA 2x2 mesh RTL (Verilator 5.052, MAGIA 34e5023), CV32E40P Zfinx, RedMulE 2.2.0 with per-job W4A4/W8A8 (redmule-mixed.patch), haq_mac.h v3, fast boot, CIFAR-10 test image 0",
+  "evidence": {
+    "method": "hart 0 perf counter, mac() entry to closing barrier; one CIFAR-10 image",
+    "runs": {
+      "4": {
+        "policy": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "busy_cycles": {
+          "0": 593844,
+          "3": 1904425,
+          "6": 1904650,
+          "10": 683681,
+          "11": 1065482,
+          "14": 1087485,
+          "18": 324746,
+          "19": 688897,
+          "22": 844822,
+          "28": 43975
+        },
+        "total_cycles": 11467803,
+        "rtl_interval": 11467753,
+        "prediction": {
+          "predicted": 3,
+          "expected": 3
+        },
+        "log_sha256": "0a3eaae10adb568b44724870baa699757740e17c9dc79651a5a35bc75fade2bb",
+        "log": "/mnt/c/Users/17961/Desktop/joy/master_thesis/jack_redmule_hw/mixed/results/rtl/haqv3f-all4-s0.log"
+      },
+      "8": {
+        "policy": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "busy_cycles": {
+          "0": 932598,
+          "3": 3545110,
+          "6": 3637270,
+          "10": 991337,
+          "11": 1821151,
+          "14": 2852226,
+          "18": 467850,
+          "19": 1368944,
+          "22": 2081536,
+          "28": 67734
+        },
+        "total_cycles": 20091248,
+        "rtl_interval": 20091197,
+        "prediction": {
+          "predicted": 3,
+          "expected": 3
+        },
+        "log_sha256": "4ee3aba5af108ada532c0b6c31a42944188464deaebbd4ab1c3c5990efae5ae0",
+        "log": "/mnt/c/Users/17961/Desktop/joy/master_thesis/jack_redmule_hw/mixed/results/rtl/haqv3f-all8-s0.log"
+      }
+    },
+    "fixed_cycles_by_run": {
+      "4": 2324548,
+      "8": 2324179
+    },
+    "validation": [
+      {
+        "policy": "8888888448",
+        "measured": 18175004,
+        "predicted": 18174663,
+        "error_percent": -0.002,
+        "log_sha256": "6c1d147115c4eedb3bd1e2f4a0adeb7d044d3bfd6e044cc50af6d452fa8c5093"
+      },
+      {
+        "policy": "8488884448",
+        "measured": 16390883,
+        "predicted": 16390884,
+        "error_percent": 0.0,
+        "log_sha256": "cff999136d993ad5cec49e166287b57f6ad4891cb949274e7ddd6012109916c2"
+      },
+      {
+        "policy": "4848484848",
+        "measured": 15884774,
+        "predicted": 15884577,
+        "error_percent": -0.001,
+        "log_sha256": "bdda76aaf484e6a2c3c7f5b82c4e9b4efa2f132f3db114be17b72434e903386e"
+      }
+    ]
+  },
+  "fixed_cycles": 2324364,
+  "node_cycles": {
+    "0": {
+      "4": 594029,
+      "8": 932780
+    },
+    "3": {
+      "4": 1904547,
+      "8": 3545236
+    },
+    "6": {
+      "4": 1904769,
+      "8": 3637396
+    },
+    "10": {
+      "4": 683787,
+      "8": 991460
+    },
+    "11": {
+      "4": 1065603,
+      "8": 1821274
+    },
+    "14": {
+      "4": 1087603,
+      "8": 2852384
+    },
+    "18": {
+      "4": 324865,
+      "8": 467955
+    },
+    "19": {
+      "4": 689022,
+      "8": 1369075
+    },
+    "22": {
+      "4": 844945,
+      "8": 2081662
+    },
+    "28": {
+      "4": 44085,
+      "8": 67847
+    }
+  },
+  "edge_cycles": []
+}

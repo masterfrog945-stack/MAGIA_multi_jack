@@ -1,0 +1,5 @@
+sh: 1: clang-format: not found
+sh: 1: clang-format: not found
+sh: 1: clang-format: not found
+sh: 1: clang-format: not found
+test: resnet-reduced/fp16/spatz

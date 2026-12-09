@@ -1,0 +1,41 @@
+layer,onnx_node,precision,weight_bits,act_bits,MACs,BitOPs,weight_bytes,input_bytes,im2col_bytes,fp16_full_node_cycles,redmule_gemm_cycles_per_tile,status
+conv_0,0,FP16,16,16,442368,113246208,864,6144,55296,54333,2110,measured: GVSoC allconv baseline (2026-11-08)
+conv_0,0,FP8_E4M3,8,8,442368,28311552,432,3072,27648,,,not measured: SDK programs FP16 only; GVSoC FP8 GEMM accumulates in FP8
+conv_0,0,INT8,8,8,442368,28311552,432,3072,27648,,,not measured: no reachable integer GEMM in LightRedmule v2
+conv_0,0,INT4,4,4,442368,7077888,216,1536,13824,,,not measured: no INT4 datapath / packing in RedMulE
+conv_1,3,FP16,16,16,2359296,603979776,4608,32768,294912,116800,9308,measured: GVSoC allconv baseline (2026-11-08)
+conv_1,3,FP8_E4M3,8,8,2359296,150994944,2304,16384,147456,,,not measured: SDK programs FP16 only; GVSoC FP8 GEMM accumulates in FP8
+conv_1,3,INT8,8,8,2359296,150994944,2304,16384,147456,,,not measured: no reachable integer GEMM in LightRedmule v2
+conv_1,3,INT4,4,4,2359296,37748736,1152,8192,73728,,,not measured: no INT4 datapath / packing in RedMulE
+conv_2,6,FP16,16,16,2359296,603979776,4608,32768,294912,116380,9308,measured: GVSoC allconv baseline (2026-11-08)
+conv_2,6,FP8_E4M3,8,8,2359296,150994944,2304,16384,147456,,,not measured: SDK programs FP16 only; GVSoC FP8 GEMM accumulates in FP8
+conv_2,6,INT8,8,8,2359296,150994944,2304,16384,147456,,,not measured: no reachable integer GEMM in LightRedmule v2
+conv_2,6,INT4,4,4,2359296,37748736,1152,8192,73728,,,not measured: no INT4 datapath / packing in RedMulE
+conv_3,10,FP16,16,16,131072,33554432,1024,32768,8192,27420,686,measured: GVSoC allconv baseline (2026-11-08)
+conv_3,10,FP8_E4M3,8,8,131072,8388608,512,16384,4096,,,not measured: SDK programs FP16 only; GVSoC FP8 GEMM accumulates in FP8
+conv_3,10,INT8,8,8,131072,8388608,512,16384,4096,,,not measured: no reachable integer GEMM in LightRedmule v2
+conv_3,10,INT4,4,4,131072,2097152,256,8192,2048,,,not measured: no INT4 datapath / packing in RedMulE
+conv_4,11,FP16,16,16,1179648,301989888,9216,32768,73728,66596,4684,measured: GVSoC allconv baseline (2026-11-08)
+conv_4,11,FP8_E4M3,8,8,1179648,75497472,4608,16384,36864,,,not measured: SDK programs FP16 only; GVSoC FP8 GEMM accumulates in FP8
+conv_4,11,INT8,8,8,1179648,75497472,4608,16384,36864,,,not measured: no reachable integer GEMM in LightRedmule v2
+conv_4,11,INT4,4,4,1179648,18874368,2304,8192,18432,,,not measured: no INT4 datapath / packing in RedMulE
+conv_5,14,FP16,16,16,2359296,603979776,18432,16384,147456,112457,9292,measured: GVSoC allconv baseline (2026-11-08)
+conv_5,14,FP8_E4M3,8,8,2359296,150994944,9216,8192,73728,,,not measured: SDK programs FP16 only; GVSoC FP8 GEMM accumulates in FP8
+conv_5,14,INT8,8,8,2359296,150994944,9216,8192,73728,,,not measured: no reachable integer GEMM in LightRedmule v2
+conv_5,14,INT4,4,4,2359296,37748736,4608,4096,36864,,,not measured: no INT4 datapath / packing in RedMulE
+conv_6,18,FP16,16,16,131072,33554432,4096,16384,4096,22106,574,measured: GVSoC allconv baseline (2026-11-08)
+conv_6,18,FP8_E4M3,8,8,131072,8388608,2048,8192,2048,,,not measured: SDK programs FP16 only; GVSoC FP8 GEMM accumulates in FP8
+conv_6,18,INT8,8,8,131072,8388608,2048,8192,2048,,,not measured: no reachable integer GEMM in LightRedmule v2
+conv_6,18,INT4,4,4,131072,2097152,1024,4096,1024,,,not measured: no INT4 datapath / packing in RedMulE
+conv_7,19,FP16,16,16,1179648,301989888,36864,16384,36864,74776,4676,measured: GVSoC allconv baseline (2026-11-08)
+conv_7,19,FP8_E4M3,8,8,1179648,75497472,18432,8192,18432,,,not measured: SDK programs FP16 only; GVSoC FP8 GEMM accumulates in FP8
+conv_7,19,INT8,8,8,1179648,75497472,18432,8192,18432,,,not measured: no reachable integer GEMM in LightRedmule v2
+conv_7,19,INT4,4,4,1179648,18874368,9216,4096,9216,,,not measured: no INT4 datapath / packing in RedMulE
+conv_8,22,FP16,16,16,2359296,603979776,73728,8192,73728,138278,9284,measured: GVSoC allconv baseline (2026-11-08)
+conv_8,22,FP8_E4M3,8,8,2359296,150994944,36864,4096,36864,,,not measured: SDK programs FP16 only; GVSoC FP8 GEMM accumulates in FP8
+conv_8,22,INT8,8,8,2359296,150994944,36864,4096,36864,,,not measured: no reachable integer GEMM in LightRedmule v2
+conv_8,22,INT4,4,4,2359296,37748736,18432,2048,18432,,,not measured: no INT4 datapath / packing in RedMulE
+fc,28,FP16,16,16,640,163840,1280,128,128,,,runs on Spatz (not RedMulE)
+fc,28,FP8_E4M3,8,8,640,40960,640,64,64,,,runs on Spatz (not RedMulE)
+fc,28,INT8,8,8,640,40960,640,64,64,,,runs on Spatz (not RedMulE)
+fc,28,INT4,4,4,640,10240,320,32,32,,,runs on Spatz (not RedMulE)

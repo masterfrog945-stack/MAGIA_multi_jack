@@ -1,0 +1,11 @@
+Tue Dec  8 20:53:18 CET 2026
+all4 rc=0 JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS shifts="out_shift": true
+8444484448 rc=0 JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS shifts="out_shift": true
+8448884448 rc=0 JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS shifts="out_shift": true
+4848484848 rc=0 JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS shifts="out_shift": true
+8488884448 rc=0 JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS shifts="out_shift": true
+8448888888 rc=0 JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS shifts="out_shift": true
+8888888448 rc=0 JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS shifts="out_shift": true
+all8 rc=0 JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS shifts="out_shift": true
+Tue Dec  8 20:54:30 CET 2026
+DONE

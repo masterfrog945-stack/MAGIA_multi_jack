@@ -1,0 +1,5 @@
+20bb60c2be573da5f9bdbba10e80ecdf82d10946
+b64a84056a66164f5a20d8b960dd877c65a0aedf
+0617f3a1c11a0a5b1fdc1d8a66e26635311c554392c0e56c60b0c3fbcfb6e628  /mnt/c/Users/17961/Desktop/joy/master_thesis/resnet8_redmule/kernel/allconv.patch
+e4aaaa192449775680fb201acd09d51d922133af0a0f63e91d1f5298c2c18b74  /mnt/c/Users/17961/Desktop/joy/master_thesis/mixed_precision/hw_cost/add_split_timers.py
+ae5043032baf6682a4adb7f3d2f75a0500ea8fa331302162a516d492d930f2e5  kernels/conv2dgemm/fp16/spatz/src/conv2dgemm_fp16_spatz.c

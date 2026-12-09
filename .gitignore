@@ -1,0 +1,47 @@
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Build files
+build/
+obj_dir/
+gvsoc_work/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.a
+*.so
+*.elf
+
+# Simulation waveforms
+*.vcd
+*.fst
+
+# FPGA generated files
+*.jou
+*.wdb
+*.dcp
+.Xil/
+
+# IDE
+.vscode/
+.idea/
+
+# Dataset
+cifar-10-batches-py/
+cifar-10-python.tar.gz
+
+# Sensitive information
+.env
+.env.*
+*.pem
+*.key
+
+# Operating system
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+{
+  "_comment": "conv_0 at INT8 (8-bit image pixels), conv_1..conv_8 at FP8 weights and activations; fc stays FP16 (it runs on Spatz).",
+  "conv_0": "INT8",
+  "conv_1": "FP8",
+  "conv_2": "FP8",
+  "conv_3": "FP8",
+  "conv_4": "FP8",
+  "conv_5": "FP8",
+  "conv_6": "FP8",
+  "conv_7": "FP8",
+  "conv_8": "FP8"
+}

@@ -1,0 +1,9 @@
+## int-8444484448: JACK_ZFINX=ON HAQ_MIXED=ON HAQ_DUALPATH=ON vs haqv3f-8444484448-s0
+function sizes (old / new):
+  (all MAC functions equal in size)
+  mac: 46 / 46 instructions, 0 differing lines
+  mac_part: 635 / 635 instructions, 4 differing lines
+< <mac_part>:	snez	a1,a3
+> <mac_part>:	seqz	a1,a3
+< <mac_part>:	addi	a1,a1,1
+> <mac_part>:	addi	a1,a1,11

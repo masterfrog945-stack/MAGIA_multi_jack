@@ -1,0 +1,21 @@
+{
+  "packing_roundtrip": true,
+  "affine_zero": true,
+  "scalar_int32_conv": true,
+  "fp32_vs_ort_training_images": 8,
+  "fp32_vs_ort_max_abs": 1.341104507446289e-07,
+  "actual_quantized_firstconv_scalar_check": true,
+  "quantified_nodes": [
+    0,
+    3,
+    6,
+    10,
+    11,
+    14,
+    18,
+    19,
+    22,
+    28
+  ],
+  "onnxruntime": "1.26.0"
+}

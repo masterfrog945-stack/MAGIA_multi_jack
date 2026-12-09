@@ -1,0 +1,69 @@
+### format int8 first=0
+REDMULE_JOB tile=2 start=4870 cycles=1317
+REDMULE_JOB tile=0 start=4880 cycles=1317
+REDMULE_JOB tile=1 start=4912 cycles=1317
+REDMULE_JOB tile=3 start=4996 cycles=1317
+[mhartid 2] JACK_GEMM tile=2 case=0 core_cycles=0 bad=0 outputs=4096 name=L0 int8 16x32x256
+[mhartid 0] JACK_GEMM tile=0 case=0 core_cycles=0 bad=0 outputs=4096 name=L0 int8 16x32x256
+[mhartid 1] JACK_GEMM tile=1 case=0 core_cycles=0 bad=0 outputs=4096 name=L0 int8 16x32x256
+[mhartid 3] JACK_GEMM tile=3 case=0 core_cycles=0 bad=0 outputs=4096 name=L0 int8 16x32x256
+REDMULE_JOB tile=2 start=222373 cycles=4964
+REDMULE_JOB tile=0 start=222375 cycles=4964
+REDMULE_JOB tile=1 start=222404 cycles=4964
+REDMULE_JOB tile=3 start=222427 cycles=4964
+[mhartid 2] JACK_GEMM tile=2 case=1 core_cycles=0 bad=0 outputs=4096 name=L3 int8 16x144x256
+[mhartid 0] JACK_GEMM tile=0 case=1 core_cycles=0 bad=0 outputs=4096 name=L3 int8 16x144x256
+[mhartid 1] JACK_GEMM tile=1 case=1 core_cycles=0 bad=0 outputs=4096 name=L3 int8 16x144x256
+[mhartid 3] JACK_GEMM tile=3 case=1 core_cycles=0 bad=0 outputs=4096 name=L3 int8 16x144x256
+REDMULE_JOB tile=2 start=440995 cycles=677
+REDMULE_JOB tile=0 start=440999 cycles=677
+REDMULE_JOB tile=1 start=441039 cycles=677
+REDMULE_JOB tile=3 start=441053 cycles=677
+[mhartid 2] JACK_GEMM tile=2 case=2 core_cycles=0 bad=0 outputs=2048 name=L10 int8 32x16x64
+[mhartid 0] JACK_GEMM tile=0 case=2 core_cycles=0 bad=0 outputs=2048 name=L10 int8 32x16x64
+[mhartid 3] JACK_GEMM tile=3 case=2 core_cycles=0 bad=0 outputs=2048 name=L10 int8 32x16x64
+[mhartid 1] JACK_GEMM tile=1 case=2 core_cycles=0 bad=0 outputs=2048 name=L10 int8 32x16x64
+REDMULE_JOB tile=2 start=552904 cycles=2500
+REDMULE_JOB tile=0 start=552905 cycles=2500
+REDMULE_JOB tile=3 start=552958 cycles=2500
+REDMULE_JOB tile=1 start=552959 cycles=2500
+[mhartid 2] JACK_GEMM tile=2 case=3 core_cycles=0 bad=0 outputs=2048 name=L11 int8 32x144x64
+[mhartid 0] JACK_GEMM tile=0 case=3 core_cycles=0 bad=0 outputs=2048 name=L11 int8 32x144x64
+[mhartid 3] JACK_GEMM tile=3 case=3 core_cycles=0 bad=0 outputs=2048 name=L11 int8 32x144x64
+[mhartid 1] JACK_GEMM tile=1 case=3 core_cycles=0 bad=0 outputs=2048 name=L11 int8 32x144x64
+REDMULE_JOB tile=0 start=667126 cycles=4698
+REDMULE_JOB tile=2 start=667141 cycles=4698
+REDMULE_JOB tile=3 start=667181 cycles=4698
+REDMULE_JOB tile=1 start=667184 cycles=4698
+[mhartid 0] JACK_GEMM tile=0 case=4 core_cycles=0 bad=0 outputs=2048 name=L14 int8 32x288x64
+[mhartid 2] JACK_GEMM tile=2 case=4 core_cycles=0 bad=0 outputs=2048 name=L14 int8 32x288x64
+[mhartid 1] JACK_GEMM tile=1 case=4 core_cycles=0 bad=0 outputs=2048 name=L14 int8 32x288x64
+[mhartid 3] JACK_GEMM tile=3 case=4 core_cycles=0 bad=0 outputs=2048 name=L14 int8 32x288x64
+REDMULE_JOB tile=2 start=782728 cycles=357
+REDMULE_JOB tile=0 start=782728 cycles=357
+REDMULE_JOB tile=1 start=782768 cycles=357
+REDMULE_JOB tile=3 start=782782 cycles=357
+[mhartid 2] JACK_GEMM tile=2 case=5 core_cycles=0 bad=0 outputs=1024 name=L18 int8 64x32x16
+[mhartid 0] JACK_GEMM tile=0 case=5 core_cycles=0 bad=0 outputs=1024 name=L18 int8 64x32x16
+[mhartid 1] JACK_GEMM tile=1 case=5 core_cycles=0 bad=0 outputs=1024 name=L18 int8 64x32x16
+[mhartid 3] JACK_GEMM tile=3 case=5 core_cycles=0 bad=0 outputs=1024 name=L18 int8 64x32x16
+REDMULE_JOB tile=2 start=843165 cycles=2378
+REDMULE_JOB tile=0 start=843167 cycles=2378
+REDMULE_JOB tile=1 start=843207 cycles=2378
+REDMULE_JOB tile=3 start=843223 cycles=2378
+[mhartid 0] JACK_GEMM tile=0 case=6 core_cycles=0 bad=0 outputs=1024 name=L19 int8 64x288x16
+[mhartid 2] JACK_GEMM tile=2 case=6 core_cycles=0 bad=0 outputs=1024 name=L19 int8 64x288x16
+[mhartid 1] JACK_GEMM tile=1 case=6 core_cycles=0 bad=0 outputs=1024 name=L19 int8 64x288x16
+[mhartid 3] JACK_GEMM tile=3 case=6 core_cycles=0 bad=0 outputs=1024 name=L19 int8 64x288x16
+REDMULE_JOB tile=2 start=906420 cycles=4682
+REDMULE_JOB tile=0 start=906423 cycles=4682
+REDMULE_JOB tile=1 start=906459 cycles=4682
+REDMULE_JOB tile=3 start=906478 cycles=4682
+[mhartid 2] JACK_GEMM tile=2 case=7 core_cycles=0 bad=0 outputs=1024 name=L22 int8 64x576x16
+[mhartid 0] JACK_GEMM tile=0 case=7 core_cycles=0 bad=0 outputs=1024 name=L22 int8 64x576x16
+[mhartid 2] JACK_GEMM_DONE tile=2 errors=0
+[mhartid 0] JACK_GEMM_DONE tile=0 errors=0
+[mhartid 1] JACK_GEMM tile=1 case=7 core_cycles=0 bad=0 outputs=1024 name=L22 int8 64x576x16
+[mhartid 3] JACK_GEMM tile=3 case=7 core_cycles=0 bad=0 outputs=1024 name=L22 int8 64x576x16
+[mhartid 1] JACK_GEMM_DONE tile=1 errors=0
+[mhartid 3] JACK_GEMM_DONE tile=3 errors=0

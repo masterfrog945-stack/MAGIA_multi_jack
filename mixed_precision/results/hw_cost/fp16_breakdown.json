@@ -1,0 +1,94 @@
+{
+ "source": "GVSoC magia_v4 2x2, SDK 20bb60c2, GVSoC b64a8405, allconv FP16, official input",
+ "tile": "slowest tile of the baseline node profile",
+ "compute_split_from": "run 1",
+ "data_in_split_from": "run 2",
+ "max_run1_vs_run2_difference_pct": {
+  "pack": 3.54,
+  "gemm": 1.71,
+  "bias": 2.83
+ },
+ "run_check": [
+  {
+   "layer": "conv_0",
+   "pack_run1": 16706,
+   "gemm_run1": 2443,
+   "bias_run1": 2308,
+   "pack_run2": 16865,
+   "gemm_run2": 2441,
+   "bias_run2": 2299
+  },
+  {
+   "layer": "conv_1",
+   "pack_run1": 71824,
+   "gemm_run1": 9457,
+   "bias_run1": 2257,
+   "pack_run2": 73316,
+   "gemm_run2": 9455,
+   "bias_run2": 2245
+  },
+  {
+   "layer": "conv_2",
+   "pack_run1": 71698,
+   "gemm_run1": 9439,
+   "bias_run1": 2239,
+   "pack_run2": 73014,
+   "gemm_run2": 9509,
+   "bias_run2": 2245
+  },
+  {
+   "layer": "conv_3",
+   "pack_run1": 6208,
+   "gemm_run1": 817,
+   "bias_run1": 1273,
+   "pack_run2": 6428,
+   "gemm_run2": 831,
+   "bias_run2": 1309
+  },
+  {
+   "layer": "conv_4",
+   "pack_run1": 41248,
+   "gemm_run1": 4819,
+   "bias_run1": 1237,
+   "pack_run2": 41600,
+   "gemm_run2": 4817,
+   "bias_run2": 1237
+  },
+  {
+   "layer": "conv_5",
+   "pack_run1": 83392,
+   "gemm_run1": 9427,
+   "bias_run1": 1297,
+   "pack_run2": 84924,
+   "gemm_run2": 9425,
+   "bias_run2": 1303
+  },
+  {
+   "layer": "conv_6",
+   "pack_run1": 8860,
+   "gemm_run1": 709,
+   "bias_run1": 829,
+   "pack_run2": 8990,
+   "gemm_run2": 707,
+   "bias_run2": 829
+  },
+  {
+   "layer": "conv_7",
+   "pack_run1": 55492,
+   "gemm_run1": 4807,
+   "bias_run1": 769,
+   "pack_run2": 55880,
+   "gemm_run2": 4805,
+   "bias_run2": 769
+  },
+  {
+   "layer": "conv_8",
+   "pack_run1": 109336,
+   "gemm_run1": 9415,
+   "bias_run1": 817,
+   "pack_run2": 109982,
+   "gemm_run2": 9413,
+   "bias_run2": 817
+  }
+ ]
+}

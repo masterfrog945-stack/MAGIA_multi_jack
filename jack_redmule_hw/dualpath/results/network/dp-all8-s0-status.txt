@@ -1,0 +1,22 @@
+Tue Dec  8 17:33:02 CET 2026
+BUILD_OK
+/* node 0: W8A8, 2 plane(s) x 1 chunk(s), scratch 13560 B */
+/* node 3: W8A8, 2 plane(s) x 2 chunk(s), scratch 34176 B */
+/* node 6: W8A8, 2 plane(s) x 2 chunk(s), scratch 34176 B */
+/* node 10: W8A8, 2 plane(s) x 1 chunk(s), scratch 32080 B */
+/* node 11: W8A8, 2 plane(s) x 2 chunk(s), scratch 40784 B */
+/* node 14: W8A8, 4 plane(s) x 1 chunk(s), scratch 52736 B */
+/* node 18: W8A8, 2 plane(s) x 1 chunk(s), scratch 37280 B */
+/* node 19: W8A8, 4 plane(s) x 1 chunk(s), scratch 73120 B */
+/* node 22: W8A8, 4 plane(s) x 2 chunk(s), scratch 104192 B */
+/* node 28: W8A8, 2 plane(s) x 1 chunk(s), scratch 12864 B */
+3bf93dfaa6ddb4ae15c59ee114325591c6fe493ea4a313546626a7fbb743d5ba  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp-all8-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/main.c
+7f031eec5f529df11cb6c827150340b0cbd24f58cd18a6e818a79e4efe6f7a5f  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp-all8-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/CMakeLists.txt
+26bffd86cd4b4d3378814d81a128ae645f4af7296b2aafc22ca126f59ac3af66  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp-all8-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/resnet8_fixture.h
+bfc09028ac639f38168eb1911227112d2854686c5e84edd60c31ae4cf144adfa  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp-all8-s0/sdk/build/bin/resnet8_jack_w4a4
+ab722216fc7116b6ce04adc298aa9dd39760504732dccc2847cdd4c823501e06  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp-all8-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/haq_mac.h
+JACK_RTL_INTERVAL tile=0 cycles=21899428
+[mhartid 0] JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS
+RUN_DONE rc=0 seconds=10114
+Tue Dec  8 20:21:55 CET 2026
+DONE

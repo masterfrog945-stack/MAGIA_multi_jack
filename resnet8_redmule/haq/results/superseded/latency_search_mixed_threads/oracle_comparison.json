@@ -1,0 +1,168 @@
+{
+  "table": "/mnt/c/Users/17961/Desktop/joy/master_thesis/resnet8_redmule/haq/results/exhaustive_validation.json",
+  "cost_model": "predicted_cycles",
+  "reports": [
+    {
+      "search": "results/latency_search/b25_s2026.json",
+      "budget": 13623572.0,
+      "feasible": 113,
+      "picked": {
+        "policy": "8448848448",
+        "validation": 0.909,
+        "cost": 13036566,
+        "rank": 7
+      },
+      "oracle": {
+        "policy": "8444848448",
+        "validation": 0.913,
+        "cost": 12728893
+      },
+      "gap_points": 0.4,
+      "unique_evaluated": 25
+    },
+    {
+      "search": "results/latency_search/b25_s2027.json",
+      "budget": 13623572.0,
+      "feasible": 113,
+      "picked": {
+        "policy": "8444484448",
+        "validation": 0.913,
+        "cost": 13594913,
+        "rank": 2
+      },
+      "oracle": {
+        "policy": "8444848448",
+        "validation": 0.913,
+        "cost": 12728893
+      },
+      "gap_points": 0.0,
+      "unique_evaluated": 22
+    },
+    {
+      "search": "results/latency_search/b25_s2028.json",
+      "budget": 13623572.0,
+      "feasible": 113,
+      "picked": {
+        "policy": "8444844448",
+        "validation": 0.911,
+        "cost": 12585803,
+        "rank": 4
+      },
+      "oracle": {
+        "policy": "8444848448",
+        "validation": 0.913,
+        "cost": 12728893
+      },
+      "gap_points": 0.2,
+      "unique_evaluated": 30
+    },
+    {
+      "search": "results/latency_search/b50_s2026.json",
+      "budget": 15779526.0,
+      "feasible": 512,
+      "picked": {
+        "policy": "8448888848",
+        "validation": 0.921,
+        "cost": 15481400,
+        "rank": 11
+      },
+      "oracle": {
+        "policy": "8448888448",
+        "validation": 0.927,
+        "cost": 14801347
+      },
+      "gap_points": 0.6,
+      "unique_evaluated": 43
+    },
+    {
+      "search": "results/latency_search/b50_s2027.json",
+      "budget": 15779526.0,
+      "feasible": 512,
+      "picked": {
+        "policy": "8444488448",
+        "validation": 0.916,
+        "cost": 13738003,
+        "rank": 23
+      },
+      "oracle": {
+        "policy": "8448888448",
+        "validation": 0.927,
+        "cost": 14801347
+      },
+      "gap_points": 1.1,
+      "unique_evaluated": 42
+    },
+    {
+      "search": "results/latency_search/b50_s2028.json",
+      "budget": 15779526.0,
+      "feasible": 512,
+      "picked": {
+        "policy": "8444884488",
+        "validation": 0.921,
+        "cost": 15587301,
+        "rank": 12
+      },
+      "oracle": {
+        "policy": "8448888448",
+        "validation": 0.927,
+        "cost": 14801347
+      },
+      "gap_points": 0.6,
+      "unique_evaluated": 61
+    },
+    {
+      "search": "results/latency_search/b75_s2026.json",
+      "budget": 17935480.0,
+      "feasible": 911,
+      "picked": {
+        "policy": "8448888888",
+        "validation": 0.928,
+        "cost": 16718117,
+        "rank": 3
+      },
+      "oracle": {
+        "policy": "8488884448",
+        "validation": 0.929,
+        "cost": 16390884
+      },
+      "gap_points": 0.1,
+      "unique_evaluated": 54
+    },
+    {
+      "search": "results/latency_search/b75_s2027.json",
+      "budget": 17935480.0,
+      "feasible": 911,
+      "picked": {
+        "policy": "8488888488",
+        "validation": 0.926,
+        "cost": 17770691,
+        "rank": 7
+      },
+      "oracle": {
+        "policy": "8488884448",
+        "validation": 0.929,
+        "cost": 16390884
+      },
+      "gap_points": 0.3,
+      "unique_evaluated": 58
+    },
+    {
+      "search": "results/latency_search/b75_s2028.json",
+      "budget": 17935480.0,
+      "feasible": 911,
+      "picked": {
+        "policy": "8488888488",
+        "validation": 0.926,
+        "cost": 17770691,
+        "rank": 7
+      },
+      "oracle": {
+        "policy": "8488884448",
+        "validation": 0.929,
+        "cost": 16390884
+      },
+      "gap_points": 0.3,
+      "unique_evaluated": 67
+    }
+  ]
+}

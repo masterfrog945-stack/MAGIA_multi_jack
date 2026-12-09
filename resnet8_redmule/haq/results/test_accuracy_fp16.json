@@ -1,0 +1,8 @@
+{
+  "policy": "all16",
+  "description": "all ten MAC nodes on RedMulE FP16 mode (FP16 operands, FP16 chain accumulation), FP32 elsewhere, as the firmware",
+  "images": 10000,
+  "correct": 8713,
+  "top1": 0.8713,
+  "scores_sha256": "a8cc6b44e26a3ed93e10126835c10cea16efcf1e398312c1f1842f275be439b1"
+}

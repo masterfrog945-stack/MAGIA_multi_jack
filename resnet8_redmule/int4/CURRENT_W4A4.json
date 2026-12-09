@@ -1,0 +1,15 @@
+{
+  "artifact_directory": "optimized_reconstruct",
+  "results_directory": "optimized_results",
+  "previous_reference_directory": "results",
+  "precision": "W4A4 all nine Conv and final Gemm; INT32 MAC; FP32 bias/rescale/BN/Add/ReLU/pool/softmax",
+  "backend": "NumPy CPU integer reference",
+  "method": "Sequential training-only calibration, integer weight output reconstruction and bias correction",
+  "selection": "Best Top-1 on 1000 held-out training images; disjoint from 1000 calibration images",
+  "test_samples": 10000,
+  "test_correct": 8341,
+  "test_top1_percent": 83.41,
+  "weight_sha256": "0a0941a098a674f64ea62038e6e28bb885cf596c47e0351e6a4c91dc09814617",
+  "calibration_sha256": "9f33d198ba62b0bbaacc8563c3d5cb8d18fc8d0bea71d0f6d43e7ed2a0647839",
+  "source_model_sha256": "d3429b37be86245841473548a6679cacf1f3b3b73925b8ee16b18efa342d4316"
+}

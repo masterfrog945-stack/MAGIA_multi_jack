@@ -1,0 +1,144 @@
+make: Entering directory '/home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk'
+echo 0
+0
+Regenerated ./targets/magia/include/addr_map/tile_config.h
+cmake -DTARGET_PLATFORM=magia -DTILES=2 -DEVAL=0 -DSTALLING=0 -DFSYNC_MM=1 -DIDMA_MM=1 -DREDMULE_MM=1 -DCOMPILER=GCC_MULTILIB -DCMAKE_C_FLAGS="" -DCONTROL_CORE=CV32E40P -DPROFILE_CMP=0 -DPROFILE_CMI=0 -DPROFILE_CMO=0 -DPROFILE_SNC=0 -DSPATZ_TESTS=1 -DPULP_TESTS=0 -DPULP_CORE_COUNT=0 -DPULP_CLUSTER=0 -B /home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk/build 
+-- The C compiler identification is GNU 14.1.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/joy/tools/corev-sdk-bin/riscv64-unknown-elf-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/joy/tools/corev-sdk-bin/riscv64-unknown-elf-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- [MAGIA-SDK] ccache                  : /usr/bin/ccache
+-- [MAGIA-SDK] ABI                     : ilp32
+-- [MAGIA-SDK] ISA                     : rv32imc_xcvalu_xcvbi_xcvbitmanip_xcvhwlp_xcvmac_xcvmem_xcvsimd_xcvelw_zfinx_zhinxmin
+-- [MAGIA-SDK] DISASSEMBLE_LIBRARIES : OFF
+CMake Warning (dev) at cmake/spatz_config.cmake:97 (set):
+  implicitly converting 'INT' to 'STRING' type.
+Call Stack (most recent call first):
+  CMakeLists.txt:88 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at cmake/spatz_config.cmake:98 (set):
+  implicitly converting 'INT' to 'STRING' type.
+Call Stack (most recent call first):
+  CMakeLists.txt:88 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at cmake/spatz_config.cmake:99 (set):
+  implicitly converting 'INT' to 'STRING' type.
+Call Stack (most recent call first):
+  CMakeLists.txt:88 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at cmake/spatz_config.cmake:100 (set):
+  implicitly converting 'INT' to 'STRING' type.
+Call Stack (most recent call first):
+  CMakeLists.txt:88 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at cmake/spatz_config.cmake:101 (set):
+  implicitly converting 'INT' to 'STRING' type.
+Call Stack (most recent call first):
+  CMakeLists.txt:88 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at cmake/spatz_config.cmake:102 (set):
+  implicitly converting 'INT' to 'STRING' type.
+Call Stack (most recent call first):
+  CMakeLists.txt:88 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at cmake/spatz_config.cmake:103 (set):
+  implicitly converting 'INT' to 'STRING' type.
+Call Stack (most recent call first):
+  CMakeLists.txt:88 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at cmake/spatz_config.cmake:104 (set):
+  implicitly converting 'INT' to 'STRING' type.
+Call Stack (most recent call first):
+  CMakeLists.txt:88 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at cmake/spatz_config.cmake:105 (set):
+  implicitly converting 'INT' to 'STRING' type.
+Call Stack (most recent call first):
+  CMakeLists.txt:88 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at cmake/spatz_config.cmake:106 (set):
+  implicitly converting 'INT' to 'STRING' type.
+Call Stack (most recent call first):
+  CMakeLists.txt:88 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at cmake/spatz_config.cmake:107 (set):
+  implicitly converting 'INT' to 'STRING' type.
+Call Stack (most recent call first):
+  CMakeLists.txt:88 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Spatz Configuration: LLVM=/home/joy/tools/spatz-llvm, ISA=rv32imafv_zfh, VLEN=256
+-- PULP Configuration: CORES=0, ISA=rv32imc_xcvalu_xcvbi_xcvbitmanip_xcvhwlp_xcvmac_xcvmem_xcvsimd_xcvelw_zfinx_zhinxmin, ABI=ilp32f
+-- [MAGIA-SDK] TARGET_PLATFORM       : magia
+-- [MAGIA-SDK] Enabled Drivers         : idma32;redmule16;fsync32;eventunit32
+-- [MAGIA-SDK] Enabled Tests           : magia;spatz_on_magia
+-- Configuring done (4.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk/build
+cmake --build /home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk/build  --target test_jack_gemm -- --no-print-directory
+[  7%] Building ASM object targets/magia/CMakeFiles/runtime.dir/src/crt0.S.obj
+[  7%] Building C object targets/magia/CMakeFiles/runtime.dir/src/io.c.obj
+[  7%] Linking C static library ../../lib/libruntime.a
+[  7%] Built target runtime
+[ 23%] Building C object drivers/idma32/CMakeFiles/idma_lib.dir/src/idma32.c.obj
+[ 23%] Building C object drivers/eventunit32/CMakeFiles/eu_lib.dir/src/eventunit32.c.obj
+[ 30%] Building C object drivers/redmule16/CMakeFiles/redmule_lib.dir/src/redmule16.c.obj
+[ 23%] Building C object drivers/fsync32/CMakeFiles/fsync_lib.dir/src/fsync32.c.obj
+[ 30%] Building ASM object drivers/redmule16/CMakeFiles/redmule_lib.dir/__/__/targets/magia/src/crt0.S.obj
+[ 30%] Building ASM object drivers/idma32/CMakeFiles/idma_lib.dir/__/__/targets/magia/src/crt0.S.obj
+[ 38%] Building C object drivers/redmule16/CMakeFiles/redmule_lib.dir/__/__/targets/magia/src/io.c.obj
+[ 38%] Building C object drivers/idma32/CMakeFiles/idma_lib.dir/__/__/targets/magia/src/io.c.obj
+[ 38%] Linking C static library ../../lib/libredmule_lib.a
+[ 38%] Built target redmule_lib
+[ 38%] Building ASM object drivers/fsync32/CMakeFiles/fsync_lib.dir/__/__/targets/magia/src/crt0.S.obj
+[ 46%] Building C object drivers/fsync32/CMakeFiles/fsync_lib.dir/__/__/targets/magia/src/io.c.obj
+[ 53%] Linking C static library ../../lib/libidma_lib.a
+[ 53%] Building ASM object drivers/eventunit32/CMakeFiles/eu_lib.dir/__/__/targets/magia/src/crt0.S.obj
+[ 61%] Built target idma_lib
+[ 61%] Building C object drivers/eventunit32/CMakeFiles/eu_lib.dir/__/__/targets/magia/src/io.c.obj
+[ 61%] Linking C static library ../../lib/libfsync_lib.a
+[ 61%] Linking C static library ../../lib/libeu_lib.a
+[ 61%] Built target fsync_lib
+[ 61%] Built target eu_lib
+[ 69%] Building C object hal/CMakeFiles/hal.dir/src/idma.c.obj
+[ 69%] Building C object hal/CMakeFiles/hal.dir/src/fsync.c.obj
+[ 76%] Building C object hal/CMakeFiles/hal.dir/src/redmule.c.obj
+[ 69%] Building C object hal/CMakeFiles/hal.dir/src/eventunit.c.obj
+[ 84%] Building ASM object hal/CMakeFiles/hal.dir/__/targets/magia/src/crt0.S.obj
+[ 84%] Building C object hal/CMakeFiles/hal.dir/__/targets/magia/src/io.c.obj
+[ 84%] Linking C static library ../lib/libhal.a
+[ 84%] Built target hal
+[ 92%] Building C object tests/magia/mesh/jack_gemm/CMakeFiles/test_jack_gemm.dir/src/test.c.obj
+[100%] Building C object tests/magia/mesh/jack_gemm/CMakeFiles/test_jack_gemm.dir/__/__/__/__/targets/magia/src/io.c.obj
+[100%] Building ASM object tests/magia/mesh/jack_gemm/CMakeFiles/test_jack_gemm.dir/__/__/__/__/targets/magia/src/crt0.S.obj
+In file included from /home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk/targets/magia/include/tile.h:28,
+                 from /home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk/tests/magia/mesh/jack_gemm/src/test.c:18:
+/home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk/targets/magia/include/utils/cluster_eu_isa_utils.h: In function 'cl_core_id':
+/home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk/targets/magia/include/utils/cluster_eu_isa_utils.h:45:24: warning: division by zero [-Wdiv-by-zero]
+   45 |         return (hartid % PULP_CORE_COUNT);
+      |                        ^
+/home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk/targets/magia/include/utils/cluster_eu_isa_utils.h:47:44: warning: division by zero [-Wdiv-by-zero]
+   47 |         return (hartid - PULP_HARTID_BASE) % PULP_CORE_COUNT;
+      |                                            ^
+/home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk/targets/magia/include/utils/cluster_eu_isa_utils.h: In function 'cl_tile_id':
+/home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk/targets/magia/include/utils/cluster_eu_isa_utils.h:57:40: warning: division by zero [-Wdiv-by-zero]
+   57 |     return (hartid - PULP_HARTID_BASE) / PULP_CORE_COUNT;
+      |                                        ^
+[100%] Linking C executable ../../../../bin/test_jack_gemm
+riscv64-unknown-elf-objdump: unrecognized disassembler option: march
+[100%] Built target test_jack_gemm
+make: Leaving directory '/home/joy/master_thesis/dualpath-rtl-20261208/gemm/sdk'

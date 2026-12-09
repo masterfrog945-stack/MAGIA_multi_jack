@@ -1,0 +1,86 @@
+{
+ "models": {
+  "dropin/keep": {
+   "scenario": "dropin",
+   "bias_broadcast": "keep",
+   "dma_setup_cycles": 100.0,
+   "nibble_pack_passes": 1.0,
+   "dequant_passes": 1.0,
+   "fp8_mac_factor": 1.0,
+   "int8_mac_factor": 2.0,
+   "int4_mac_factor": 4.0,
+   "pack_fit": {
+    "constant": 2858.18235563671,
+    "per_row": 169.77491121903623,
+    "per_element": 1.2530009808112652
+   },
+   "spatz_elementwise_cycles_per_element": 0.4778878348214285,
+   "bias_add_fit_constant": 305.49999999999983,
+   "profile_total_fp16": 803091,
+   "conv_total_fp16": 729146.0,
+   "network_fp16_profiling_off": 774200
+  },
+  "dropin/fused": {
+   "scenario": "dropin",
+   "bias_broadcast": "fused",
+   "dma_setup_cycles": 100.0,
+   "nibble_pack_passes": 1.0,
+   "dequant_passes": 1.0,
+   "fp8_mac_factor": 1.0,
+   "int8_mac_factor": 2.0,
+   "int4_mac_factor": 4.0,
+   "pack_fit": {
+    "constant": 2858.18235563671,
+    "per_row": 169.77491121903623,
+    "per_element": 1.2530009808112652
+   },
+   "spatz_elementwise_cycles_per_element": 0.4778878348214285,
+   "bias_add_fit_constant": 305.49999999999983,
+   "profile_total_fp16": 803091,
+   "conv_total_fp16": 729146.0,
+   "network_fp16_profiling_off": 774200
+  },
+  "lowprec/keep": {
+   "scenario": "lowprec",
+   "bias_broadcast": "keep",
+   "dma_setup_cycles": 100.0,
+   "nibble_pack_passes": 1.0,
+   "dequant_passes": 1.0,
+   "fp8_mac_factor": 1.0,
+   "int8_mac_factor": 2.0,
+   "int4_mac_factor": 4.0,
+   "pack_fit": {
+    "constant": 2858.18235563671,
+    "per_row": 169.77491121903623,
+    "per_element": 1.2530009808112652
+   },
+   "spatz_elementwise_cycles_per_element": 0.4778878348214285,
+   "bias_add_fit_constant": 305.49999999999983,
+   "profile_total_fp16": 803091,
+   "conv_total_fp16": 729146.0,
+   "network_fp16_profiling_off": 774200
+  },
+  "lowprec/fused": {
+   "scenario": "lowprec",
+   "bias_broadcast": "fused",
+   "dma_setup_cycles": 100.0,
+   "nibble_pack_passes": 1.0,
+   "dequant_passes": 1.0,
+   "fp8_mac_factor": 1.0,
+   "int8_mac_factor": 2.0,
+   "int4_mac_factor": 4.0,
+   "pack_fit": {
+    "constant": 2858.18235563671,
+    "per_row": 169.77491121903623,
+    "per_element": 1.2530009808112652
+   },
+   "spatz_elementwise_cycles_per_element": 0.4778878348214285,
+   "bias_add_fit_constant": 305.49999999999983,
+   "profile_total_fp16": 803091,
+   "conv_total_fp16": 729146.0,
+   "network_fp16_profiling_off": 774200
+  }
+ },
+ "gemm_share_of_profiled_network": 0.06216232033480639,
+ "amdahl_bound_infinitely_fast_gemm": 1.0662826005849948
+}

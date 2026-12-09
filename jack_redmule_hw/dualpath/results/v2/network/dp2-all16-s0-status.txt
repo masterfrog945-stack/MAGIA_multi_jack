@@ -1,0 +1,27 @@
+Tue Dec  8 20:55:29 CET 2026
+BUILD_OK
+set(HAQ_MIXED ON CACHE BOOL "" FORCE)
+set(HAQ_DUALPATH ON CACHE BOOL "" FORCE)
+set(HAQ_OUTSHIFT OFF CACHE BOOL "" FORCE)
+set(HAQ_FP16 ON CACHE BOOL "" FORCE)
+set(HAQ_SELFTEST OFF CACHE BOOL "" FORCE)
+/* node 0: FP16, K 27 padded to 32, scratch 14476 B */
+/* node 3: FP16, K 144 padded to 144, scratch 62912 B */
+/* node 6: FP16, K 144 padded to 144, scratch 62912 B */
+/* node 10: FP16, K 16 padded to 16, scratch 38240 B */
+/* node 11: FP16, K 144 padded to 144, scratch 67424 B */
+/* node 14: FP16, K 288 padded to 288, scratch 81536 B */
+/* node 18: FP16, K 32 padded to 32, scratch 31168 B */
+/* node 19: FP16, K 288 padded to 288, scratch 101824 B */
+/* node 22: FP16, K 576 padded to 576, scratch 171008 B */
+/* node 28: FP16, K 64 padded to 64, scratch 12928 B */
+e25f430190c314b75bf1b57cff197fcd14ed37fdd69862a9b477bb87e269e993  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/main.c
+032c9c1f62e5d7b3c649a3a8f90a92d12305ca7017e1818d2c5a66d30d284d19  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/CMakeLists.txt
+47e582bb986cf9775f08af9bc1716ee7051966808e04be76fab93bfbf20eb763  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/resnet8_fixture.h
+e925bfb635c3ce50ee5a5310f5d928b5c724bafab66d271d95f399bdf1c18074  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/build/bin/resnet8_jack_w4a4
+c79e5924c28341a67e0c57b904c4a3409fce210189720f595982c3d863ba4a4f  /home/joy/master_thesis/dualpath-rtl-20261208/variants/dp2-all16-s0/sdk/tests/magia/mesh/resnet8_jack_w4a4/haq_mac.h
+JACK_RTL_INTERVAL tile=0 cycles=9327479
+[mhartid 0] JACK_RESULT predicted=3 expected=3 mismatches=0 status=PASS
+RUN_DONE rc=0 seconds=4524
+Tue Dec  8 22:11:02 CET 2026
+DONE

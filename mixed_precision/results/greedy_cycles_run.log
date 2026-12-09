@@ -1,0 +1,50 @@
+calibrated activation ranges on 1000 training images
+scenario fp16_fp8: options ['FP16', 'FP8']
+  [fp16_fp8] step  1: conv_2 FP16 -> FP8   cycles 0.968  val  86.72 % (-0.12 pp)  KL 3.23e-03  [9 moves, 23 s]
+  [fp16_fp8] step  2: conv_6 FP16 -> FP8   cycles 0.966  val  86.78 % (-0.06 pp)  KL 3.18e-03  [8 moves, 22 s]
+  [fp16_fp8] step  3: conv_5 FP16 -> FP8   cycles 0.948  val  86.78 % (-0.06 pp)  KL 5.93e-03  [7 moves, 18 s]
+  [fp16_fp8] step  4: conv_7 FP16 -> FP8   cycles 0.942  val  86.98 % (+0.14 pp)  KL 6.74e-03  [6 moves, 16 s]
+  [fp16_fp8] step  5: conv_3 FP16 -> FP8   cycles 0.939  val  86.86 % (+0.02 pp)  KL 7.03e-03  [5 moves, 13 s]
+  [fp16_fp8] step  6: conv_4 FP16 -> FP8   cycles 0.929  val  86.62 % (-0.22 pp)  KL 9.03e-03  [4 moves, 10 s]
+  [fp16_fp8] step  7: conv_8 FP16 -> FP8   cycles 0.918  val  86.40 % (-0.44 pp)  KL 1.12e-02  [3 moves, 8 s]
+  [fp16_fp8] step  8: conv_1 FP16 -> FP8   cycles 0.886  val  86.08 % (-0.76 pp)  KL 2.05e-02  [2 moves, 5 s]
+  [fp16_fp8] step  9: conv_0 FP16 -> FP8   cycles 0.879  val  80.24 % (-6.60 pp)  KL 2.12e-01  [1 moves, 2 s]
+  budget 0.25 pp -> step 6, cycles 0.929, network 1.069x, val 86.62 %, test 87.58 % (+0.06 pp)
+  budget 0.50 pp -> step 7, cycles 0.918, network 1.080x, val 86.4 %, test 87.46 % (-0.06 pp)
+  budget 1.00 pp -> step 8, cycles 0.886, network 1.115x, val 86.08 %, test 86.64 % (-0.88 pp)
+  budget 2.00 pp -> step 8, cycles 0.886, network 1.115x, val 86.08 %, test 86.64 % (-0.88 pp)
+scenario int_uniform: options ['FP16', 'INT8', 'INT4']
+  [int_uniform] step  1: conv_2 FP16 -> INT8  cycles 0.964  val  86.76 % (-0.08 pp)  KL 1.89e-04  [18 moves, 45 s]
+  [int_uniform] step  2: conv_6 FP16 -> INT8  cycles 0.963  val  86.80 % (-0.04 pp)  KL 1.90e-04  [16 moves, 33 s]
+  [int_uniform] step  3: conv_8 FP16 -> INT8  cycles 0.947  val  86.90 % (+0.06 pp)  KL 2.77e-04  [15 moves, 29 s]
+  [int_uniform] step  4: conv_7 FP16 -> INT8  cycles 0.938  val  86.82 % (-0.02 pp)  KL 3.40e-04  [13 moves, 27 s]
+  [int_uniform] step  5: conv_5 FP16 -> INT8  cycles 0.914  val  86.92 % (+0.08 pp)  KL 6.23e-04  [11 moves, 21 s]
+  [int_uniform] step  6: conv_3 FP16 -> INT8  cycles 0.913  val  86.94 % (+0.10 pp)  KL 6.28e-04  [9 moves, 16 s]
+  [int_uniform] step  7: conv_4 FP16 -> INT8  cycles 0.901  val  86.98 % (+0.14 pp)  KL 7.43e-04  [8 moves, 11 s]
+  [int_uniform] step  8: conv_1 FP16 -> INT8  cycles 0.865  val  86.86 % (+0.02 pp)  KL 1.18e-03  [6 moves, 8 s]
+  [int_uniform] step  9: conv_0 FP16 -> INT8  cycles 0.860  val  86.74 % (-0.10 pp)  KL 2.22e-03  [4 moves, 5 s]
+  [int_uniform] step 10: conv_3 INT8 -> INT4  cycles 0.860  val  86.68 % (-0.16 pp)  KL 5.17e-03  [2 moves, 2 s]
+  [int_uniform] step 11: conv_6 INT8 -> INT4  cycles 0.859  val  86.78 % (-0.06 pp)  KL 9.00e-03  [1 moves, 1 s]
+  budget 0.25 pp -> step 11, cycles 0.859, network 1.146x, val 86.78 %, test 87.64 % (+0.12 pp)
+  budget 0.50 pp -> step 11, cycles 0.859, network 1.146x, val 86.78 %, test 87.64 % (+0.12 pp)
+  budget 1.00 pp -> step 11, cycles 0.859, network 1.146x, val 86.78 %, test 87.64 % (+0.12 pp)
+  budget 2.00 pp -> step 11, cycles 0.859, network 1.146x, val 86.78 %, test 87.64 % (+0.12 pp)
+scenario all: options ['FP16', 'FP8', 'INT8', 'W8A4', 'W4A8', 'INT4']
+  [all] step  1: conv_2 FP16 -> INT8  cycles 0.964  val  86.76 % (-0.08 pp)  KL 1.89e-04  [45 moves, 42 s]
+  [all] step  2: conv_6 FP16 -> INT8  cycles 0.963  val  86.80 % (-0.04 pp)  KL 1.90e-04  [40 moves, 51 s]
+  [all] step  3: conv_8 FP16 -> INT8  cycles 0.947  val  86.90 % (+0.06 pp)  KL 2.77e-04  [37 moves, 44 s]
+  [all] step  4: conv_7 FP16 -> INT8  cycles 0.938  val  86.82 % (-0.02 pp)  KL 3.40e-04  [32 moves, 39 s]
+  [all] step  5: conv_5 FP16 -> INT8  cycles 0.914  val  86.92 % (+0.08 pp)  KL 6.23e-04  [27 moves, 31 s]
+  [all] step  6: conv_3 FP16 -> INT8  cycles 0.913  val  86.94 % (+0.10 pp)  KL 6.28e-04  [22 moves, 25 s]
+  [all] step  7: conv_4 FP16 -> INT8  cycles 0.901  val  86.98 % (+0.14 pp)  KL 7.43e-04  [19 moves, 16 s]
+  [all] step  8: conv_1 FP16 -> INT8  cycles 0.865  val  86.86 % (+0.02 pp)  KL 1.18e-03  [14 moves, 11 s]
+  [all] step  9: conv_0 FP16 -> INT8  cycles 0.860  val  86.74 % (-0.10 pp)  KL 2.22e-03  [9 moves, 6 s]
+  [all] step 10: conv_3 INT8 -> FP8   cycles 0.859  val  86.62 % (-0.22 pp)  KL 2.57e-03  [5 moves, 3 s]
+  [all] step 11: conv_6 INT8 -> FP8   cycles 0.859  val  86.54 % (-0.30 pp)  KL 2.85e-03  [3 moves, 5 s]
+  [all] step 12: conv_0 INT8 -> FP8   cycles 0.857  val  81.50 % (-5.34 pp)  KL 1.70e-01  [1 moves, 2 s]
+  budget 0.25 pp -> step 10, cycles 0.859, network 1.147x, val 86.62 %, test 87.50 % (-0.02 pp)
+  budget 0.50 pp -> step 11, cycles 0.859, network 1.147x, val 86.54 %, test 87.54 % (+0.02 pp)
+  budget 1.00 pp -> step 11, cycles 0.859, network 1.147x, val 86.54 %, test 87.54 % (+0.02 pp)
+  budget 2.00 pp -> step 11, cycles 0.859, network 1.147x, val 86.54 %, test 87.54 % (+0.02 pp)
+287 val and 6 test evaluations in 10.1 min
+wrote results/greedy_cycles_*.{csv,md,png,svg} and configs/searched/greedy_cycles_*.json

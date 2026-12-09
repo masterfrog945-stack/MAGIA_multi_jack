@@ -1,0 +1,131 @@
+{
+  "all4_cycles": 11467619,
+  "all8_cycles": 20091433,
+  "latency_table": "latency_lut_rtl.json",
+  "selection": "validation Top-1 (1,000 held-out training images), ties to lower cycles",
+  "budgets": [
+    {
+      "budget_percent_of_gap": 25,
+      "budget_cycles": 13623572.0,
+      "budget_fraction_of_all8": 0.6781,
+      "ddpg": {
+        "policy": "8444484448",
+        "validation": 0.913,
+        "cycles": 13594913,
+        "from": "b25_s2027.json",
+        "rank_among_feasible": 2,
+        "feasible": 113
+      },
+      "ddpg_seeds": [
+        {
+          "policy": "8448848448",
+          "validation": 0.909,
+          "cycles": 13036566,
+          "file": "b25_s2026.json",
+          "unique_evaluated": 25
+        },
+        {
+          "policy": "8444484448",
+          "validation": 0.913,
+          "cycles": 13594913,
+          "file": "b25_s2027.json",
+          "unique_evaluated": 22
+        },
+        {
+          "policy": "8444844448",
+          "validation": 0.911,
+          "cycles": 12585803,
+          "file": "b25_s2028.json",
+          "unique_evaluated": 30
+        }
+      ],
+      "exhaustive": {
+        "policy": "8444848448",
+        "validation": 0.913,
+        "cycles": 12728893
+      }
+    },
+    {
+      "budget_percent_of_gap": 50,
+      "budget_cycles": 15779526.0,
+      "budget_fraction_of_all8": 0.7854,
+      "ddpg": {
+        "policy": "8448884448",
+        "validation": 0.924,
+        "cycles": 14658257,
+        "from": "b50_s2028.json",
+        "rank_among_feasible": 3,
+        "feasible": 512
+      },
+      "ddpg_seeds": [
+        {
+          "policy": "8448888848",
+          "validation": 0.921,
+          "cycles": 15481400,
+          "file": "b50_s2026.json",
+          "unique_evaluated": 43
+        },
+        {
+          "policy": "8444488448",
+          "validation": 0.916,
+          "cycles": 13738003,
+          "file": "b50_s2027.json",
+          "unique_evaluated": 42
+        },
+        {
+          "policy": "8448884448",
+          "validation": 0.924,
+          "cycles": 14658257,
+          "file": "b50_s2028.json",
+          "unique_evaluated": 61
+        }
+      ],
+      "exhaustive": {
+        "policy": "8448888448",
+        "validation": 0.927,
+        "cycles": 14801347
+      }
+    },
+    {
+      "budget_percent_of_gap": 75,
+      "budget_cycles": 17935480.0,
+      "budget_fraction_of_all8": 0.8927,
+      "ddpg": {
+        "policy": "8448888888",
+        "validation": 0.928,
+        "cycles": 16718117,
+        "from": "b75_s2026.json",
+        "rank_among_feasible": 3,
+        "feasible": 911
+      },
+      "ddpg_seeds": [
+        {
+          "policy": "8448888888",
+          "validation": 0.928,
+          "cycles": 16718117,
+          "file": "b75_s2026.json",
+          "unique_evaluated": 54
+        },
+        {
+          "policy": "8488888488",
+          "validation": 0.926,
+          "cycles": 17770691,
+          "file": "b75_s2027.json",
+          "unique_evaluated": 58
+        },
+        {
+          "policy": "8488888488",
+          "validation": 0.926,
+          "cycles": 17770691,
+          "file": "b75_s2028.json",
+          "unique_evaluated": 66
+        }
+      ],
+      "exhaustive": {
+        "policy": "8488884448",
+        "validation": 0.929,
+        "cycles": 16390884
+      }
+    }
+  ]
+}
