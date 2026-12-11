@@ -20,6 +20,7 @@
 | `jack_redmule_hw/model/` | 整数单元的逐位精确 Python 模型，fixture 生成器会用到 |
 | `jack_redmule_hw/dualpath/` | 2026-12-08 的 dual-path RedMulE 结果：`results/SUMMARY.md`、GEMM 测试、整网运行、固件副本、分析脚本 |
 | `jack_redmule_hw/mixed/results/rtl/` | 之前 in-FMA 版本的 RTL 运行（日志和 fixture），用来和 dual-path 结果对照 |
+| `dual_path_redmule_2026-12-08/` | dual-path RedMulE 代码（2026-12-08 快照，即论文附录 B 的代码包）：`hw/` 是 Jack 式运算单元的 RTL、逐位一致的 Python 模型、testbench、RedMulE 和 GVSoC 补丁、检查脚本和说明文档；`fpga_synth/` 是 Vivado 综合流程和各个变体的报告。见其中的 `CONTENTS.md` 和 `hw/README.md` |
 
 ## 1. 每层精度是怎么定的
 
@@ -172,7 +173,10 @@ dual-path 引擎内部保留 INT32 累加和，输出时可以除以 2^s。这�
 - **Python 环境。** 第一步需要的包列在 `mixed_precision/requirements.txt`。第二步把 BLAS 线程数固定为 24（`resnet8_redmule/haq/blas_threads.py`），校准结果依赖这个设置。
 - **硬件相关目录。** 以下没有打包：
   - MAGIA RTL 目录（MAGIA `34e5023`）、SDK（`20bb60c`）和 Verilator 环境，都在 WSL 里；
-  - dual-path RedMulE 的硬件目录（`dual_path_redmule_2026-12-08/hw`）。
+  - RedMulE 源码本身：把 `dual_path_redmule_2026-12-08/hw/redmule_patch/` 打到 `pulp-platform/redmule` 的 `7fa9fbe8` 上；
+  - `dual_path_redmule_2026-12-08/hw/` 的编译输出和测试向量（`make vectors` 可以重新生成）。
+
+  `dual_path_redmule_2026-12-08/fpga_synth/runs/` 下的 Vivado 日志和报告里，Windows 用户目录名和主机名已替换为 `<user>` 和 `<host>`。
 
   部分运行脚本里用的是 WSL 绝对路径（`~/master_thesis/...`）。
 - **旧的固件结果。** `jack_redmule_hw/clocked/results/` 没有打包（17 MB 的旧运行）。这里用到的 RTL 日志在 `jack_redmule_hw/mixed/results/rtl/` 和 `jack_redmule_hw/dualpath/results/`。

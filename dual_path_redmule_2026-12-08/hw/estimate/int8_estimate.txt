@@ -1,0 +1,24 @@
+node    M x K x N    base     IN  OUT    RM  OVH  RM_2  RM_4      SP   FIX
+   0    16x32x256   54333  29997  671  2110   62  1086  1086   19307  2248
+   3   16x144x256  116800  31530  473  9308   92  4700  2396   74238  1251
+   6   16x144x256  116380  31419  437  9308   92  4700  2396   74058  1158
+  10     32x16x64   27420  17283  355   686  174   686   686    7630  1466
+  11    32x144x64   66596  17871  341  4684   76  2380  1228   42610  1090
+  14    32x288x64  112457  16944  359  9292   76  4684  2380   84814  1048
+  18     64x32x16   22106   9891  355   574   62   318   318    9804  1482
+  19    64x288x16   74776  12310  345  4676   68  2372  1220   56382  1063
+  22    64x576x16  138278  13503  341  9284   68  4676  2372  110274  4876
+conv        total  729146 180748 3677 49922  770 25602 14082  479117 15682
+
+network (profiling on): 803091 cycles, convolutions 729146 (90.8%), other nodes 73945
+share of the 9 convolutions: DMA in 24.8%, DMA out 0.5%, RedMulE 6.8% (of which per-job overhead 770 cycles), Spatz + overhead 65.7%, fixed 2.2%
+
+GEMM only, 2 per element (FP8 / INT8)      convolutions  704826 (1.03x), network  778771 (1.03x), about 750,755 cycles with profiling off
+GEMM only, 4 per element (INT4)            convolutions  693306 (1.05x), network  767251 (1.05x), about 739,649 cycles with profiling off
+FP8 / INT8, 8-bit data, conservative       convolutions  612613 (1.19x), network  686558 (1.17x), about 661,859 cycles with profiling off
+FP8 / INT8, 8-bit data, optimistic         convolutions  373056 (1.95x), network  447001 (1.80x), about 430,920 cycles with profiling off
+INT4 GEMM, 8-bit data, conservative        convolutions  601093 (1.21x), network  675038 (1.19x), about 650,754 cycles with profiling off
+INT4 GEMM, 8-bit data, optimistic          convolutions  361536 (2.02x), network  435481 (1.84x), about 419,815 cycles with profiling off
+first estimate: INT8 at FP16 speed, cons.  convolutions  636933 (1.14x), network  710878 (1.13x), about 685,304 cycles with profiling off
+first estimate: INT8 at FP16 speed, opt.   convolutions  397376 (1.83x), network  471321 (1.70x), about 454,365 cycles with profiling off
+(FP16 baseline with profiling off: 774,200 cycles)

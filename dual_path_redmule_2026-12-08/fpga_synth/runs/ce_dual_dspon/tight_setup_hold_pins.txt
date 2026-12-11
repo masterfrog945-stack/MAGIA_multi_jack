@@ -1,0 +1,28 @@
++====================+===================+==========================================================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                                                      |
++====================+===================+==========================================================================+
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][8]/D  |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][0]/D  |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][1]/D  |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][2]/D  |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][6]/D  |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][7]/D  |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][4]/D  |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][3]/D  |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][5]/D  |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][15]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][27]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][24]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][29]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][23]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][22]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][26]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][21]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][30]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][20]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][28]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][16]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][18]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][19]/D |
+| clk                | clk               | i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][17]/D |
++--------------------+-------------------+--------------------------------------------------------------------------+

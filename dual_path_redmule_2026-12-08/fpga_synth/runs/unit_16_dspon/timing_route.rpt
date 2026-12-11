@@ -1,0 +1,1498 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
+| Date         : Mon Dec  7 10:36:36 2026
+| Host         : <host> running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -file C:/Users/<user>/thesis_synth/runs/unit_16_dspon/timing_route.rpt -max_paths 3
+| Design       : jack_unit16_reg
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+    -67.037    -1168.023                     32                  150       -0.502      -22.568                     70                  150        4.500        0.000                       0                   102  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock  Waveform(ns)       Period(ns)      Frequency(MHz)
+-----  ------------       ----------      --------------
+clk    {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk               -67.037    -1168.023                     32                  150       -0.502      -22.568                     70                  150        4.500        0.000                       0                   102  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk
+  To Clock:  clk
+
+Setup :           32  Failing Endpoints,  Worst Slack      -67.037ns,  Total Violation    -1168.023ns
+Hold  :           70  Failing Endpoints,  Worst Slack       -0.502ns,  Total Violation      -22.568ns
+PW    :            0  Failing Endpoints,  Worst Slack        4.500ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -67.037ns  (required time - arrival time)
+  Source:                 w_q_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            acc_o_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        76.984ns  (logic 29.388ns (38.174%)  route 47.596ns (61.825%))
+  Logic Levels:           131  (CARRY4=72 LUT1=2 LUT2=6 LUT3=6 LUT4=6 LUT5=10 LUT6=29)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=101, unset)          0.973     0.973    clk_i
+    SLICE_X46Y80         FDRE                                         r  w_q_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y80         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  w_q_reg[4]/Q
+                         net (fo=19, routed)          0.523     2.014    w_q[4]
+    SLICE_X47Y80         LUT3 (Prop_lut3_I0_O)        0.124     2.138 r  acc_o[15]_i_344/O
+                         net (fo=3, routed)           0.507     2.644    acc_o[15]_i_344_n_0
+    SLICE_X44Y80         LUT6 (Prop_lut6_I1_O)        0.124     2.768 f  acc_o[23]_i_83/O
+                         net (fo=2, routed)           0.507     3.275    acc_o[23]_i_83_n_0
+    SLICE_X45Y80         LUT5 (Prop_lut5_I4_O)        0.124     3.399 r  acc_o[23]_i_81/O
+                         net (fo=5, routed)           0.857     4.256    acc_o[23]_i_81_n_0
+    SLICE_X44Y81         LUT6 (Prop_lut6_I4_O)        0.124     4.380 r  acc_o[23]_i_54/O
+                         net (fo=1, routed)           0.339     4.719    acc_o[23]_i_54_n_0
+    SLICE_X42Y80         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     5.115 r  acc_o_reg[23]_i_29/CO[3]
+                         net (fo=1, routed)           0.000     5.115    acc_o_reg[23]_i_29_n_0
+    SLICE_X42Y81         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     5.334 r  acc_o_reg[23]_i_33/O[0]
+                         net (fo=6, routed)           0.628     5.961    acc_o_reg[23]_i_33_n_7
+    SLICE_X40Y81         LUT5 (Prop_lut5_I0_O)        0.295     6.256 r  acc_o[23]_i_40/O
+                         net (fo=1, routed)           0.571     6.828    acc_o[23]_i_40_n_0
+    SLICE_X41Y82         LUT6 (Prop_lut6_I0_O)        0.124     6.952 r  acc_o[23]_i_19/O
+                         net (fo=1, routed)           0.000     6.952    acc_o[23]_i_19_n_0
+    SLICE_X41Y82         CARRY4 (Prop_carry4_S[1]_O[2])
+                                                      0.580     7.532 r  acc_o_reg[23]_i_10/O[2]
+                         net (fo=3, routed)           0.828     8.359    acc_o_reg[23]_i_10_n_5
+    SLICE_X43Y82         LUT5 (Prop_lut5_I0_O)        0.302     8.661 f  acc_o[10]_i_152/O
+                         net (fo=29, routed)          0.629     9.291    acc_o[10]_i_152_n_0
+    SLICE_X45Y83         LUT3 (Prop_lut3_I0_O)        0.124     9.415 r  acc_o[10]_i_81/O
+                         net (fo=151, routed)         0.713    10.127    acc_o[10]_i_81_n_0
+    SLICE_X43Y83         LUT6 (Prop_lut6_I2_O)        0.124    10.251 r  acc_o[10]_i_345/O
+                         net (fo=1, routed)           0.475    10.726    acc_o[10]_i_345_n_0
+    SLICE_X44Y83         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    11.124 r  acc_o_reg[10]_i_282/CO[3]
+                         net (fo=1, routed)           0.000    11.124    acc_o_reg[10]_i_282_n_0
+    SLICE_X44Y84         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.238 r  acc_o_reg[10]_i_232/CO[3]
+                         net (fo=1, routed)           0.000    11.238    acc_o_reg[10]_i_232_n_0
+    SLICE_X44Y85         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.352 r  acc_o_reg[10]_i_154/CO[3]
+                         net (fo=1, routed)           0.000    11.352    acc_o_reg[10]_i_154_n_0
+    SLICE_X44Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.466 r  acc_o_reg[10]_i_82/CO[3]
+                         net (fo=6, routed)           0.698    12.164    i_unit/fp_path.top21_in
+    SLICE_X45Y86         LUT3 (Prop_lut3_I1_O)        0.124    12.288 r  acc_o[10]_i_79/O
+                         net (fo=166, routed)         0.859    13.146    acc_o[10]_i_79_n_0
+    SLICE_X42Y85         LUT5 (Prop_lut5_I1_O)        0.124    13.270 r  acc_o[10]_i_473/O
+                         net (fo=1, routed)           0.340    13.610    acc_o[10]_i_473_n_0
+    SLICE_X46Y85         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.550    14.160 r  acc_o_reg[10]_i_448/CO[3]
+                         net (fo=1, routed)           0.000    14.160    acc_o_reg[10]_i_448_n_0
+    SLICE_X46Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    14.277 r  acc_o_reg[10]_i_412/CO[3]
+                         net (fo=1, routed)           0.000    14.277    acc_o_reg[10]_i_412_n_0
+    SLICE_X46Y87         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    14.394 r  acc_o_reg[10]_i_352/CO[3]
+                         net (fo=1, routed)           0.000    14.394    acc_o_reg[10]_i_352_n_0
+    SLICE_X46Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    14.511 f  acc_o_reg[10]_i_291/CO[3]
+                         net (fo=2, routed)           0.621    15.132    i_unit/fp_path.top24_in
+    SLICE_X47Y87         LUT4 (Prop_lut4_I2_O)        0.124    15.256 f  acc_o[10]_i_243/O
+                         net (fo=33, routed)          0.704    15.960    acc_o[10]_i_243_n_0
+    SLICE_X42Y88         LUT6 (Prop_lut6_I5_O)        0.124    16.084 r  acc_o[10]_i_359/O
+                         net (fo=1, routed)           0.610    16.694    acc_o[10]_i_359_n_0
+    SLICE_X43Y88         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.385    17.079 r  acc_o_reg[10]_i_292/CO[3]
+                         net (fo=1, routed)           0.000    17.079    acc_o_reg[10]_i_292_n_0
+    SLICE_X43Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    17.193 f  acc_o_reg[10]_i_244/CO[3]
+                         net (fo=3, routed)           0.919    18.112    i_unit/fp_path.top27_in
+    SLICE_X45Y89         LUT4 (Prop_lut4_I2_O)        0.124    18.236 f  acc_o[10]_i_376/O
+                         net (fo=30, routed)          0.591    18.827    acc_o[10]_i_376_n_0
+    SLICE_X45Y88         LUT6 (Prop_lut6_I5_O)        0.124    18.951 r  acc_o[10]_i_428/O
+                         net (fo=1, routed)           0.624    19.575    acc_o[10]_i_428_n_0
+    SLICE_X44Y88         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    19.973 r  acc_o_reg[10]_i_367/CO[3]
+                         net (fo=1, routed)           0.000    19.973    acc_o_reg[10]_i_367_n_0
+    SLICE_X44Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.087 r  acc_o_reg[10]_i_300/CO[3]
+                         net (fo=1, routed)           0.000    20.087    acc_o_reg[10]_i_300_n_0
+    SLICE_X44Y90         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.201 f  acc_o_reg[10]_i_245/CO[3]
+                         net (fo=1, routed)           0.611    20.811    i_unit/fp_path.top210_in
+    SLICE_X43Y90         LUT6 (Prop_lut6_I5_O)        0.124    20.935 f  acc_o[10]_i_195/O
+                         net (fo=32, routed)          0.853    21.788    acc_o[10]_i_195_n_0
+    SLICE_X43Y92         LUT6 (Prop_lut6_I5_O)        0.124    21.912 r  acc_o[10]_i_247/O
+                         net (fo=1, routed)           0.519    22.431    acc_o[10]_i_247_n_0
+    SLICE_X42Y92         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.404    22.835 f  acc_o_reg[10]_i_196/CO[3]
+                         net (fo=1, routed)           0.605    23.440    i_unit/fp_path.top213_in
+    SLICE_X43Y91         LUT6 (Prop_lut6_I5_O)        0.124    23.564 f  acc_o[10]_i_133/O
+                         net (fo=34, routed)          0.962    24.525    acc_o[10]_i_133_n_0
+    SLICE_X44Y92         LUT6 (Prop_lut6_I5_O)        0.124    24.649 r  acc_o[10]_i_318/O
+                         net (fo=1, routed)           0.379    25.028    acc_o[10]_i_318_n_0
+    SLICE_X45Y91         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.385    25.413 r  acc_o_reg[10]_i_254/CO[3]
+                         net (fo=1, routed)           0.000    25.413    acc_o_reg[10]_i_254_n_0
+    SLICE_X45Y92         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.527 r  acc_o_reg[10]_i_197/CO[3]
+                         net (fo=1, routed)           0.000    25.527    acc_o_reg[10]_i_197_n_0
+    SLICE_X45Y93         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.641 f  acc_o_reg[10]_i_134/CO[3]
+                         net (fo=3, routed)           0.802    26.444    i_unit/fp_path.top216_in
+    SLICE_X45Y94         LUT4 (Prop_lut4_I2_O)        0.124    26.568 f  acc_o[10]_i_272/O
+                         net (fo=30, routed)          0.845    27.413    acc_o[10]_i_272_n_0
+    SLICE_X46Y98         LUT6 (Prop_lut6_I5_O)        0.124    27.537 r  acc_o[10]_i_206/O
+                         net (fo=1, routed)           0.527    28.064    acc_o[10]_i_206_n_0
+    SLICE_X44Y98         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    28.462 r  acc_o_reg[10]_i_135/CO[3]
+                         net (fo=1, routed)           0.731    29.193    i_unit/fp_path.top219_in
+    SLICE_X44Y99         LUT6 (Prop_lut6_I5_O)        0.124    29.317 r  acc_o[10]_i_76/O
+                         net (fo=60, routed)          0.472    29.789    acc_o[10]_i_76_n_0
+    SLICE_X46Y98         LUT6 (Prop_lut6_I0_O)        0.124    29.913 r  acc_o[15]_i_518/O
+                         net (fo=1, routed)           0.607    30.520    acc_o[15]_i_518_n_0
+    SLICE_X45Y99         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    30.918 r  acc_o_reg[15]_i_292/CO[3]
+                         net (fo=1, routed)           0.001    30.919    acc_o_reg[15]_i_292_n_0
+    SLICE_X45Y100        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    31.253 r  acc_o_reg[15]_i_548/O[1]
+                         net (fo=36, routed)          0.980    32.233    i_unit/fp_path.al3[9]
+    SLICE_X49Y98         LUT2 (Prop_lut2_I0_O)        0.303    32.536 r  acc_o[15]_i_1425/O
+                         net (fo=1, routed)           0.000    32.536    acc_o[15]_i_1425_n_0
+    SLICE_X49Y98         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    33.086 r  acc_o_reg[15]_i_1245/CO[3]
+                         net (fo=1, routed)           0.000    33.086    acc_o_reg[15]_i_1245_n_0
+    SLICE_X49Y99         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    33.200 r  acc_o_reg[15]_i_1409/CO[3]
+                         net (fo=1, routed)           0.001    33.201    acc_o_reg[15]_i_1409_n_0
+    SLICE_X49Y100        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    33.315 r  acc_o_reg[15]_i_1244/CO[3]
+                         net (fo=1, routed)           0.000    33.315    acc_o_reg[15]_i_1244_n_0
+    SLICE_X49Y101        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    33.537 f  acc_o_reg[15]_i_1247/O[0]
+                         net (fo=2, routed)           0.732    34.268    acc_o_reg[15]_i_1247_n_7
+    SLICE_X52Y101        LUT1 (Prop_lut1_I0_O)        0.299    34.567 r  acc_o[14]_i_1551/O
+                         net (fo=1, routed)           0.000    34.567    acc_o[14]_i_1551_n_0
+    SLICE_X52Y101        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    35.117 r  acc_o_reg[14]_i_1371/CO[3]
+                         net (fo=1, routed)           0.000    35.117    acc_o_reg[14]_i_1371_n_0
+    SLICE_X52Y102        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    35.451 f  acc_o_reg[14]_i_1536/O[1]
+                         net (fo=3, routed)           0.830    36.282    acc_o_reg[14]_i_1536_n_6
+    SLICE_X53Y101        LUT2 (Prop_lut2_I0_O)        0.303    36.585 r  acc_o[14]_i_1530/O
+                         net (fo=1, routed)           0.000    36.585    acc_o[14]_i_1530_n_0
+    SLICE_X53Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    37.117 f  acc_o_reg[14]_i_1363/CO[3]
+                         net (fo=1, routed)           0.740    37.857    acc_o_reg[14]_i_1363_n_0
+    SLICE_X53Y102        LUT6 (Prop_lut6_I0_O)        0.124    37.981 f  acc_o[14]_i_1223/O
+                         net (fo=1, routed)           0.149    38.130    acc_o[14]_i_1223_n_0
+    SLICE_X53Y102        LUT6 (Prop_lut6_I0_O)        0.124    38.254 f  acc_o[14]_i_1113/O
+                         net (fo=8, routed)           0.673    38.927    acc_o[14]_i_1113_n_0
+    SLICE_X53Y104        LUT3 (Prop_lut3_I0_O)        0.124    39.051 f  acc_o[14]_i_1109/O
+                         net (fo=1, routed)           0.645    39.696    acc_o[14]_i_1109_n_0
+    SLICE_X53Y104        LUT5 (Prop_lut5_I2_O)        0.124    39.820 r  acc_o[14]_i_995/O
+                         net (fo=2, routed)           0.630    40.450    i_unit/p_6_in__0[7]
+    SLICE_X55Y104        LUT6 (Prop_lut6_I0_O)        0.124    40.574 r  acc_o[14]_i_999/O
+                         net (fo=1, routed)           0.000    40.574    acc_o[14]_i_999_n_0
+    SLICE_X55Y104        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    40.975 r  acc_o_reg[14]_i_816/CO[3]
+                         net (fo=1, routed)           0.000    40.975    acc_o_reg[14]_i_816_n_0
+    SLICE_X55Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    41.089 r  acc_o_reg[14]_i_796/CO[3]
+                         net (fo=1, routed)           0.000    41.089    acc_o_reg[14]_i_796_n_0
+    SLICE_X55Y106        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    41.423 r  acc_o_reg[14]_i_789/O[1]
+                         net (fo=2, routed)           0.888    42.311    acc_o_reg[14]_i_789_n_6
+    SLICE_X52Y108        LUT3 (Prop_lut3_I1_O)        0.303    42.614 r  acc_o[14]_i_605/O
+                         net (fo=2, routed)           0.671    43.285    acc_o[14]_i_605_n_0
+    SLICE_X53Y108        CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    43.683 r  acc_o_reg[14]_i_363/CO[3]
+                         net (fo=1, routed)           0.000    43.683    acc_o_reg[14]_i_363_n_0
+    SLICE_X53Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    43.797 r  acc_o_reg[14]_i_391/CO[3]
+                         net (fo=1, routed)           0.000    43.797    acc_o_reg[14]_i_391_n_0
+    SLICE_X53Y110        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    44.036 r  acc_o_reg[14]_i_350/O[2]
+                         net (fo=4, routed)           1.042    45.078    acc_o_reg[14]_i_350_n_5
+    SLICE_X50Y113        LUT5 (Prop_lut5_I0_O)        0.302    45.380 r  acc_o[14]_i_149/O
+                         net (fo=2, routed)           1.045    46.425    acc_o[14]_i_149_n_0
+    SLICE_X54Y114        LUT6 (Prop_lut6_I0_O)        0.124    46.549 r  acc_o[14]_i_153/O
+                         net (fo=1, routed)           0.000    46.549    acc_o[14]_i_153_n_0
+    SLICE_X54Y114        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513    47.062 r  acc_o_reg[14]_i_67/CO[3]
+                         net (fo=1, routed)           0.000    47.062    acc_o_reg[14]_i_67_n_0
+    SLICE_X54Y115        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    47.179 r  acc_o_reg[14]_i_145/CO[3]
+                         net (fo=1, routed)           0.000    47.179    acc_o_reg[14]_i_145_n_0
+    SLICE_X54Y116        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    47.418 f  acc_o_reg[15]_i_110/O[2]
+                         net (fo=4, routed)           0.966    48.384    acc_o_reg[15]_i_110_n_5
+    SLICE_X52Y119        LUT1 (Prop_lut1_I0_O)        0.301    48.685 r  acc_o[9]_i_265/O
+                         net (fo=1, routed)           0.000    48.685    acc_o[9]_i_265_n_0
+    SLICE_X52Y119        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    49.235 r  acc_o_reg[9]_i_190/CO[3]
+                         net (fo=1, routed)           0.000    49.235    acc_o_reg[9]_i_190_n_0
+    SLICE_X52Y120        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    49.349 r  acc_o_reg[0]_i_121/CO[3]
+                         net (fo=1, routed)           0.000    49.349    acc_o_reg[0]_i_121_n_0
+    SLICE_X52Y121        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    49.571 f  acc_o_reg[0]_i_110/O[0]
+                         net (fo=6, routed)           0.691    50.262    i_unit/fp_path.lead2[41]
+    SLICE_X50Y120        LUT5 (Prop_lut5_I4_O)        0.299    50.561 r  acc_o[10]_i_167/O
+                         net (fo=1, routed)           0.565    51.126    acc_o[10]_i_167_n_0
+    SLICE_X53Y120        LUT6 (Prop_lut6_I0_O)        0.124    51.250 r  acc_o[10]_i_90/O
+                         net (fo=3, routed)           0.667    51.918    acc_o[10]_i_90_n_0
+    SLICE_X51Y120        LUT6 (Prop_lut6_I0_O)        0.124    52.042 r  acc_o[10]_i_46/O
+                         net (fo=4, routed)           0.523    52.565    acc_o[10]_i_46_n_0
+    SLICE_X49Y119        LUT3 (Prop_lut3_I2_O)        0.124    52.689 r  acc_o[10]_i_44/O
+                         net (fo=5, routed)           0.629    53.318    acc_o[10]_i_44_n_0
+    SLICE_X48Y118        LUT5 (Prop_lut5_I0_O)        0.124    53.442 r  acc_o[10]_i_56/O
+                         net (fo=1, routed)           0.447    53.889    acc_o[10]_i_56_n_0
+    SLICE_X47Y119        LUT6 (Prop_lut6_I4_O)        0.124    54.013 r  acc_o[10]_i_18/O
+                         net (fo=1, routed)           0.000    54.013    acc_o[10]_i_18_n_0
+    SLICE_X47Y119        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    54.545 r  acc_o_reg[10]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    54.545    acc_o_reg[10]_i_9_n_0
+    SLICE_X47Y120        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    54.659 r  acc_o_reg[14]_i_129/CO[3]
+                         net (fo=1, routed)           0.000    54.659    acc_o_reg[14]_i_129_n_0
+    SLICE_X47Y121        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    54.773 r  acc_o_reg[9]_i_218/CO[3]
+                         net (fo=1, routed)           0.000    54.773    acc_o_reg[9]_i_218_n_0
+    SLICE_X47Y122        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    54.887 r  acc_o_reg[9]_i_217/CO[3]
+                         net (fo=1, routed)           0.000    54.887    acc_o_reg[9]_i_217_n_0
+    SLICE_X47Y123        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    55.001 r  acc_o_reg[10]_i_117/CO[3]
+                         net (fo=1, routed)           0.000    55.001    acc_o_reg[10]_i_117_n_0
+    SLICE_X47Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    55.115 r  acc_o_reg[14]_i_561/CO[3]
+                         net (fo=1, routed)           0.009    55.124    acc_o_reg[14]_i_561_n_0
+    SLICE_X47Y125        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    55.458 r  acc_o_reg[10]_i_66/O[1]
+                         net (fo=9, routed)           0.839    56.297    i_unit/fp_path.kept7[25]
+    SLICE_X45Y124        LUT2 (Prop_lut2_I0_O)        0.303    56.600 r  acc_o[10]_i_27/O
+                         net (fo=1, routed)           0.000    56.600    acc_o[10]_i_27_n_0
+    SLICE_X45Y124        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    57.132 r  acc_o_reg[10]_i_10/CO[3]
+                         net (fo=156, routed)         1.035    58.167    i_unit/fp_path.kept6
+    SLICE_X46Y123        LUT5 (Prop_lut5_I3_O)        0.124    58.291 r  acc_o[9]_i_44/O
+                         net (fo=1, routed)           0.000    58.291    acc_o[9]_i_44_n_0
+    SLICE_X46Y123        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    58.824 r  acc_o_reg[9]_i_15/CO[3]
+                         net (fo=1, routed)           0.000    58.824    acc_o_reg[9]_i_15_n_0
+    SLICE_X46Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    58.941 r  acc_o_reg[9]_i_90/CO[3]
+                         net (fo=1, routed)           0.009    58.950    acc_o_reg[9]_i_90_n_0
+    SLICE_X46Y125        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    59.067 r  acc_o_reg[9]_i_99/CO[3]
+                         net (fo=1, routed)           0.000    59.067    acc_o_reg[9]_i_99_n_0
+    SLICE_X46Y126        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323    59.390 f  acc_o_reg[9]_i_51/O[1]
+                         net (fo=4, routed)           0.530    59.920    i_unit/fp_path.kept2[13]
+    SLICE_X43Y127        LUT2 (Prop_lut2_I0_O)        0.306    60.226 r  acc_o[9]_i_105/O
+                         net (fo=1, routed)           0.992    61.218    acc_o[9]_i_105_n_0
+    SLICE_X41Y126        LUT6 (Prop_lut6_I5_O)        0.124    61.342 f  acc_o[9]_i_50/O
+                         net (fo=1, routed)           0.640    61.982    acc_o[9]_i_50_n_0
+    SLICE_X41Y126        LUT6 (Prop_lut6_I2_O)        0.124    62.106 f  acc_o[9]_i_17/O
+                         net (fo=179, routed)         1.230    63.336    acc_o[9]_i_17_n_0
+    SLICE_X41Y118        LUT6 (Prop_lut6_I2_O)        0.124    63.460 r  acc_o[0]_i_340/O
+                         net (fo=1, routed)           0.572    64.031    i_unit/fp_path.kept5[1]
+    SLICE_X44Y117        CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.601    64.632 r  acc_o_reg[0]_i_243/CO[3]
+                         net (fo=1, routed)           0.000    64.632    acc_o_reg[0]_i_243_n_0
+    SLICE_X44Y118        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    64.746 r  acc_o_reg[0]_i_239/CO[3]
+                         net (fo=1, routed)           0.000    64.746    acc_o_reg[0]_i_239_n_0
+    SLICE_X44Y119        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    64.860 r  acc_o_reg[0]_i_256/CO[3]
+                         net (fo=1, routed)           0.000    64.860    acc_o_reg[0]_i_256_n_0
+    SLICE_X44Y120        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    64.974 r  acc_o_reg[0]_i_164/CO[3]
+                         net (fo=1, routed)           0.000    64.974    acc_o_reg[0]_i_164_n_0
+    SLICE_X44Y121        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.088 r  acc_o_reg[0]_i_159/CO[3]
+                         net (fo=1, routed)           0.000    65.088    acc_o_reg[0]_i_159_n_0
+    SLICE_X44Y122        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.202 r  acc_o_reg[0]_i_176/CO[3]
+                         net (fo=1, routed)           0.000    65.202    acc_o_reg[0]_i_176_n_0
+    SLICE_X44Y123        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.316 r  acc_o_reg[0]_i_97/CO[3]
+                         net (fo=1, routed)           0.000    65.316    acc_o_reg[0]_i_97_n_0
+    SLICE_X44Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.430 r  acc_o_reg[0]_i_91/CO[3]
+                         net (fo=1, routed)           0.009    65.439    acc_o_reg[0]_i_91_n_0
+    SLICE_X44Y125        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    65.773 r  acc_o_reg[0]_i_111/O[1]
+                         net (fo=2, routed)           0.672    66.445    acc_o_reg[0]_i_111_n_6
+    SLICE_X41Y125        LUT4 (Prop_lut4_I0_O)        0.303    66.748 r  acc_o[0]_i_135/O
+                         net (fo=2, routed)           0.980    67.728    acc_o[0]_i_135_n_0
+    SLICE_X42Y124        LUT6 (Prop_lut6_I3_O)        0.124    67.852 r  acc_o[0]_i_89/O
+                         net (fo=1, routed)           0.533    68.385    acc_o[0]_i_89_n_0
+    SLICE_X42Y122        LUT2 (Prop_lut2_I1_O)        0.124    68.509 r  acc_o[0]_i_30/O
+                         net (fo=1, routed)           0.000    68.509    acc_o[0]_i_30_n_0
+    SLICE_X42Y122        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376    68.885 r  acc_o_reg[0]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    68.885    acc_o_reg[0]_i_9_n_0
+    SLICE_X42Y123        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    69.002 r  acc_o_reg[0]_i_5/CO[3]
+                         net (fo=4, routed)           0.649    69.652    i_unit/fp_path.kept3437_in
+    SLICE_X41Y124        LUT6 (Prop_lut6_I5_O)        0.124    69.776 r  acc_o[9]_i_6/O
+                         net (fo=52, routed)          0.915    70.690    acc_o[9]_i_6_n_0
+    SLICE_X37Y122        LUT6 (Prop_lut6_I4_O)        0.124    70.814 r  acc_o[10]_i_67/O
+                         net (fo=1, routed)           0.783    71.598    acc_o[10]_i_67_n_0
+    SLICE_X37Y124        LUT5 (Prop_lut5_I0_O)        0.124    71.722 r  acc_o[10]_i_28/O
+                         net (fo=1, routed)           0.154    71.876    acc_o[10]_i_28_n_0
+    SLICE_X37Y124        LUT6 (Prop_lut6_I2_O)        0.124    72.000 r  acc_o[10]_i_11/O
+                         net (fo=1, routed)           0.992    72.992    acc_o[10]_i_11_n_0
+    SLICE_X36Y123        LUT6 (Prop_lut6_I3_O)        0.124    73.116 r  acc_o[10]_i_8/O
+                         net (fo=1, routed)           0.000    73.116    acc_o[10]_i_8_n_0
+    SLICE_X36Y123        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513    73.629 r  acc_o_reg[10]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    73.629    acc_o_reg[10]_i_3_n_0
+    SLICE_X36Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    73.746 r  acc_o_reg[14]_i_14/CO[3]
+                         net (fo=1, routed)           0.009    73.755    acc_o_reg[14]_i_14_n_0
+    SLICE_X36Y125        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    73.872 r  acc_o_reg[14]_i_552/CO[3]
+                         net (fo=1, routed)           0.000    73.872    acc_o_reg[14]_i_552_n_0
+    SLICE_X36Y126        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323    74.195 f  acc_o_reg[14]_i_328/O[1]
+                         net (fo=2, routed)           0.767    74.962    i_unit/fp_path.e_r[13]
+    SLICE_X37Y127        LUT2 (Prop_lut2_I0_O)        0.306    75.268 r  acc_o[14]_i_138/O
+                         net (fo=1, routed)           0.000    75.268    acc_o[14]_i_138_n_0
+    SLICE_X37Y127        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    75.800 r  acc_o_reg[14]_i_56/CO[3]
+                         net (fo=1, routed)           0.000    75.800    acc_o_reg[14]_i_56_n_0
+    SLICE_X37Y128        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    75.914 r  acc_o_reg[14]_i_15/CO[3]
+                         net (fo=1, routed)           0.000    75.914    acc_o_reg[14]_i_15_n_0
+    SLICE_X37Y129        CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.157    76.071 f  acc_o_reg[14]_i_5/CO[1]
+                         net (fo=6, routed)           0.520    76.592    i_unit/fp_res10_in
+    SLICE_X41Y129        LUT4 (Prop_lut4_I1_O)        0.329    76.921 r  acc_o[9]_i_2/O
+                         net (fo=2, routed)           0.318    77.239    acc_o[9]_i_2_n_0
+    SLICE_X44Y129        LUT6 (Prop_lut6_I3_O)        0.124    77.363 f  acc_o[8]_i_2/O
+                         net (fo=9, routed)           0.470    77.833    acc_o[8]_i_2_n_0
+    SLICE_X45Y130        LUT4 (Prop_lut4_I0_O)        0.124    77.957 r  acc_o[3]_i_1/O
+                         net (fo=1, routed)           0.000    77.957    res[3]
+    SLICE_X45Y130        FDRE                                         r  acc_o_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=101, unset)          0.924    10.924    clk_i
+    SLICE_X45Y130        FDRE                                         r  acc_o_reg[3]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X45Y130        FDRE (Setup_fdre_C_D)        0.031    10.920    acc_o_reg[3]
+  -------------------------------------------------------------------
+                         required time                         10.920    
+                         arrival time                         -77.957    
+  -------------------------------------------------------------------
+                         slack                                -67.037    
+
+Slack (VIOLATED) :        -67.035ns  (required time - arrival time)
+  Source:                 w_q_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            acc_o_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        76.980ns  (logic 29.388ns (38.176%)  route 47.592ns (61.823%))
+  Logic Levels:           131  (CARRY4=72 LUT1=2 LUT2=6 LUT3=6 LUT4=6 LUT5=10 LUT6=29)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=101, unset)          0.973     0.973    clk_i
+    SLICE_X46Y80         FDRE                                         r  w_q_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y80         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  w_q_reg[4]/Q
+                         net (fo=19, routed)          0.523     2.014    w_q[4]
+    SLICE_X47Y80         LUT3 (Prop_lut3_I0_O)        0.124     2.138 r  acc_o[15]_i_344/O
+                         net (fo=3, routed)           0.507     2.644    acc_o[15]_i_344_n_0
+    SLICE_X44Y80         LUT6 (Prop_lut6_I1_O)        0.124     2.768 f  acc_o[23]_i_83/O
+                         net (fo=2, routed)           0.507     3.275    acc_o[23]_i_83_n_0
+    SLICE_X45Y80         LUT5 (Prop_lut5_I4_O)        0.124     3.399 r  acc_o[23]_i_81/O
+                         net (fo=5, routed)           0.857     4.256    acc_o[23]_i_81_n_0
+    SLICE_X44Y81         LUT6 (Prop_lut6_I4_O)        0.124     4.380 r  acc_o[23]_i_54/O
+                         net (fo=1, routed)           0.339     4.719    acc_o[23]_i_54_n_0
+    SLICE_X42Y80         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     5.115 r  acc_o_reg[23]_i_29/CO[3]
+                         net (fo=1, routed)           0.000     5.115    acc_o_reg[23]_i_29_n_0
+    SLICE_X42Y81         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     5.334 r  acc_o_reg[23]_i_33/O[0]
+                         net (fo=6, routed)           0.628     5.961    acc_o_reg[23]_i_33_n_7
+    SLICE_X40Y81         LUT5 (Prop_lut5_I0_O)        0.295     6.256 r  acc_o[23]_i_40/O
+                         net (fo=1, routed)           0.571     6.828    acc_o[23]_i_40_n_0
+    SLICE_X41Y82         LUT6 (Prop_lut6_I0_O)        0.124     6.952 r  acc_o[23]_i_19/O
+                         net (fo=1, routed)           0.000     6.952    acc_o[23]_i_19_n_0
+    SLICE_X41Y82         CARRY4 (Prop_carry4_S[1]_O[2])
+                                                      0.580     7.532 r  acc_o_reg[23]_i_10/O[2]
+                         net (fo=3, routed)           0.828     8.359    acc_o_reg[23]_i_10_n_5
+    SLICE_X43Y82         LUT5 (Prop_lut5_I0_O)        0.302     8.661 f  acc_o[10]_i_152/O
+                         net (fo=29, routed)          0.629     9.291    acc_o[10]_i_152_n_0
+    SLICE_X45Y83         LUT3 (Prop_lut3_I0_O)        0.124     9.415 r  acc_o[10]_i_81/O
+                         net (fo=151, routed)         0.713    10.127    acc_o[10]_i_81_n_0
+    SLICE_X43Y83         LUT6 (Prop_lut6_I2_O)        0.124    10.251 r  acc_o[10]_i_345/O
+                         net (fo=1, routed)           0.475    10.726    acc_o[10]_i_345_n_0
+    SLICE_X44Y83         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    11.124 r  acc_o_reg[10]_i_282/CO[3]
+                         net (fo=1, routed)           0.000    11.124    acc_o_reg[10]_i_282_n_0
+    SLICE_X44Y84         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.238 r  acc_o_reg[10]_i_232/CO[3]
+                         net (fo=1, routed)           0.000    11.238    acc_o_reg[10]_i_232_n_0
+    SLICE_X44Y85         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.352 r  acc_o_reg[10]_i_154/CO[3]
+                         net (fo=1, routed)           0.000    11.352    acc_o_reg[10]_i_154_n_0
+    SLICE_X44Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.466 r  acc_o_reg[10]_i_82/CO[3]
+                         net (fo=6, routed)           0.698    12.164    i_unit/fp_path.top21_in
+    SLICE_X45Y86         LUT3 (Prop_lut3_I1_O)        0.124    12.288 r  acc_o[10]_i_79/O
+                         net (fo=166, routed)         0.859    13.146    acc_o[10]_i_79_n_0
+    SLICE_X42Y85         LUT5 (Prop_lut5_I1_O)        0.124    13.270 r  acc_o[10]_i_473/O
+                         net (fo=1, routed)           0.340    13.610    acc_o[10]_i_473_n_0
+    SLICE_X46Y85         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.550    14.160 r  acc_o_reg[10]_i_448/CO[3]
+                         net (fo=1, routed)           0.000    14.160    acc_o_reg[10]_i_448_n_0
+    SLICE_X46Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    14.277 r  acc_o_reg[10]_i_412/CO[3]
+                         net (fo=1, routed)           0.000    14.277    acc_o_reg[10]_i_412_n_0
+    SLICE_X46Y87         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    14.394 r  acc_o_reg[10]_i_352/CO[3]
+                         net (fo=1, routed)           0.000    14.394    acc_o_reg[10]_i_352_n_0
+    SLICE_X46Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    14.511 f  acc_o_reg[10]_i_291/CO[3]
+                         net (fo=2, routed)           0.621    15.132    i_unit/fp_path.top24_in
+    SLICE_X47Y87         LUT4 (Prop_lut4_I2_O)        0.124    15.256 f  acc_o[10]_i_243/O
+                         net (fo=33, routed)          0.704    15.960    acc_o[10]_i_243_n_0
+    SLICE_X42Y88         LUT6 (Prop_lut6_I5_O)        0.124    16.084 r  acc_o[10]_i_359/O
+                         net (fo=1, routed)           0.610    16.694    acc_o[10]_i_359_n_0
+    SLICE_X43Y88         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.385    17.079 r  acc_o_reg[10]_i_292/CO[3]
+                         net (fo=1, routed)           0.000    17.079    acc_o_reg[10]_i_292_n_0
+    SLICE_X43Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    17.193 f  acc_o_reg[10]_i_244/CO[3]
+                         net (fo=3, routed)           0.919    18.112    i_unit/fp_path.top27_in
+    SLICE_X45Y89         LUT4 (Prop_lut4_I2_O)        0.124    18.236 f  acc_o[10]_i_376/O
+                         net (fo=30, routed)          0.591    18.827    acc_o[10]_i_376_n_0
+    SLICE_X45Y88         LUT6 (Prop_lut6_I5_O)        0.124    18.951 r  acc_o[10]_i_428/O
+                         net (fo=1, routed)           0.624    19.575    acc_o[10]_i_428_n_0
+    SLICE_X44Y88         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    19.973 r  acc_o_reg[10]_i_367/CO[3]
+                         net (fo=1, routed)           0.000    19.973    acc_o_reg[10]_i_367_n_0
+    SLICE_X44Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.087 r  acc_o_reg[10]_i_300/CO[3]
+                         net (fo=1, routed)           0.000    20.087    acc_o_reg[10]_i_300_n_0
+    SLICE_X44Y90         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.201 f  acc_o_reg[10]_i_245/CO[3]
+                         net (fo=1, routed)           0.611    20.811    i_unit/fp_path.top210_in
+    SLICE_X43Y90         LUT6 (Prop_lut6_I5_O)        0.124    20.935 f  acc_o[10]_i_195/O
+                         net (fo=32, routed)          0.853    21.788    acc_o[10]_i_195_n_0
+    SLICE_X43Y92         LUT6 (Prop_lut6_I5_O)        0.124    21.912 r  acc_o[10]_i_247/O
+                         net (fo=1, routed)           0.519    22.431    acc_o[10]_i_247_n_0
+    SLICE_X42Y92         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.404    22.835 f  acc_o_reg[10]_i_196/CO[3]
+                         net (fo=1, routed)           0.605    23.440    i_unit/fp_path.top213_in
+    SLICE_X43Y91         LUT6 (Prop_lut6_I5_O)        0.124    23.564 f  acc_o[10]_i_133/O
+                         net (fo=34, routed)          0.962    24.525    acc_o[10]_i_133_n_0
+    SLICE_X44Y92         LUT6 (Prop_lut6_I5_O)        0.124    24.649 r  acc_o[10]_i_318/O
+                         net (fo=1, routed)           0.379    25.028    acc_o[10]_i_318_n_0
+    SLICE_X45Y91         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.385    25.413 r  acc_o_reg[10]_i_254/CO[3]
+                         net (fo=1, routed)           0.000    25.413    acc_o_reg[10]_i_254_n_0
+    SLICE_X45Y92         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.527 r  acc_o_reg[10]_i_197/CO[3]
+                         net (fo=1, routed)           0.000    25.527    acc_o_reg[10]_i_197_n_0
+    SLICE_X45Y93         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.641 f  acc_o_reg[10]_i_134/CO[3]
+                         net (fo=3, routed)           0.802    26.444    i_unit/fp_path.top216_in
+    SLICE_X45Y94         LUT4 (Prop_lut4_I2_O)        0.124    26.568 f  acc_o[10]_i_272/O
+                         net (fo=30, routed)          0.845    27.413    acc_o[10]_i_272_n_0
+    SLICE_X46Y98         LUT6 (Prop_lut6_I5_O)        0.124    27.537 r  acc_o[10]_i_206/O
+                         net (fo=1, routed)           0.527    28.064    acc_o[10]_i_206_n_0
+    SLICE_X44Y98         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    28.462 r  acc_o_reg[10]_i_135/CO[3]
+                         net (fo=1, routed)           0.731    29.193    i_unit/fp_path.top219_in
+    SLICE_X44Y99         LUT6 (Prop_lut6_I5_O)        0.124    29.317 r  acc_o[10]_i_76/O
+                         net (fo=60, routed)          0.472    29.789    acc_o[10]_i_76_n_0
+    SLICE_X46Y98         LUT6 (Prop_lut6_I0_O)        0.124    29.913 r  acc_o[15]_i_518/O
+                         net (fo=1, routed)           0.607    30.520    acc_o[15]_i_518_n_0
+    SLICE_X45Y99         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    30.918 r  acc_o_reg[15]_i_292/CO[3]
+                         net (fo=1, routed)           0.001    30.919    acc_o_reg[15]_i_292_n_0
+    SLICE_X45Y100        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    31.253 r  acc_o_reg[15]_i_548/O[1]
+                         net (fo=36, routed)          0.980    32.233    i_unit/fp_path.al3[9]
+    SLICE_X49Y98         LUT2 (Prop_lut2_I0_O)        0.303    32.536 r  acc_o[15]_i_1425/O
+                         net (fo=1, routed)           0.000    32.536    acc_o[15]_i_1425_n_0
+    SLICE_X49Y98         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    33.086 r  acc_o_reg[15]_i_1245/CO[3]
+                         net (fo=1, routed)           0.000    33.086    acc_o_reg[15]_i_1245_n_0
+    SLICE_X49Y99         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    33.200 r  acc_o_reg[15]_i_1409/CO[3]
+                         net (fo=1, routed)           0.001    33.201    acc_o_reg[15]_i_1409_n_0
+    SLICE_X49Y100        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    33.315 r  acc_o_reg[15]_i_1244/CO[3]
+                         net (fo=1, routed)           0.000    33.315    acc_o_reg[15]_i_1244_n_0
+    SLICE_X49Y101        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    33.537 f  acc_o_reg[15]_i_1247/O[0]
+                         net (fo=2, routed)           0.732    34.268    acc_o_reg[15]_i_1247_n_7
+    SLICE_X52Y101        LUT1 (Prop_lut1_I0_O)        0.299    34.567 r  acc_o[14]_i_1551/O
+                         net (fo=1, routed)           0.000    34.567    acc_o[14]_i_1551_n_0
+    SLICE_X52Y101        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    35.117 r  acc_o_reg[14]_i_1371/CO[3]
+                         net (fo=1, routed)           0.000    35.117    acc_o_reg[14]_i_1371_n_0
+    SLICE_X52Y102        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    35.451 f  acc_o_reg[14]_i_1536/O[1]
+                         net (fo=3, routed)           0.830    36.282    acc_o_reg[14]_i_1536_n_6
+    SLICE_X53Y101        LUT2 (Prop_lut2_I0_O)        0.303    36.585 r  acc_o[14]_i_1530/O
+                         net (fo=1, routed)           0.000    36.585    acc_o[14]_i_1530_n_0
+    SLICE_X53Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    37.117 f  acc_o_reg[14]_i_1363/CO[3]
+                         net (fo=1, routed)           0.740    37.857    acc_o_reg[14]_i_1363_n_0
+    SLICE_X53Y102        LUT6 (Prop_lut6_I0_O)        0.124    37.981 f  acc_o[14]_i_1223/O
+                         net (fo=1, routed)           0.149    38.130    acc_o[14]_i_1223_n_0
+    SLICE_X53Y102        LUT6 (Prop_lut6_I0_O)        0.124    38.254 f  acc_o[14]_i_1113/O
+                         net (fo=8, routed)           0.673    38.927    acc_o[14]_i_1113_n_0
+    SLICE_X53Y104        LUT3 (Prop_lut3_I0_O)        0.124    39.051 f  acc_o[14]_i_1109/O
+                         net (fo=1, routed)           0.645    39.696    acc_o[14]_i_1109_n_0
+    SLICE_X53Y104        LUT5 (Prop_lut5_I2_O)        0.124    39.820 r  acc_o[14]_i_995/O
+                         net (fo=2, routed)           0.630    40.450    i_unit/p_6_in__0[7]
+    SLICE_X55Y104        LUT6 (Prop_lut6_I0_O)        0.124    40.574 r  acc_o[14]_i_999/O
+                         net (fo=1, routed)           0.000    40.574    acc_o[14]_i_999_n_0
+    SLICE_X55Y104        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    40.975 r  acc_o_reg[14]_i_816/CO[3]
+                         net (fo=1, routed)           0.000    40.975    acc_o_reg[14]_i_816_n_0
+    SLICE_X55Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    41.089 r  acc_o_reg[14]_i_796/CO[3]
+                         net (fo=1, routed)           0.000    41.089    acc_o_reg[14]_i_796_n_0
+    SLICE_X55Y106        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    41.423 r  acc_o_reg[14]_i_789/O[1]
+                         net (fo=2, routed)           0.888    42.311    acc_o_reg[14]_i_789_n_6
+    SLICE_X52Y108        LUT3 (Prop_lut3_I1_O)        0.303    42.614 r  acc_o[14]_i_605/O
+                         net (fo=2, routed)           0.671    43.285    acc_o[14]_i_605_n_0
+    SLICE_X53Y108        CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    43.683 r  acc_o_reg[14]_i_363/CO[3]
+                         net (fo=1, routed)           0.000    43.683    acc_o_reg[14]_i_363_n_0
+    SLICE_X53Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    43.797 r  acc_o_reg[14]_i_391/CO[3]
+                         net (fo=1, routed)           0.000    43.797    acc_o_reg[14]_i_391_n_0
+    SLICE_X53Y110        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    44.036 r  acc_o_reg[14]_i_350/O[2]
+                         net (fo=4, routed)           1.042    45.078    acc_o_reg[14]_i_350_n_5
+    SLICE_X50Y113        LUT5 (Prop_lut5_I0_O)        0.302    45.380 r  acc_o[14]_i_149/O
+                         net (fo=2, routed)           1.045    46.425    acc_o[14]_i_149_n_0
+    SLICE_X54Y114        LUT6 (Prop_lut6_I0_O)        0.124    46.549 r  acc_o[14]_i_153/O
+                         net (fo=1, routed)           0.000    46.549    acc_o[14]_i_153_n_0
+    SLICE_X54Y114        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513    47.062 r  acc_o_reg[14]_i_67/CO[3]
+                         net (fo=1, routed)           0.000    47.062    acc_o_reg[14]_i_67_n_0
+    SLICE_X54Y115        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    47.179 r  acc_o_reg[14]_i_145/CO[3]
+                         net (fo=1, routed)           0.000    47.179    acc_o_reg[14]_i_145_n_0
+    SLICE_X54Y116        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    47.418 f  acc_o_reg[15]_i_110/O[2]
+                         net (fo=4, routed)           0.966    48.384    acc_o_reg[15]_i_110_n_5
+    SLICE_X52Y119        LUT1 (Prop_lut1_I0_O)        0.301    48.685 r  acc_o[9]_i_265/O
+                         net (fo=1, routed)           0.000    48.685    acc_o[9]_i_265_n_0
+    SLICE_X52Y119        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    49.235 r  acc_o_reg[9]_i_190/CO[3]
+                         net (fo=1, routed)           0.000    49.235    acc_o_reg[9]_i_190_n_0
+    SLICE_X52Y120        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    49.349 r  acc_o_reg[0]_i_121/CO[3]
+                         net (fo=1, routed)           0.000    49.349    acc_o_reg[0]_i_121_n_0
+    SLICE_X52Y121        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    49.571 f  acc_o_reg[0]_i_110/O[0]
+                         net (fo=6, routed)           0.691    50.262    i_unit/fp_path.lead2[41]
+    SLICE_X50Y120        LUT5 (Prop_lut5_I4_O)        0.299    50.561 r  acc_o[10]_i_167/O
+                         net (fo=1, routed)           0.565    51.126    acc_o[10]_i_167_n_0
+    SLICE_X53Y120        LUT6 (Prop_lut6_I0_O)        0.124    51.250 r  acc_o[10]_i_90/O
+                         net (fo=3, routed)           0.667    51.918    acc_o[10]_i_90_n_0
+    SLICE_X51Y120        LUT6 (Prop_lut6_I0_O)        0.124    52.042 r  acc_o[10]_i_46/O
+                         net (fo=4, routed)           0.523    52.565    acc_o[10]_i_46_n_0
+    SLICE_X49Y119        LUT3 (Prop_lut3_I2_O)        0.124    52.689 r  acc_o[10]_i_44/O
+                         net (fo=5, routed)           0.629    53.318    acc_o[10]_i_44_n_0
+    SLICE_X48Y118        LUT5 (Prop_lut5_I0_O)        0.124    53.442 r  acc_o[10]_i_56/O
+                         net (fo=1, routed)           0.447    53.889    acc_o[10]_i_56_n_0
+    SLICE_X47Y119        LUT6 (Prop_lut6_I4_O)        0.124    54.013 r  acc_o[10]_i_18/O
+                         net (fo=1, routed)           0.000    54.013    acc_o[10]_i_18_n_0
+    SLICE_X47Y119        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    54.545 r  acc_o_reg[10]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    54.545    acc_o_reg[10]_i_9_n_0
+    SLICE_X47Y120        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    54.659 r  acc_o_reg[14]_i_129/CO[3]
+                         net (fo=1, routed)           0.000    54.659    acc_o_reg[14]_i_129_n_0
+    SLICE_X47Y121        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    54.773 r  acc_o_reg[9]_i_218/CO[3]
+                         net (fo=1, routed)           0.000    54.773    acc_o_reg[9]_i_218_n_0
+    SLICE_X47Y122        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    54.887 r  acc_o_reg[9]_i_217/CO[3]
+                         net (fo=1, routed)           0.000    54.887    acc_o_reg[9]_i_217_n_0
+    SLICE_X47Y123        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    55.001 r  acc_o_reg[10]_i_117/CO[3]
+                         net (fo=1, routed)           0.000    55.001    acc_o_reg[10]_i_117_n_0
+    SLICE_X47Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    55.115 r  acc_o_reg[14]_i_561/CO[3]
+                         net (fo=1, routed)           0.009    55.124    acc_o_reg[14]_i_561_n_0
+    SLICE_X47Y125        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    55.458 r  acc_o_reg[10]_i_66/O[1]
+                         net (fo=9, routed)           0.839    56.297    i_unit/fp_path.kept7[25]
+    SLICE_X45Y124        LUT2 (Prop_lut2_I0_O)        0.303    56.600 r  acc_o[10]_i_27/O
+                         net (fo=1, routed)           0.000    56.600    acc_o[10]_i_27_n_0
+    SLICE_X45Y124        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    57.132 r  acc_o_reg[10]_i_10/CO[3]
+                         net (fo=156, routed)         1.035    58.167    i_unit/fp_path.kept6
+    SLICE_X46Y123        LUT5 (Prop_lut5_I3_O)        0.124    58.291 r  acc_o[9]_i_44/O
+                         net (fo=1, routed)           0.000    58.291    acc_o[9]_i_44_n_0
+    SLICE_X46Y123        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    58.824 r  acc_o_reg[9]_i_15/CO[3]
+                         net (fo=1, routed)           0.000    58.824    acc_o_reg[9]_i_15_n_0
+    SLICE_X46Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    58.941 r  acc_o_reg[9]_i_90/CO[3]
+                         net (fo=1, routed)           0.009    58.950    acc_o_reg[9]_i_90_n_0
+    SLICE_X46Y125        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    59.067 r  acc_o_reg[9]_i_99/CO[3]
+                         net (fo=1, routed)           0.000    59.067    acc_o_reg[9]_i_99_n_0
+    SLICE_X46Y126        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323    59.390 f  acc_o_reg[9]_i_51/O[1]
+                         net (fo=4, routed)           0.530    59.920    i_unit/fp_path.kept2[13]
+    SLICE_X43Y127        LUT2 (Prop_lut2_I0_O)        0.306    60.226 r  acc_o[9]_i_105/O
+                         net (fo=1, routed)           0.992    61.218    acc_o[9]_i_105_n_0
+    SLICE_X41Y126        LUT6 (Prop_lut6_I5_O)        0.124    61.342 f  acc_o[9]_i_50/O
+                         net (fo=1, routed)           0.640    61.982    acc_o[9]_i_50_n_0
+    SLICE_X41Y126        LUT6 (Prop_lut6_I2_O)        0.124    62.106 f  acc_o[9]_i_17/O
+                         net (fo=179, routed)         1.230    63.336    acc_o[9]_i_17_n_0
+    SLICE_X41Y118        LUT6 (Prop_lut6_I2_O)        0.124    63.460 r  acc_o[0]_i_340/O
+                         net (fo=1, routed)           0.572    64.031    i_unit/fp_path.kept5[1]
+    SLICE_X44Y117        CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.601    64.632 r  acc_o_reg[0]_i_243/CO[3]
+                         net (fo=1, routed)           0.000    64.632    acc_o_reg[0]_i_243_n_0
+    SLICE_X44Y118        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    64.746 r  acc_o_reg[0]_i_239/CO[3]
+                         net (fo=1, routed)           0.000    64.746    acc_o_reg[0]_i_239_n_0
+    SLICE_X44Y119        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    64.860 r  acc_o_reg[0]_i_256/CO[3]
+                         net (fo=1, routed)           0.000    64.860    acc_o_reg[0]_i_256_n_0
+    SLICE_X44Y120        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    64.974 r  acc_o_reg[0]_i_164/CO[3]
+                         net (fo=1, routed)           0.000    64.974    acc_o_reg[0]_i_164_n_0
+    SLICE_X44Y121        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.088 r  acc_o_reg[0]_i_159/CO[3]
+                         net (fo=1, routed)           0.000    65.088    acc_o_reg[0]_i_159_n_0
+    SLICE_X44Y122        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.202 r  acc_o_reg[0]_i_176/CO[3]
+                         net (fo=1, routed)           0.000    65.202    acc_o_reg[0]_i_176_n_0
+    SLICE_X44Y123        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.316 r  acc_o_reg[0]_i_97/CO[3]
+                         net (fo=1, routed)           0.000    65.316    acc_o_reg[0]_i_97_n_0
+    SLICE_X44Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.430 r  acc_o_reg[0]_i_91/CO[3]
+                         net (fo=1, routed)           0.009    65.439    acc_o_reg[0]_i_91_n_0
+    SLICE_X44Y125        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    65.773 r  acc_o_reg[0]_i_111/O[1]
+                         net (fo=2, routed)           0.672    66.445    acc_o_reg[0]_i_111_n_6
+    SLICE_X41Y125        LUT4 (Prop_lut4_I0_O)        0.303    66.748 r  acc_o[0]_i_135/O
+                         net (fo=2, routed)           0.980    67.728    acc_o[0]_i_135_n_0
+    SLICE_X42Y124        LUT6 (Prop_lut6_I3_O)        0.124    67.852 r  acc_o[0]_i_89/O
+                         net (fo=1, routed)           0.533    68.385    acc_o[0]_i_89_n_0
+    SLICE_X42Y122        LUT2 (Prop_lut2_I1_O)        0.124    68.509 r  acc_o[0]_i_30/O
+                         net (fo=1, routed)           0.000    68.509    acc_o[0]_i_30_n_0
+    SLICE_X42Y122        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376    68.885 r  acc_o_reg[0]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    68.885    acc_o_reg[0]_i_9_n_0
+    SLICE_X42Y123        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    69.002 r  acc_o_reg[0]_i_5/CO[3]
+                         net (fo=4, routed)           0.649    69.652    i_unit/fp_path.kept3437_in
+    SLICE_X41Y124        LUT6 (Prop_lut6_I5_O)        0.124    69.776 r  acc_o[9]_i_6/O
+                         net (fo=52, routed)          0.915    70.690    acc_o[9]_i_6_n_0
+    SLICE_X37Y122        LUT6 (Prop_lut6_I4_O)        0.124    70.814 r  acc_o[10]_i_67/O
+                         net (fo=1, routed)           0.783    71.598    acc_o[10]_i_67_n_0
+    SLICE_X37Y124        LUT5 (Prop_lut5_I0_O)        0.124    71.722 r  acc_o[10]_i_28/O
+                         net (fo=1, routed)           0.154    71.876    acc_o[10]_i_28_n_0
+    SLICE_X37Y124        LUT6 (Prop_lut6_I2_O)        0.124    72.000 r  acc_o[10]_i_11/O
+                         net (fo=1, routed)           0.992    72.992    acc_o[10]_i_11_n_0
+    SLICE_X36Y123        LUT6 (Prop_lut6_I3_O)        0.124    73.116 r  acc_o[10]_i_8/O
+                         net (fo=1, routed)           0.000    73.116    acc_o[10]_i_8_n_0
+    SLICE_X36Y123        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513    73.629 r  acc_o_reg[10]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    73.629    acc_o_reg[10]_i_3_n_0
+    SLICE_X36Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    73.746 r  acc_o_reg[14]_i_14/CO[3]
+                         net (fo=1, routed)           0.009    73.755    acc_o_reg[14]_i_14_n_0
+    SLICE_X36Y125        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    73.872 r  acc_o_reg[14]_i_552/CO[3]
+                         net (fo=1, routed)           0.000    73.872    acc_o_reg[14]_i_552_n_0
+    SLICE_X36Y126        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323    74.195 f  acc_o_reg[14]_i_328/O[1]
+                         net (fo=2, routed)           0.767    74.962    i_unit/fp_path.e_r[13]
+    SLICE_X37Y127        LUT2 (Prop_lut2_I0_O)        0.306    75.268 r  acc_o[14]_i_138/O
+                         net (fo=1, routed)           0.000    75.268    acc_o[14]_i_138_n_0
+    SLICE_X37Y127        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    75.800 r  acc_o_reg[14]_i_56/CO[3]
+                         net (fo=1, routed)           0.000    75.800    acc_o_reg[14]_i_56_n_0
+    SLICE_X37Y128        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    75.914 r  acc_o_reg[14]_i_15/CO[3]
+                         net (fo=1, routed)           0.000    75.914    acc_o_reg[14]_i_15_n_0
+    SLICE_X37Y129        CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.157    76.071 f  acc_o_reg[14]_i_5/CO[1]
+                         net (fo=6, routed)           0.520    76.592    i_unit/fp_res10_in
+    SLICE_X41Y129        LUT4 (Prop_lut4_I1_O)        0.329    76.921 r  acc_o[9]_i_2/O
+                         net (fo=2, routed)           0.318    77.239    acc_o[9]_i_2_n_0
+    SLICE_X44Y129        LUT6 (Prop_lut6_I3_O)        0.124    77.363 f  acc_o[8]_i_2/O
+                         net (fo=9, routed)           0.466    77.829    acc_o[8]_i_2_n_0
+    SLICE_X45Y130        LUT4 (Prop_lut4_I0_O)        0.124    77.953 r  acc_o[0]_i_1/O
+                         net (fo=1, routed)           0.000    77.953    res[0]
+    SLICE_X45Y130        FDRE                                         r  acc_o_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=101, unset)          0.924    10.924    clk_i
+    SLICE_X45Y130        FDRE                                         r  acc_o_reg[0]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X45Y130        FDRE (Setup_fdre_C_D)        0.029    10.918    acc_o_reg[0]
+  -------------------------------------------------------------------
+                         required time                         10.918    
+                         arrival time                         -77.953    
+  -------------------------------------------------------------------
+                         slack                                -67.035    
+
+Slack (VIOLATED) :        -66.998ns  (required time - arrival time)
+  Source:                 w_q_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            acc_o_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        76.946ns  (logic 29.388ns (38.193%)  route 47.558ns (61.806%))
+  Logic Levels:           131  (CARRY4=72 LUT1=2 LUT2=6 LUT3=6 LUT4=6 LUT5=10 LUT6=29)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=101, unset)          0.973     0.973    clk_i
+    SLICE_X46Y80         FDRE                                         r  w_q_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y80         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  w_q_reg[4]/Q
+                         net (fo=19, routed)          0.523     2.014    w_q[4]
+    SLICE_X47Y80         LUT3 (Prop_lut3_I0_O)        0.124     2.138 r  acc_o[15]_i_344/O
+                         net (fo=3, routed)           0.507     2.644    acc_o[15]_i_344_n_0
+    SLICE_X44Y80         LUT6 (Prop_lut6_I1_O)        0.124     2.768 f  acc_o[23]_i_83/O
+                         net (fo=2, routed)           0.507     3.275    acc_o[23]_i_83_n_0
+    SLICE_X45Y80         LUT5 (Prop_lut5_I4_O)        0.124     3.399 r  acc_o[23]_i_81/O
+                         net (fo=5, routed)           0.857     4.256    acc_o[23]_i_81_n_0
+    SLICE_X44Y81         LUT6 (Prop_lut6_I4_O)        0.124     4.380 r  acc_o[23]_i_54/O
+                         net (fo=1, routed)           0.339     4.719    acc_o[23]_i_54_n_0
+    SLICE_X42Y80         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     5.115 r  acc_o_reg[23]_i_29/CO[3]
+                         net (fo=1, routed)           0.000     5.115    acc_o_reg[23]_i_29_n_0
+    SLICE_X42Y81         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     5.334 r  acc_o_reg[23]_i_33/O[0]
+                         net (fo=6, routed)           0.628     5.961    acc_o_reg[23]_i_33_n_7
+    SLICE_X40Y81         LUT5 (Prop_lut5_I0_O)        0.295     6.256 r  acc_o[23]_i_40/O
+                         net (fo=1, routed)           0.571     6.828    acc_o[23]_i_40_n_0
+    SLICE_X41Y82         LUT6 (Prop_lut6_I0_O)        0.124     6.952 r  acc_o[23]_i_19/O
+                         net (fo=1, routed)           0.000     6.952    acc_o[23]_i_19_n_0
+    SLICE_X41Y82         CARRY4 (Prop_carry4_S[1]_O[2])
+                                                      0.580     7.532 r  acc_o_reg[23]_i_10/O[2]
+                         net (fo=3, routed)           0.828     8.359    acc_o_reg[23]_i_10_n_5
+    SLICE_X43Y82         LUT5 (Prop_lut5_I0_O)        0.302     8.661 f  acc_o[10]_i_152/O
+                         net (fo=29, routed)          0.629     9.291    acc_o[10]_i_152_n_0
+    SLICE_X45Y83         LUT3 (Prop_lut3_I0_O)        0.124     9.415 r  acc_o[10]_i_81/O
+                         net (fo=151, routed)         0.713    10.127    acc_o[10]_i_81_n_0
+    SLICE_X43Y83         LUT6 (Prop_lut6_I2_O)        0.124    10.251 r  acc_o[10]_i_345/O
+                         net (fo=1, routed)           0.475    10.726    acc_o[10]_i_345_n_0
+    SLICE_X44Y83         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    11.124 r  acc_o_reg[10]_i_282/CO[3]
+                         net (fo=1, routed)           0.000    11.124    acc_o_reg[10]_i_282_n_0
+    SLICE_X44Y84         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.238 r  acc_o_reg[10]_i_232/CO[3]
+                         net (fo=1, routed)           0.000    11.238    acc_o_reg[10]_i_232_n_0
+    SLICE_X44Y85         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.352 r  acc_o_reg[10]_i_154/CO[3]
+                         net (fo=1, routed)           0.000    11.352    acc_o_reg[10]_i_154_n_0
+    SLICE_X44Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.466 r  acc_o_reg[10]_i_82/CO[3]
+                         net (fo=6, routed)           0.698    12.164    i_unit/fp_path.top21_in
+    SLICE_X45Y86         LUT3 (Prop_lut3_I1_O)        0.124    12.288 r  acc_o[10]_i_79/O
+                         net (fo=166, routed)         0.859    13.146    acc_o[10]_i_79_n_0
+    SLICE_X42Y85         LUT5 (Prop_lut5_I1_O)        0.124    13.270 r  acc_o[10]_i_473/O
+                         net (fo=1, routed)           0.340    13.610    acc_o[10]_i_473_n_0
+    SLICE_X46Y85         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.550    14.160 r  acc_o_reg[10]_i_448/CO[3]
+                         net (fo=1, routed)           0.000    14.160    acc_o_reg[10]_i_448_n_0
+    SLICE_X46Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    14.277 r  acc_o_reg[10]_i_412/CO[3]
+                         net (fo=1, routed)           0.000    14.277    acc_o_reg[10]_i_412_n_0
+    SLICE_X46Y87         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    14.394 r  acc_o_reg[10]_i_352/CO[3]
+                         net (fo=1, routed)           0.000    14.394    acc_o_reg[10]_i_352_n_0
+    SLICE_X46Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    14.511 f  acc_o_reg[10]_i_291/CO[3]
+                         net (fo=2, routed)           0.621    15.132    i_unit/fp_path.top24_in
+    SLICE_X47Y87         LUT4 (Prop_lut4_I2_O)        0.124    15.256 f  acc_o[10]_i_243/O
+                         net (fo=33, routed)          0.704    15.960    acc_o[10]_i_243_n_0
+    SLICE_X42Y88         LUT6 (Prop_lut6_I5_O)        0.124    16.084 r  acc_o[10]_i_359/O
+                         net (fo=1, routed)           0.610    16.694    acc_o[10]_i_359_n_0
+    SLICE_X43Y88         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.385    17.079 r  acc_o_reg[10]_i_292/CO[3]
+                         net (fo=1, routed)           0.000    17.079    acc_o_reg[10]_i_292_n_0
+    SLICE_X43Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    17.193 f  acc_o_reg[10]_i_244/CO[3]
+                         net (fo=3, routed)           0.919    18.112    i_unit/fp_path.top27_in
+    SLICE_X45Y89         LUT4 (Prop_lut4_I2_O)        0.124    18.236 f  acc_o[10]_i_376/O
+                         net (fo=30, routed)          0.591    18.827    acc_o[10]_i_376_n_0
+    SLICE_X45Y88         LUT6 (Prop_lut6_I5_O)        0.124    18.951 r  acc_o[10]_i_428/O
+                         net (fo=1, routed)           0.624    19.575    acc_o[10]_i_428_n_0
+    SLICE_X44Y88         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    19.973 r  acc_o_reg[10]_i_367/CO[3]
+                         net (fo=1, routed)           0.000    19.973    acc_o_reg[10]_i_367_n_0
+    SLICE_X44Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.087 r  acc_o_reg[10]_i_300/CO[3]
+                         net (fo=1, routed)           0.000    20.087    acc_o_reg[10]_i_300_n_0
+    SLICE_X44Y90         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.201 f  acc_o_reg[10]_i_245/CO[3]
+                         net (fo=1, routed)           0.611    20.811    i_unit/fp_path.top210_in
+    SLICE_X43Y90         LUT6 (Prop_lut6_I5_O)        0.124    20.935 f  acc_o[10]_i_195/O
+                         net (fo=32, routed)          0.853    21.788    acc_o[10]_i_195_n_0
+    SLICE_X43Y92         LUT6 (Prop_lut6_I5_O)        0.124    21.912 r  acc_o[10]_i_247/O
+                         net (fo=1, routed)           0.519    22.431    acc_o[10]_i_247_n_0
+    SLICE_X42Y92         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.404    22.835 f  acc_o_reg[10]_i_196/CO[3]
+                         net (fo=1, routed)           0.605    23.440    i_unit/fp_path.top213_in
+    SLICE_X43Y91         LUT6 (Prop_lut6_I5_O)        0.124    23.564 f  acc_o[10]_i_133/O
+                         net (fo=34, routed)          0.962    24.525    acc_o[10]_i_133_n_0
+    SLICE_X44Y92         LUT6 (Prop_lut6_I5_O)        0.124    24.649 r  acc_o[10]_i_318/O
+                         net (fo=1, routed)           0.379    25.028    acc_o[10]_i_318_n_0
+    SLICE_X45Y91         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.385    25.413 r  acc_o_reg[10]_i_254/CO[3]
+                         net (fo=1, routed)           0.000    25.413    acc_o_reg[10]_i_254_n_0
+    SLICE_X45Y92         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.527 r  acc_o_reg[10]_i_197/CO[3]
+                         net (fo=1, routed)           0.000    25.527    acc_o_reg[10]_i_197_n_0
+    SLICE_X45Y93         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.641 f  acc_o_reg[10]_i_134/CO[3]
+                         net (fo=3, routed)           0.802    26.444    i_unit/fp_path.top216_in
+    SLICE_X45Y94         LUT4 (Prop_lut4_I2_O)        0.124    26.568 f  acc_o[10]_i_272/O
+                         net (fo=30, routed)          0.845    27.413    acc_o[10]_i_272_n_0
+    SLICE_X46Y98         LUT6 (Prop_lut6_I5_O)        0.124    27.537 r  acc_o[10]_i_206/O
+                         net (fo=1, routed)           0.527    28.064    acc_o[10]_i_206_n_0
+    SLICE_X44Y98         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    28.462 r  acc_o_reg[10]_i_135/CO[3]
+                         net (fo=1, routed)           0.731    29.193    i_unit/fp_path.top219_in
+    SLICE_X44Y99         LUT6 (Prop_lut6_I5_O)        0.124    29.317 r  acc_o[10]_i_76/O
+                         net (fo=60, routed)          0.472    29.789    acc_o[10]_i_76_n_0
+    SLICE_X46Y98         LUT6 (Prop_lut6_I0_O)        0.124    29.913 r  acc_o[15]_i_518/O
+                         net (fo=1, routed)           0.607    30.520    acc_o[15]_i_518_n_0
+    SLICE_X45Y99         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    30.918 r  acc_o_reg[15]_i_292/CO[3]
+                         net (fo=1, routed)           0.001    30.919    acc_o_reg[15]_i_292_n_0
+    SLICE_X45Y100        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    31.253 r  acc_o_reg[15]_i_548/O[1]
+                         net (fo=36, routed)          0.980    32.233    i_unit/fp_path.al3[9]
+    SLICE_X49Y98         LUT2 (Prop_lut2_I0_O)        0.303    32.536 r  acc_o[15]_i_1425/O
+                         net (fo=1, routed)           0.000    32.536    acc_o[15]_i_1425_n_0
+    SLICE_X49Y98         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    33.086 r  acc_o_reg[15]_i_1245/CO[3]
+                         net (fo=1, routed)           0.000    33.086    acc_o_reg[15]_i_1245_n_0
+    SLICE_X49Y99         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    33.200 r  acc_o_reg[15]_i_1409/CO[3]
+                         net (fo=1, routed)           0.001    33.201    acc_o_reg[15]_i_1409_n_0
+    SLICE_X49Y100        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    33.315 r  acc_o_reg[15]_i_1244/CO[3]
+                         net (fo=1, routed)           0.000    33.315    acc_o_reg[15]_i_1244_n_0
+    SLICE_X49Y101        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    33.537 f  acc_o_reg[15]_i_1247/O[0]
+                         net (fo=2, routed)           0.732    34.268    acc_o_reg[15]_i_1247_n_7
+    SLICE_X52Y101        LUT1 (Prop_lut1_I0_O)        0.299    34.567 r  acc_o[14]_i_1551/O
+                         net (fo=1, routed)           0.000    34.567    acc_o[14]_i_1551_n_0
+    SLICE_X52Y101        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    35.117 r  acc_o_reg[14]_i_1371/CO[3]
+                         net (fo=1, routed)           0.000    35.117    acc_o_reg[14]_i_1371_n_0
+    SLICE_X52Y102        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    35.451 f  acc_o_reg[14]_i_1536/O[1]
+                         net (fo=3, routed)           0.830    36.282    acc_o_reg[14]_i_1536_n_6
+    SLICE_X53Y101        LUT2 (Prop_lut2_I0_O)        0.303    36.585 r  acc_o[14]_i_1530/O
+                         net (fo=1, routed)           0.000    36.585    acc_o[14]_i_1530_n_0
+    SLICE_X53Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    37.117 f  acc_o_reg[14]_i_1363/CO[3]
+                         net (fo=1, routed)           0.740    37.857    acc_o_reg[14]_i_1363_n_0
+    SLICE_X53Y102        LUT6 (Prop_lut6_I0_O)        0.124    37.981 f  acc_o[14]_i_1223/O
+                         net (fo=1, routed)           0.149    38.130    acc_o[14]_i_1223_n_0
+    SLICE_X53Y102        LUT6 (Prop_lut6_I0_O)        0.124    38.254 f  acc_o[14]_i_1113/O
+                         net (fo=8, routed)           0.673    38.927    acc_o[14]_i_1113_n_0
+    SLICE_X53Y104        LUT3 (Prop_lut3_I0_O)        0.124    39.051 f  acc_o[14]_i_1109/O
+                         net (fo=1, routed)           0.645    39.696    acc_o[14]_i_1109_n_0
+    SLICE_X53Y104        LUT5 (Prop_lut5_I2_O)        0.124    39.820 r  acc_o[14]_i_995/O
+                         net (fo=2, routed)           0.630    40.450    i_unit/p_6_in__0[7]
+    SLICE_X55Y104        LUT6 (Prop_lut6_I0_O)        0.124    40.574 r  acc_o[14]_i_999/O
+                         net (fo=1, routed)           0.000    40.574    acc_o[14]_i_999_n_0
+    SLICE_X55Y104        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    40.975 r  acc_o_reg[14]_i_816/CO[3]
+                         net (fo=1, routed)           0.000    40.975    acc_o_reg[14]_i_816_n_0
+    SLICE_X55Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    41.089 r  acc_o_reg[14]_i_796/CO[3]
+                         net (fo=1, routed)           0.000    41.089    acc_o_reg[14]_i_796_n_0
+    SLICE_X55Y106        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    41.423 r  acc_o_reg[14]_i_789/O[1]
+                         net (fo=2, routed)           0.888    42.311    acc_o_reg[14]_i_789_n_6
+    SLICE_X52Y108        LUT3 (Prop_lut3_I1_O)        0.303    42.614 r  acc_o[14]_i_605/O
+                         net (fo=2, routed)           0.671    43.285    acc_o[14]_i_605_n_0
+    SLICE_X53Y108        CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    43.683 r  acc_o_reg[14]_i_363/CO[3]
+                         net (fo=1, routed)           0.000    43.683    acc_o_reg[14]_i_363_n_0
+    SLICE_X53Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    43.797 r  acc_o_reg[14]_i_391/CO[3]
+                         net (fo=1, routed)           0.000    43.797    acc_o_reg[14]_i_391_n_0
+    SLICE_X53Y110        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    44.036 r  acc_o_reg[14]_i_350/O[2]
+                         net (fo=4, routed)           1.042    45.078    acc_o_reg[14]_i_350_n_5
+    SLICE_X50Y113        LUT5 (Prop_lut5_I0_O)        0.302    45.380 r  acc_o[14]_i_149/O
+                         net (fo=2, routed)           1.045    46.425    acc_o[14]_i_149_n_0
+    SLICE_X54Y114        LUT6 (Prop_lut6_I0_O)        0.124    46.549 r  acc_o[14]_i_153/O
+                         net (fo=1, routed)           0.000    46.549    acc_o[14]_i_153_n_0
+    SLICE_X54Y114        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513    47.062 r  acc_o_reg[14]_i_67/CO[3]
+                         net (fo=1, routed)           0.000    47.062    acc_o_reg[14]_i_67_n_0
+    SLICE_X54Y115        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    47.179 r  acc_o_reg[14]_i_145/CO[3]
+                         net (fo=1, routed)           0.000    47.179    acc_o_reg[14]_i_145_n_0
+    SLICE_X54Y116        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    47.418 f  acc_o_reg[15]_i_110/O[2]
+                         net (fo=4, routed)           0.966    48.384    acc_o_reg[15]_i_110_n_5
+    SLICE_X52Y119        LUT1 (Prop_lut1_I0_O)        0.301    48.685 r  acc_o[9]_i_265/O
+                         net (fo=1, routed)           0.000    48.685    acc_o[9]_i_265_n_0
+    SLICE_X52Y119        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    49.235 r  acc_o_reg[9]_i_190/CO[3]
+                         net (fo=1, routed)           0.000    49.235    acc_o_reg[9]_i_190_n_0
+    SLICE_X52Y120        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    49.349 r  acc_o_reg[0]_i_121/CO[3]
+                         net (fo=1, routed)           0.000    49.349    acc_o_reg[0]_i_121_n_0
+    SLICE_X52Y121        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    49.571 f  acc_o_reg[0]_i_110/O[0]
+                         net (fo=6, routed)           0.691    50.262    i_unit/fp_path.lead2[41]
+    SLICE_X50Y120        LUT5 (Prop_lut5_I4_O)        0.299    50.561 r  acc_o[10]_i_167/O
+                         net (fo=1, routed)           0.565    51.126    acc_o[10]_i_167_n_0
+    SLICE_X53Y120        LUT6 (Prop_lut6_I0_O)        0.124    51.250 r  acc_o[10]_i_90/O
+                         net (fo=3, routed)           0.667    51.918    acc_o[10]_i_90_n_0
+    SLICE_X51Y120        LUT6 (Prop_lut6_I0_O)        0.124    52.042 r  acc_o[10]_i_46/O
+                         net (fo=4, routed)           0.523    52.565    acc_o[10]_i_46_n_0
+    SLICE_X49Y119        LUT3 (Prop_lut3_I2_O)        0.124    52.689 r  acc_o[10]_i_44/O
+                         net (fo=5, routed)           0.629    53.318    acc_o[10]_i_44_n_0
+    SLICE_X48Y118        LUT5 (Prop_lut5_I0_O)        0.124    53.442 r  acc_o[10]_i_56/O
+                         net (fo=1, routed)           0.447    53.889    acc_o[10]_i_56_n_0
+    SLICE_X47Y119        LUT6 (Prop_lut6_I4_O)        0.124    54.013 r  acc_o[10]_i_18/O
+                         net (fo=1, routed)           0.000    54.013    acc_o[10]_i_18_n_0
+    SLICE_X47Y119        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    54.545 r  acc_o_reg[10]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    54.545    acc_o_reg[10]_i_9_n_0
+    SLICE_X47Y120        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    54.659 r  acc_o_reg[14]_i_129/CO[3]
+                         net (fo=1, routed)           0.000    54.659    acc_o_reg[14]_i_129_n_0
+    SLICE_X47Y121        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    54.773 r  acc_o_reg[9]_i_218/CO[3]
+                         net (fo=1, routed)           0.000    54.773    acc_o_reg[9]_i_218_n_0
+    SLICE_X47Y122        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    54.887 r  acc_o_reg[9]_i_217/CO[3]
+                         net (fo=1, routed)           0.000    54.887    acc_o_reg[9]_i_217_n_0
+    SLICE_X47Y123        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    55.001 r  acc_o_reg[10]_i_117/CO[3]
+                         net (fo=1, routed)           0.000    55.001    acc_o_reg[10]_i_117_n_0
+    SLICE_X47Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    55.115 r  acc_o_reg[14]_i_561/CO[3]
+                         net (fo=1, routed)           0.009    55.124    acc_o_reg[14]_i_561_n_0
+    SLICE_X47Y125        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    55.458 r  acc_o_reg[10]_i_66/O[1]
+                         net (fo=9, routed)           0.839    56.297    i_unit/fp_path.kept7[25]
+    SLICE_X45Y124        LUT2 (Prop_lut2_I0_O)        0.303    56.600 r  acc_o[10]_i_27/O
+                         net (fo=1, routed)           0.000    56.600    acc_o[10]_i_27_n_0
+    SLICE_X45Y124        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    57.132 r  acc_o_reg[10]_i_10/CO[3]
+                         net (fo=156, routed)         1.035    58.167    i_unit/fp_path.kept6
+    SLICE_X46Y123        LUT5 (Prop_lut5_I3_O)        0.124    58.291 r  acc_o[9]_i_44/O
+                         net (fo=1, routed)           0.000    58.291    acc_o[9]_i_44_n_0
+    SLICE_X46Y123        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    58.824 r  acc_o_reg[9]_i_15/CO[3]
+                         net (fo=1, routed)           0.000    58.824    acc_o_reg[9]_i_15_n_0
+    SLICE_X46Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    58.941 r  acc_o_reg[9]_i_90/CO[3]
+                         net (fo=1, routed)           0.009    58.950    acc_o_reg[9]_i_90_n_0
+    SLICE_X46Y125        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    59.067 r  acc_o_reg[9]_i_99/CO[3]
+                         net (fo=1, routed)           0.000    59.067    acc_o_reg[9]_i_99_n_0
+    SLICE_X46Y126        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323    59.390 f  acc_o_reg[9]_i_51/O[1]
+                         net (fo=4, routed)           0.530    59.920    i_unit/fp_path.kept2[13]
+    SLICE_X43Y127        LUT2 (Prop_lut2_I0_O)        0.306    60.226 r  acc_o[9]_i_105/O
+                         net (fo=1, routed)           0.992    61.218    acc_o[9]_i_105_n_0
+    SLICE_X41Y126        LUT6 (Prop_lut6_I5_O)        0.124    61.342 f  acc_o[9]_i_50/O
+                         net (fo=1, routed)           0.640    61.982    acc_o[9]_i_50_n_0
+    SLICE_X41Y126        LUT6 (Prop_lut6_I2_O)        0.124    62.106 f  acc_o[9]_i_17/O
+                         net (fo=179, routed)         1.230    63.336    acc_o[9]_i_17_n_0
+    SLICE_X41Y118        LUT6 (Prop_lut6_I2_O)        0.124    63.460 r  acc_o[0]_i_340/O
+                         net (fo=1, routed)           0.572    64.031    i_unit/fp_path.kept5[1]
+    SLICE_X44Y117        CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.601    64.632 r  acc_o_reg[0]_i_243/CO[3]
+                         net (fo=1, routed)           0.000    64.632    acc_o_reg[0]_i_243_n_0
+    SLICE_X44Y118        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    64.746 r  acc_o_reg[0]_i_239/CO[3]
+                         net (fo=1, routed)           0.000    64.746    acc_o_reg[0]_i_239_n_0
+    SLICE_X44Y119        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    64.860 r  acc_o_reg[0]_i_256/CO[3]
+                         net (fo=1, routed)           0.000    64.860    acc_o_reg[0]_i_256_n_0
+    SLICE_X44Y120        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    64.974 r  acc_o_reg[0]_i_164/CO[3]
+                         net (fo=1, routed)           0.000    64.974    acc_o_reg[0]_i_164_n_0
+    SLICE_X44Y121        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.088 r  acc_o_reg[0]_i_159/CO[3]
+                         net (fo=1, routed)           0.000    65.088    acc_o_reg[0]_i_159_n_0
+    SLICE_X44Y122        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.202 r  acc_o_reg[0]_i_176/CO[3]
+                         net (fo=1, routed)           0.000    65.202    acc_o_reg[0]_i_176_n_0
+    SLICE_X44Y123        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.316 r  acc_o_reg[0]_i_97/CO[3]
+                         net (fo=1, routed)           0.000    65.316    acc_o_reg[0]_i_97_n_0
+    SLICE_X44Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    65.430 r  acc_o_reg[0]_i_91/CO[3]
+                         net (fo=1, routed)           0.009    65.439    acc_o_reg[0]_i_91_n_0
+    SLICE_X44Y125        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    65.773 r  acc_o_reg[0]_i_111/O[1]
+                         net (fo=2, routed)           0.672    66.445    acc_o_reg[0]_i_111_n_6
+    SLICE_X41Y125        LUT4 (Prop_lut4_I0_O)        0.303    66.748 r  acc_o[0]_i_135/O
+                         net (fo=2, routed)           0.980    67.728    acc_o[0]_i_135_n_0
+    SLICE_X42Y124        LUT6 (Prop_lut6_I3_O)        0.124    67.852 r  acc_o[0]_i_89/O
+                         net (fo=1, routed)           0.533    68.385    acc_o[0]_i_89_n_0
+    SLICE_X42Y122        LUT2 (Prop_lut2_I1_O)        0.124    68.509 r  acc_o[0]_i_30/O
+                         net (fo=1, routed)           0.000    68.509    acc_o[0]_i_30_n_0
+    SLICE_X42Y122        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376    68.885 r  acc_o_reg[0]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    68.885    acc_o_reg[0]_i_9_n_0
+    SLICE_X42Y123        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    69.002 r  acc_o_reg[0]_i_5/CO[3]
+                         net (fo=4, routed)           0.649    69.652    i_unit/fp_path.kept3437_in
+    SLICE_X41Y124        LUT6 (Prop_lut6_I5_O)        0.124    69.776 r  acc_o[9]_i_6/O
+                         net (fo=52, routed)          0.915    70.690    acc_o[9]_i_6_n_0
+    SLICE_X37Y122        LUT6 (Prop_lut6_I4_O)        0.124    70.814 r  acc_o[10]_i_67/O
+                         net (fo=1, routed)           0.783    71.598    acc_o[10]_i_67_n_0
+    SLICE_X37Y124        LUT5 (Prop_lut5_I0_O)        0.124    71.722 r  acc_o[10]_i_28/O
+                         net (fo=1, routed)           0.154    71.876    acc_o[10]_i_28_n_0
+    SLICE_X37Y124        LUT6 (Prop_lut6_I2_O)        0.124    72.000 r  acc_o[10]_i_11/O
+                         net (fo=1, routed)           0.992    72.992    acc_o[10]_i_11_n_0
+    SLICE_X36Y123        LUT6 (Prop_lut6_I3_O)        0.124    73.116 r  acc_o[10]_i_8/O
+                         net (fo=1, routed)           0.000    73.116    acc_o[10]_i_8_n_0
+    SLICE_X36Y123        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513    73.629 r  acc_o_reg[10]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    73.629    acc_o_reg[10]_i_3_n_0
+    SLICE_X36Y124        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    73.746 r  acc_o_reg[14]_i_14/CO[3]
+                         net (fo=1, routed)           0.009    73.755    acc_o_reg[14]_i_14_n_0
+    SLICE_X36Y125        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    73.872 r  acc_o_reg[14]_i_552/CO[3]
+                         net (fo=1, routed)           0.000    73.872    acc_o_reg[14]_i_552_n_0
+    SLICE_X36Y126        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323    74.195 f  acc_o_reg[14]_i_328/O[1]
+                         net (fo=2, routed)           0.767    74.962    i_unit/fp_path.e_r[13]
+    SLICE_X37Y127        LUT2 (Prop_lut2_I0_O)        0.306    75.268 r  acc_o[14]_i_138/O
+                         net (fo=1, routed)           0.000    75.268    acc_o[14]_i_138_n_0
+    SLICE_X37Y127        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    75.800 r  acc_o_reg[14]_i_56/CO[3]
+                         net (fo=1, routed)           0.000    75.800    acc_o_reg[14]_i_56_n_0
+    SLICE_X37Y128        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    75.914 r  acc_o_reg[14]_i_15/CO[3]
+                         net (fo=1, routed)           0.000    75.914    acc_o_reg[14]_i_15_n_0
+    SLICE_X37Y129        CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.157    76.071 f  acc_o_reg[14]_i_5/CO[1]
+                         net (fo=6, routed)           0.520    76.592    i_unit/fp_res10_in
+    SLICE_X41Y129        LUT4 (Prop_lut4_I1_O)        0.329    76.921 r  acc_o[9]_i_2/O
+                         net (fo=2, routed)           0.318    77.239    acc_o[9]_i_2_n_0
+    SLICE_X44Y129        LUT6 (Prop_lut6_I3_O)        0.124    77.363 f  acc_o[8]_i_2/O
+                         net (fo=9, routed)           0.432    77.795    acc_o[8]_i_2_n_0
+    SLICE_X47Y129        LUT4 (Prop_lut4_I0_O)        0.124    77.919 r  acc_o[6]_i_1/O
+                         net (fo=1, routed)           0.000    77.919    res[6]
+    SLICE_X47Y129        FDRE                                         r  acc_o_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=101, unset)          0.924    10.924    clk_i
+    SLICE_X47Y129        FDRE                                         r  acc_o_reg[6]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X47Y129        FDRE (Setup_fdre_C_D)        0.032    10.921    acc_o_reg[6]
+  -------------------------------------------------------------------
+                         required time                         10.921    
+                         arrival time                         -77.919    
+  -------------------------------------------------------------------
+                         slack                                -66.998    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.502ns  (arrival time - required time)
+  Source:                 acc_i[0]
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            acc_q_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.973ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.973ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  acc_i[0] (IN)
+                         net (fo=0)                   0.924     0.924    acc_i[0]
+    SLICE_X30Y98         FDRE                                         r  acc_q_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=101, unset)          0.973     0.973    clk_i
+    SLICE_X30Y98         FDRE                                         r  acc_q_reg[0]/C
+                         clock pessimism              0.000     0.973    
+                         clock uncertainty            0.035     1.008    
+    SLICE_X30Y98         FDRE (Hold_fdre_C_D)         0.418     1.426    acc_q_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -1.426    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -0.502    
+
+Slack (VIOLATED) :        -0.502ns  (arrival time - required time)
+  Source:                 acc_i[18]
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            acc_q_reg[18]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.973ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.973ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  acc_i[18] (IN)
+                         net (fo=0)                   0.924     0.924    acc_i[18]
+    SLICE_X38Y96         FDRE                                         r  acc_q_reg[18]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=101, unset)          0.973     0.973    clk_i
+    SLICE_X38Y96         FDRE                                         r  acc_q_reg[18]/C
+                         clock pessimism              0.000     0.973    
+                         clock uncertainty            0.035     1.008    
+    SLICE_X38Y96         FDRE (Hold_fdre_C_D)         0.418     1.426    acc_q_reg[18]
+  -------------------------------------------------------------------
+                         required time                         -1.426    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -0.502    
+
+Slack (VIOLATED) :        -0.502ns  (arrival time - required time)
+  Source:                 acc_i[1]
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            acc_q_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.973ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.973ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  acc_i[1] (IN)
+                         net (fo=0)                   0.924     0.924    acc_i[1]
+    SLICE_X30Y98         FDRE                                         r  acc_q_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=101, unset)          0.973     0.973    clk_i
+    SLICE_X30Y98         FDRE                                         r  acc_q_reg[1]/C
+                         clock pessimism              0.000     0.973    
+                         clock uncertainty            0.035     1.008    
+    SLICE_X30Y98         FDRE (Hold_fdre_C_D)         0.418     1.426    acc_q_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -1.426    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -0.502    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { clk_i }
+
+Check Type        Corner  Lib Pin  Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     FDRE/C   n/a            1.000         10.000      9.000      SLICE_X45Y130  acc_o_reg[0]/C
+Min Period        n/a     FDRE/C   n/a            1.000         10.000      9.000      SLICE_X38Y129  acc_o_reg[10]/C
+Min Period        n/a     FDRE/C   n/a            1.000         10.000      9.000      SLICE_X38Y129  acc_o_reg[11]/C
+Low Pulse Width   Slow    FDRE/C   n/a            0.500         5.000       4.500      SLICE_X45Y130  acc_o_reg[0]/C
+Low Pulse Width   Fast    FDRE/C   n/a            0.500         5.000       4.500      SLICE_X45Y130  acc_o_reg[0]/C
+Low Pulse Width   Slow    FDRE/C   n/a            0.500         5.000       4.500      SLICE_X38Y129  acc_o_reg[10]/C
+High Pulse Width  Slow    FDRE/C   n/a            0.500         5.000       4.500      SLICE_X45Y130  acc_o_reg[0]/C
+High Pulse Width  Fast    FDRE/C   n/a            0.500         5.000       4.500      SLICE_X45Y130  acc_o_reg[0]/C
+High Pulse Width  Slow    FDRE/C   n/a            0.500         5.000       4.500      SLICE_X38Y129  acc_o_reg[10]/C
+
+
+

@@ -1,0 +1,396 @@
+diff --git a/pulp/light_redmule/light_redmule_v2.cpp b/pulp/light_redmule/light_redmule_v2.cpp
+index 9782850..d0161c7 100644
+--- a/pulp/light_redmule/light_redmule_v2.cpp
++++ b/pulp/light_redmule/light_redmule_v2.cpp
+@@ -84,6 +84,20 @@ static constexpr int64_t Y_ROW_CYCLES = 4;
+ static constexpr uint32_t GEMM_OP_MATMUL = 0;
+ static constexpr uint32_t GEMM_OP_GEMM   = 1;
+ 
++// Thesis extension (KU Leuven), written with an AI assistant: packed formats computed
++// by the Jack-style unit in every compute element of the patched RedMulE RTL
++// (redmule_patch/0001-dual-path-jack-unit.patch, MCNFIG1.jack_fmt[29:27]):
++//   0 off (FP16 FMA), 1 two FP8 E4M3 and 2 two FP8 E5M2 values per 16-bit element
++//   (FP16 partial sums), 3 two INT8 and 4 four INT4 values per element (INT32 partial
++//   sums; results leave as sat16(floor(acc / 2^jack_shift + 1/2))). 5-7 behave as 0.
++// Timing is unchanged: a packed job takes the cycles of an FP16 job with the same
++// number of 16-bit elements, as measured in the RTL.
++static constexpr uint32_t JACK_OFF  = 0;
++static constexpr uint32_t JACK_E4M3 = 1;
++static constexpr uint32_t JACK_E5M2 = 2;
++static constexpr uint32_t JACK_INT8 = 3;
++static constexpr uint32_t JACK_INT4 = 4;
++
+ enum iter_instruction {
+     INSTR_LOAD_Y,
+     INSTR_LOAD_W,
+@@ -108,6 +122,10 @@ void matmul_int16(int16_t * z, int16_t * y, int16_t * x, int16_t * w, uint16_t m
+ void matmul_uint8(uint8_t * z, uint8_t * y, uint8_t * x, uint8_t * w, uint16_t m_size, uint16_t n_size, uint16_t k_size);
+ void matmul_int8(int8_t * z, int8_t * y, int8_t * x, int8_t * w, uint16_t m_size, uint16_t n_size, uint16_t k_size);
+ void matmul_fp8e4m3(fp8e4m3 * z, fp8e4m3 * y, fp8e4m3 * x, fp8e4m3 * w, uint16_t m_size, uint16_t n_size, uint16_t k_size);
++// Thesis extension: one compute-element step of the Jack-style unit (see JACK_*)
++uint16_t jack_fp8_step(uint16_t x, uint16_t w, bool e5m2, uint16_t acc);
++int32_t  jack_int_step(uint16_t x, uint16_t w, uint32_t fmt, bool x_signed, bool w_signed, int32_t acc);
++uint16_t jack_requant(int32_t acc, uint32_t shift);
+ 
+ /*****************************************************
+ *                   Class Definition                 *
+@@ -170,6 +188,9 @@ public:
+     // Called when the last W row lands: run the matmul and clear w_buffer.
+     void run_compute_and_drain();
+     void     matmul_fp16(fp16 * z, fp16 * y, fp16 * x, fp16 * w, uint16_t m_size, uint16_t n_size, uint16_t k_size);
++    // Thesis extension: packed formats on the Jack-style unit (z holds the tile's Y /
++    // partial sums / results as 16-bit elements, x and w the packed elements)
++    void     matmul_jack(uint16_t * z, uint16_t * x, uint16_t * w, uint16_t m_size, uint16_t n_size, uint16_t k_size);
+ 
+     vp::Trace           trace;
+     vp::IoSlave         input_itf{&LightRedmule::req};
+@@ -216,6 +237,20 @@ public:
+     uint32_t            cxt_y_offs[2];
+     uint32_t            cxt_gemm_ops[2];
+     uint32_t            cxt_compute_able[2];
++    uint32_t            cxt_jack_fmt[2];     //thesis extension: MCNFIG1[29:27]
++    uint32_t            cxt_jack_xs[2];      //MCNFIG1[30]: X two's complement
++    uint32_t            cxt_jack_ws[2];      //MCNFIG1[31]: W two's complement
++    uint32_t            cxt_jack_shift[2];   //MCNFIG3[20:16]: integer output shift
++
++    //Thesis extension: the running job's packed format (JACK_OFF = FP16 FMA)
++    uint32_t            jack_fmt;
++    uint32_t            jack_xs;
++    uint32_t            jack_ws;
++    uint32_t            jack_shift;
++    //INT32 partial sums of the current Z tile in the integer modes. The RTL keeps
++    //them inside the engine between N tiles; z_buffer_compute only holds 16 bits.
++    int32_t *           jack_acc32;
++    bool                jack_acc32_valid;    //false until the Z tile's first compute
+ 
+     //redmule configuration
+     uint32_t            tcdm_bank_width;
+@@ -415,6 +450,13 @@ LightRedmule::LightRedmule(vp::ComponentConf &config)
+     this->x_buffer_next     = new uint8_t [this->LOCAL_BUFFER_H * this->LOCAL_BUFFER_N * this->elem_size]();
+     this->z_buffer_compute  = new uint8_t [this->LOCAL_BUFFER_H * this->LOCAL_BUFFER_W * this->elem_size]();
+     this->z_buffer_previos  = new uint8_t [this->LOCAL_BUFFER_H * this->LOCAL_BUFFER_W * this->elem_size]();
++    //Thesis extension: INT32 partial sums of one Z tile (integer packed modes)
++    this->jack_acc32        = new int32_t [this->LOCAL_BUFFER_H * this->LOCAL_BUFFER_W]();
++    this->jack_acc32_valid  = false;
++    this->jack_fmt          = JACK_OFF;
++    this->jack_xs           = 0;
++    this->jack_ws           = 0;
++    this->jack_shift        = 0;
+ 
+     //Initialize FSM
+     this->reg_fsm_state.set(IDLE);
+@@ -451,6 +493,10 @@ LightRedmule::LightRedmule(vp::ComponentConf &config)
+         this->cxt_y_offs[i]       = 0;
+         this->cxt_gemm_ops[i]     = GEMM_OP_GEMM;
+         this->cxt_compute_able[i] = 0;
++        this->cxt_jack_fmt[i]     = JACK_OFF;
++        this->cxt_jack_xs[i]      = 0;
++        this->cxt_jack_ws[i]      = 0;
++        this->cxt_jack_shift[i]   = 0;
+     }
+ 
+     // Slot pool: queue_depth+1 entries; each owns an IoReq + bandwidth
+@@ -524,6 +570,8 @@ void LightRedmule::init_redmule_meta_data(){
+     // Reset the slot pool for the new job.
+     this->w_outstanding_count = 0;
+     this->compute_pending     = false;
++    // Thesis extension: no INT32 partial sums carried over from the previous job
++    this->jack_acc32_valid    = false;
+     int64_t now = this->clock.get_cycles();
+     for (auto &slot : this->req_slots) slot.available_at = now;
+ 
+@@ -670,6 +718,18 @@ void LightRedmule::process_compute(){
+     uint32_t buffer_w           = this->ce_width * (this->ce_pipe + 1);
+     uint32_t buffer_n           = this->bandwidth / this->elem_size;
+ 
++    // Thesis extension: in a packed mode the Jack-style unit replaces the FP16 FMA
++    if (this->jack_fmt != JACK_OFF)
++    {
++        this->matmul_jack(  (uint16_t *)this->z_buffer_compute,
++                            (uint16_t *)this->x_buffer,
++                            (uint16_t *)this->w_buffer,
++                            (uint16_t)buffer_h,
++                            (uint16_t)buffer_n,
++                            (uint16_t)buffer_w);
++        return;
++    }
++
+     if (this->compute_able == 1)
+     {
+         //UINT16
+@@ -848,6 +908,8 @@ void LightRedmule::process_iter_instruction(uint8_t *buf, uint32_t instr){
+                 std::memset(this->z_buffer_compute, 0, buffer_yz_byte);
+             }
+             std::memset(this->y_buffer_preload, 0, buffer_yz_byte);
++            // Thesis extension: a new Z tile starts, its INT32 sums start from Y again
++            this->jack_acc32_valid = false;
+             this->z_store_width = z_width_cutoff / this->elem_size;
+             this->z_store_height = z_height_cutoff / this->elem_size;
+             break;
+@@ -1226,6 +1288,15 @@ void LightRedmule::start_next_job()
+     this->gemm_ops       = this->cxt_gemm_ops[this->cxt_use_ptr];
+     this->compute_able   = this->cxt_compute_able[this->cxt_use_ptr];
+     this->elem_size      = (this->compute_able < 4) ? 2 : 1;
++    this->jack_fmt       = this->cxt_jack_fmt[this->cxt_use_ptr];
++    this->jack_xs        = this->cxt_jack_xs[this->cxt_use_ptr];
++    this->jack_ws        = this->cxt_jack_ws[this->cxt_use_ptr];
++    this->jack_shift     = this->cxt_jack_shift[this->cxt_use_ptr];
++    if ((this->jack_fmt != JACK_OFF) && (this->compute_able != 3))
++    {
++        this->trace.fatal("[LightRedmule] Packed format %d needs Float16 input and output formats\n", this->jack_fmt);
++        return;
++    }
+     this->running_job_id = this->cxt_job_id[this->cxt_use_ptr];
+ 
+     //Sanity Check
+@@ -1275,6 +1346,10 @@ void LightRedmule::soft_clear(uint32_t value)
+             this->cxt_y_offs[i]       = 0;
+             this->cxt_gemm_ops[i]     = GEMM_OP_GEMM;
+             this->cxt_compute_able[i] = 0;
++            this->cxt_jack_fmt[i]     = JACK_OFF;
++            this->cxt_jack_xs[i]      = 0;
++            this->cxt_jack_ws[i]      = 0;
++            this->cxt_jack_shift[i]   = 0;
+         }
+     }
+     if ((value == 0) || (value == 1)) {
+@@ -1438,16 +1513,22 @@ vp::IoReqStatus LightRedmule::req_v2(vp::Block *__this, vp::IoReq *req)
+                     _this->trace.fatal("[LightRedmule] Unsupported gemm_ops %d (only MATMUL=0 and GEMM=1)\n", gemm_ops);
+                 }
+                 _this->cxt_gemm_ops[_this->cxt_cfg_ptr] = gemm_ops;
+-                //Input (bits 24:23) and output (bits 27:25) formats, as the RTL: FP16
++                //Input (bits 24:23) and output (bits 26:25) formats, as the RTL: FP16
+                 //(format 1) on both sides enables the FP16 data path, as an ARITH write
+                 //of 0x480 does
+                 uint32_t in_fmt = (value >> 23) & 0x3;
+-                uint32_t out_fmt = (value >> 25) & 0x7;
++                uint32_t out_fmt = (value >> 25) & 0x3;
+                 if ((in_fmt == 1) && (out_fmt == 1))
+                 {
+                     _this->cxt_compute_able[_this->cxt_cfg_ptr] = _this->op_foramt_parser(9);
+                 }
+-                _this->trace.msg(vp::Trace::LEVEL_TRACE,"[LightRedmule] Set mcfg_reg1 -- N size %d, gemm_ops %d, formats %d/%d)\n", _this->cxt_n_size[_this->cxt_cfg_ptr], gemm_ops, in_fmt, out_fmt);
++                //Thesis extension: packed format of the Jack-style unit (bits 29:27,
++                //reserved codes behave as off) and the integer signedness (bits 30, 31)
++                uint32_t jack_fmt = (value >> 27) & 0x7;
++                _this->cxt_jack_fmt[_this->cxt_cfg_ptr] = (jack_fmt <= JACK_INT4) ? jack_fmt : JACK_OFF;
++                _this->cxt_jack_xs[_this->cxt_cfg_ptr]  = (value >> 30) & 0x1;
++                _this->cxt_jack_ws[_this->cxt_cfg_ptr]  = (value >> 31) & 0x1;
++                _this->trace.msg(vp::Trace::LEVEL_TRACE,"[LightRedmule] Set mcfg_reg1 -- N size %d, gemm_ops %d, formats %d/%d, jack_fmt %d, signed x/w %d/%d)\n", _this->cxt_n_size[_this->cxt_cfg_ptr], gemm_ops, in_fmt, out_fmt, _this->cxt_jack_fmt[_this->cxt_cfg_ptr], _this->cxt_jack_xs[_this->cxt_cfg_ptr], _this->cxt_jack_ws[_this->cxt_cfg_ptr]);
+                 break;
+             }
+             case 0x28: { //REDMULE_MCFG2_PTR
+@@ -1470,6 +1551,11 @@ vp::IoReqStatus LightRedmule::req_v2(vp::Block *__this, vp::IoReq *req)
+                 _this->trace.msg(vp::Trace::LEVEL_TRACE,"[LightRedmule] Set Z addr 0x%x)\n", _this->cxt_z_addr[_this->cxt_cfg_ptr]);
+                 break;
+             }
++            case 0x3C: { //MCNFIG3: w_cols_offset[15:0] (not modeled), thesis extension jack_shift[20:16]
++                _this->cxt_jack_shift[_this->cxt_cfg_ptr] = (value >> 16) & 0x1F;
++                _this->trace.msg(vp::Trace::LEVEL_TRACE,"[LightRedmule] Set mcfg_reg3 -- jack_shift %d)\n", _this->cxt_jack_shift[_this->cxt_cfg_ptr]);
++                break;
++            }
+             case 0x14: { //REDMULE_SOFT_CLEAR
+                 _this->soft_clear(value);
+                 _this->trace.msg(vp::Trace::LEVEL_TRACE,"[LightRedmule] SOFT_CLEAR 0x%x\n", value);
+@@ -2030,6 +2116,8 @@ void LightRedmule::fsm_handler(vp::Block *__this, vp::ClockEvent *event)
+             }
+             //Back to GEMM, for the paths that never set gemm_ops
+             _this->gemm_ops = GEMM_OP_GEMM;
++            //Thesis extension: back to the FP16 FMA, for the same paths
++            _this->jack_fmt = JACK_OFF;
+ 
+             //Reply Stalled Query
+             if (_this->redmule_query == NULL)
+@@ -2143,6 +2231,192 @@ void LightRedmule::matmul_fp16(fp16 * z, fp16 * y, fp16 * x, fp16 * w, uint16_t
+ }
+ 
+ 
++/*******************************************************************************
++*  Thesis extension (KU Leuven), written with an AI assistant: the Jack-style   *
++*  unit on one 16-bit element, bit-exact with the patched RedMulE RTL:          *
++*  FP8 = port of hw/model/jack_fp8_model.py:jack_fp8 with the RTL's 42-bit      *
++*  window (jack_unit FP_W); integers = the unit's INT8 / INT4 modes, which are  *
++*  exact integer arithmetic with INT32 wrap.                                    *
++*******************************************************************************/
++static constexpr int JACK_FP_WINDOW = 42;
++enum { JACK_NUM = 0, JACK_NAN = 1, JACK_INF = 2 };
++
++// FP8: value = (-1)^sign * sig * 2^(exp - 3), sig = 4-bit significand with its hidden bit
++static void jack_decode_fp8(uint8_t b, bool e5m2, int &kind, int &sign, int &sig, int &exp)
++{
++    sign = (b >> 7) & 1;
++    if (!e5m2) {
++        int e = (b >> 3) & 0xF, m = b & 0x7;
++        if ((e == 0xF) && (m == 0x7)) { kind = JACK_NAN; sig = 0; exp = 0; return; }
++        kind = JACK_NUM; sig = ((e ? 1 : 0) << 3) | m; exp = e ? e - 7 : -6;
++    } else {
++        int e = (b >> 2) & 0x1F, m = b & 0x3;
++        if (e == 0x1F) { kind = (m == 0) ? JACK_INF : JACK_NAN; sig = 0; exp = 0; return; }
++        kind = JACK_NUM; sig = ((e ? 1 : 0) << 3) | (m << 1); exp = e ? e - 15 : -14;
++    }
++}
++
++// FP16: value = (-1)^sign * sig * 2^(exp - 10), sig = 11-bit significand with its hidden bit
++static void jack_decode_fp16(uint16_t h, int &kind, int &sign, int &sig, int &exp)
++{
++    sign = (h >> 15) & 1;
++    int e = (h >> 10) & 0x1F, m = h & 0x3FF;
++    if (e == 0x1F) { kind = (m == 0) ? JACK_INF : JACK_NAN; sig = 0; exp = 0; return; }
++    kind = JACK_NUM; sig = ((e ? 1 : 0) << 10) | m; exp = e ? e - 15 : -14;
++}
++
++// total * 2^lsb_exp (total: signed integer) rounded to FP16, to nearest, ties to even
++static uint16_t jack_round_fp16(int64_t total, int lsb_exp)
++{
++    if (total == 0) return 0x0000;
++    int sign = total < 0;
++    uint64_t mag = sign ? (uint64_t)(-total) : (uint64_t)total;
++    int lead = 63 - __builtin_clzll(mag) + lsb_exp;     // exponent of the leading one
++    int exp = (lead > -14) ? lead : -14;                // FP16 subnormals share exponent -14
++    int drop = (exp - 10) - lsb_exp;                    // bits below the 11-bit significand
++    uint64_t kept;
++    if (drop > 0) {
++        kept = (drop >= 64) ? 0 : (mag >> drop);
++        uint64_t rem  = (drop >= 64) ? mag : (mag & ((1ULL << drop) - 1));
++        uint64_t half = (drop > 64) ? 0 : (1ULL << (drop - 1));
++        if ((rem > half) || ((rem == half) && (kept & 1))) kept += 1;
++    } else {
++        kept = mag << (-drop);
++    }
++    if (kept == 2048) { kept = 1024; exp += 1; }       // rounding carried into a new bit
++    if (exp > 15) return (uint16_t)((sign << 15) | 0x7C00);
++    if (kept >= 1024) return (uint16_t)((sign << 15) | ((exp + 15) << 10) | (kept - 1024));
++    return (uint16_t)((sign << 15) | kept);             // subnormal (or zero after rounding)
++}
++
++// acc (FP16) + x[7:0] * w[7:0] + x[15:8] * w[15:8], rounded once to FP16
++uint16_t jack_fp8_step(uint16_t x, uint16_t w, bool e5m2, uint16_t acc)
++{
++    int xk[2], xs[2], xg[2], xe[2], wk[2], ws[2], wg[2], we[2];
++    for (int l = 0; l < 2; l++) {
++        jack_decode_fp8((x >> (8 * l)) & 0xFF, e5m2, xk[l], xs[l], xg[l], xe[l]);
++        jack_decode_fp8((w >> (8 * l)) & 0xFF, e5m2, wk[l], ws[l], wg[l], we[l]);
++    }
++    int ak, as, ag, ae;
++    jack_decode_fp16(acc, ak, as, ag, ae);
++
++    // Special values: any NaN, inf x 0 or +inf + -inf gives the quiet NaN 0x7E00
++    bool nan = (ak == JACK_NAN), inf_pos = false, inf_neg = false;
++    for (int l = 0; l < 2; l++) {
++        if ((xk[l] == JACK_NAN) || (wk[l] == JACK_NAN)) {
++            nan = true;
++        } else if ((xk[l] == JACK_INF) || (wk[l] == JACK_INF)) {
++            if (((xk[l] == JACK_NUM) && (xg[l] == 0)) || ((wk[l] == JACK_NUM) && (wg[l] == 0)))
++                nan = true;
++            else if (xs[l] ^ ws[l])
++                inf_neg = true;
++            else
++                inf_pos = true;
++        }
++    }
++    if (ak == JACK_INF) { if (as) inf_neg = true; else inf_pos = true; }
++    if (nan || (inf_pos && inf_neg)) return 0x7E00;
++    if (inf_pos) return 0x7C00;
++    if (inf_neg) return 0xFC00;
++
++    // Addends: sign, magnitude, exponent of the lowest bit, width of the magnitude
++    int t_sign[3], t_lsb[3], t_width[3];
++    int64_t t_mag[3];
++    for (int l = 0; l < 2; l++) {
++        t_sign[l] = xs[l] ^ ws[l];
++        t_mag[l] = (int64_t)(xg[l] * wg[l]);           // a 4 x 4 sub-multiplier product
++        t_lsb[l] = xe[l] + we[l] - 6;
++        t_width[l] = 8;
++    }
++    t_sign[2] = as; t_mag[2] = ag; t_lsb[2] = ae - 10; t_width[2] = 11;
++
++    // An exact zero is +0: the unit's 14 unused slots add +0 x +0 terms
++    bool any = false;
++    int top = 0;
++    for (int t = 0; t < 3; t++) {
++        if (t_mag[t] != 0) {
++            int tt = t_lsb[t] + t_width[t];
++            if (!any || (tt > top)) top = tt;
++            any = true;
++        }
++    }
++    if (!any) return 0x0000;
++
++    // Window of JACK_FP_WINDOW bits below the largest addend; lower bits are dropped
++    int lsb_exp = top - JACK_FP_WINDOW;
++    int64_t total = 0;
++    for (int t = 0; t < 3; t++) {
++        int shift = t_lsb[t] - lsb_exp;
++        int64_t aligned = (shift >= 0) ? (t_mag[t] << shift)
++                                       : ((-shift >= 63) ? 0 : (t_mag[t] >> -shift));
++        total += t_sign[t] ? -aligned : aligned;
++    }
++    return jack_round_fp16(total, lsb_exp);
++}
++
++// acc + sum of the element's 2 INT8 or 4 INT4 products, INT32 with wrap
++int32_t jack_int_step(uint16_t x, uint16_t w, uint32_t fmt, bool x_signed, bool w_signed, int32_t acc)
++{
++    int bits = (fmt == JACK_INT8) ? 8 : 4;
++    int lanes = 16 / bits;
++    int64_t dot = 0;
++    for (int l = 0; l < lanes; l++) {
++        int xv = (x >> (bits * l)) & ((1 << bits) - 1);
++        int wv = (w >> (bits * l)) & ((1 << bits) - 1);
++        if (x_signed && (xv >> (bits - 1))) xv -= (1 << bits);
++        if (w_signed && (wv >> (bits - 1))) wv -= (1 << bits);
++        dot += (int64_t)xv * wv;
++    }
++    return (int32_t)((uint32_t)acc + (uint32_t)dot);
++}
++
++// The engine's integer output stage: sat16(floor(acc / 2^shift + 1/2))
++uint16_t jack_requant(int32_t acc, uint32_t shift)
++{
++    int64_t r = (int64_t)acc + (shift ? ((int64_t)1 << (shift - 1)) : 0);
++    r >>= shift;                                        // arithmetic shift: floor
++    if (r > 32767) r = 32767;
++    if (r < -32768) r = -32768;
++    return (uint16_t)(int16_t)r;
++}
++
++// One N tile of a Z tile, in the order of the RTL's compute-element chain
++void LightRedmule::matmul_jack(uint16_t * z, uint16_t * x, uint16_t * w, uint16_t m_size, uint16_t n_size, uint16_t k_size)
++{
++    bool is_int = (this->jack_fmt == JACK_INT8) || (this->jack_fmt == JACK_INT4);
++    bool e5m2   = (this->jack_fmt == JACK_E5M2);
++    for (int i = 0; i < m_size; ++i)
++    {
++        for (int j = 0; j < k_size; ++j)
++        {
++            int idx = i * k_size + j;
++            if (is_int)
++            {
++                // The Z tile's first N tile starts from Y: an INT16 bias, sign-extended
++                int32_t acc = this->jack_acc32_valid ? this->jack_acc32[idx] : (int32_t)(int16_t)z[idx];
++                for (int k = 0; k < n_size; ++k)
++                {
++                    acc = jack_int_step(x[i * n_size + k], w[k * k_size + j], this->jack_fmt,
++                                        this->jack_xs, this->jack_ws, acc);
++                }
++                this->jack_acc32[idx] = acc;
++                // What leaves the engine if this is the last N tile (overwritten otherwise)
++                z[idx] = jack_requant(acc, this->jack_shift);
++            }
++            else
++            {
++                uint16_t acc = z[idx];
++                for (int k = 0; k < n_size; ++k)
++                {
++                    acc = jack_fp8_step(x[i * n_size + k], w[k * k_size + j], e5m2, acc);
++                }
++                z[idx] = acc;
++            }
++        }
++    }
++    if (is_int) this->jack_acc32_valid = true;
++}
++
+ void matmul_uint8(uint8_t * z, uint8_t * y, uint8_t * x, uint8_t * w, uint16_t m_size, uint16_t n_size, uint16_t k_size){
+     for (int i = 0; i < m_size; ++i)
+     {

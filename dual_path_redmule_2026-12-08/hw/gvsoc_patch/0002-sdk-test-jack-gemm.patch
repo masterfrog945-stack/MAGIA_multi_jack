@@ -1,0 +1,134 @@
+diff --git a/tests/magia/mesh/CMakeLists.txt b/tests/magia/mesh/CMakeLists.txt
+index 3a9f9f1..a6940d0 100644
+--- a/tests/magia/mesh/CMakeLists.txt
++++ b/tests/magia/mesh/CMakeLists.txt
+@@ -39,3 +39,6 @@ add_subdirectory(alloc)
+ add_subdirectory(idma_collective)
+ add_subdirectory(narrow_mcast)
+ add_subdirectory(narrow_sync)
++
++# Thesis extension: GVSoC check of the Jack-style RedMulE
++add_subdirectory(jack_gemm)
+diff --git a/tests/magia/mesh/jack_gemm/CMakeLists.txt b/tests/magia/mesh/jack_gemm/CMakeLists.txt
+new file mode 100644
+index 0000000..92ea8fc
+--- /dev/null
++++ b/tests/magia/mesh/jack_gemm/CMakeLists.txt
+@@ -0,0 +1,15 @@
++# Thesis extension (KU Leuven): GVSoC check of the Jack-style RedMulE (packed FP8 / INT8 /
++# INT4). include/test.h comes from hw/gvsoc_port/gen_sdk_test.py.
++
++set(TEST_NAME test_jack_gemm)
++
++file(GLOB_RECURSE TEST_SRCS "src/*.c")
++
++add_executable(${TEST_NAME} ${TEST_SRCS})
++target_include_directories(${TEST_NAME} PUBLIC include ${CMAKE_CURRENT_SOURCE_DIR}/..)
++target_compile_options(${TEST_NAME} PRIVATE -O2)
++target_link_libraries(${TEST_NAME} PUBLIC runtime hal)
++
++add_custom_command(
++    TARGET ${TEST_NAME} POST_BUILD
++    COMMAND ${CMAKE_OBJDUMP} -dhS -Mmarch=${ISA} $<TARGET_FILE:${TEST_NAME}> > $<TARGET_FILE:${TEST_NAME}>.s)
+diff --git a/tests/magia/mesh/jack_gemm/src/test.c b/tests/magia/mesh/jack_gemm/src/test.c
+new file mode 100644
+index 0000000..e64dd21
+--- /dev/null
++++ b/tests/magia/mesh/jack_gemm/src/test.c
+@@ -0,0 +1,96 @@
++// Thesis extension (KU Leuven), written with an AI assistant.
++//
++// GVSoC check of the Jack-style RedMulE: tile 0 runs one GEMM per case of test.h
++// (FP16, packed FP8 E4M3 / E5M2, packed INT8 / INT4) and compares every output bit for
++// bit with the golden data of hw/model/redmule_packed_golden.py. Each job's cycles are
++// in the RedMulE trace (--trace=tile-0-redmule/trace, "Finished : ... cyc").
++//
++// Register use (patched RedMulE, redmule_regif.rdl): mcnfig1 = n | GEMM << 20 |
++// Float16 in << 23 | Float16 out << 25 | jack_fmt << 27 | x_signed << 30 |
++// w_signed << 31; mcnfig3 = jack_shift << 16. n counts 16-bit elements.
++
++#include <stdint.h>
++#include "test.h"
++
++#include "tile.h"
++#include "fsync.h"
++#include "idma.h"
++#include "redmule.h"
++#include "eventunit.h"
++#include "utils/redmule_isa_utils.h"
++
++#define WAIT_MODE         WFE
++#define REDMULE_MCFG3_PTR 0x3C
++
++static void jack_gemm(uint32_t x, uint32_t w, uint32_t y, const jack_case_t *c)
++{
++    uint32_t mcfg0 = ((uint32_t)c->k << 16) | c->m;
++    uint32_t mcfg1 = (0x1u << 25) | (0x1u << 23) | (0x1u << 20) | c->n | ((uint32_t)c->fmt << 27) |
++                     ((uint32_t)c->xs << 30) | ((uint32_t)c->ws << 31);
++    HWPE_WRITE(mcfg0, REDMULE_REG_OFFS + REDMULE_MCFG0_PTR);
++    HWPE_WRITE(mcfg1, REDMULE_REG_OFFS + REDMULE_MCFG1_PTR);
++    HWPE_WRITE(0, REDMULE_REG_OFFS + REDMULE_MCFG2_PTR);
++    HWPE_WRITE((uint32_t)c->shift << 16, REDMULE_REG_OFFS + REDMULE_MCFG3_PTR);
++    HWPE_WRITE(x, REDMULE_REG_OFFS + REDMULE_REG_X_PTR);
++    HWPE_WRITE(w, REDMULE_REG_OFFS + REDMULE_REG_W_PTR);
++    HWPE_WRITE(y, REDMULE_REG_OFFS + REDMULE_REG_Z_PTR);
++    HWPE_WRITE((0b001 << 10) | (0b001 << 7), REDMULE_REG_OFFS + REDMULE_ARITH_PTR);
++    HWPE_WRITE(0, REDMULE_TRIGGER); /* commit and start */
++}
++
++static uint32_t align32(uint32_t a) { return (a + 31u) & ~31u; }
++
++int main(void)
++{
++    uint32_t hartid = get_hartid();
++
++    fsync_init();
++    idma_init();
++    redmule_init();
++#if STALLING == 0
++    eu_init();
++    eu_fsync_init(0);
++    eu_redmule_init(0);
++    eu_idma_init(0);
++#endif
++
++    uint32_t errors = 0;
++    if (hartid == 0) {
++        uint32_t l1 = get_l1_base(hartid);
++        for (uint32_t c = 0; c < JACK_N_CASES; c++) {
++            const jack_case_t *t = &jack_cases[c];
++            uint32_t xb = (uint32_t)t->m * t->n * 2, wb = (uint32_t)t->n * t->k * 2;
++            uint32_t yb = (uint32_t)t->m * t->k * 2;
++            uint32_t lx = l1, lw = align32(lx + xb), ly = align32(lw + wb);
++
++            idma_memcpy_1d(0, (uint32_t)t->x, lx, xb);
++            eu_idma_wait_a2o(WAIT_MODE);
++            idma_memcpy_1d(0, (uint32_t)t->w, lw, wb);
++            eu_idma_wait_a2o(WAIT_MODE);
++            idma_memcpy_1d(0, (uint32_t)t->y, ly, yb);
++            eu_idma_wait_a2o(WAIT_MODE);
++
++            jack_gemm(lx, lw, ly, t);
++            eu_redmule_wait(WAIT_MODE);
++
++            uint32_t bad = 0;
++            for (uint32_t i = 0; i < (uint32_t)t->m * t->k; i++) {
++                uint16_t got = *(volatile uint16_t *)(ly + 2 * i);
++                if (got != t->z[i]) {
++                    if (bad < 3)
++                        printf("  %s: output %d is 0x%x, expected 0x%x\n", t->name, i, got, t->z[i]);
++                    bad++;
++                }
++            }
++            printf("[jack] case %d %s: %d of %d outputs differ\n", c, t->name, bad, t->m * t->k);
++            errors += bad;
++        }
++        printf("[jack] total: %d errors\n", errors);
++    }
++
++    fsync_sync_level(MAX_SYNC_LVL - 1, 0);
++#if STALLING == 0
++    eu_fsync_wait(WAIT_MODE);
++#endif
++    return errors;
++}

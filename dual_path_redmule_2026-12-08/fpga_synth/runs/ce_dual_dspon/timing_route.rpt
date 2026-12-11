@@ -1,0 +1,1842 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
+| Date         : Mon Dec  7 10:50:35 2026
+| Host         : <host> running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -file C:/Users/<user>/thesis_synth/runs/ce_dual_dspon/timing_route.rpt -max_paths 3
+| Design       : ce_dual_wrap
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+    -64.676    -2228.025                    119                  555       -0.441      -27.094                    110                  555        4.500        0.000                       0                   169  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock  Waveform(ns)       Period(ns)      Frequency(MHz)
+-----  ------------       ----------      --------------
+clk    {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk               -64.676    -2228.025                    119                  386       -0.441      -27.094                    110                  386        4.500        0.000                       0                   169  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group         From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------         ----------         --------               -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+**async_default**  clk                clk                      4.035        0.000                      0                  169        0.191        0.000                      0                  169  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk
+  To Clock:  clk
+
+Setup :          119  Failing Endpoints,  Worst Slack      -64.676ns,  Total Violation    -2228.025ns
+Hold  :          110  Failing Endpoints,  Worst Slack       -0.441ns,  Total Violation      -27.094ns
+PW    :            0  Failing Endpoints,  Worst Slack        4.500ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -64.676ns  (required time - arrival time)
+  Source:                 w_input_i[5]
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][8]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        75.596ns  (logic 29.587ns (39.138%)  route 46.009ns (60.862%))
+  Logic Levels:           138  (CARRY4=77 LUT1=2 LUT2=6 LUT3=5 LUT4=5 LUT5=8 LUT6=35)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.924ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 f  w_input_i[5] (IN)
+                         net (fo=24, unset)           0.973     0.973    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/w_input_i[5]
+    SLICE_X51Y37         LUT3 (Prop_lut3_I2_O)        0.124     1.097 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_430/O
+                         net (fo=3, routed)           0.686     1.783    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_430_n_0
+    SLICE_X50Y37         LUT6 (Prop_lut6_I1_O)        0.124     1.907 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_227/O
+                         net (fo=4, routed)           0.708     2.615    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/w_input_i_6_sn_1
+    SLICE_X50Y37         LUT6 (Prop_lut6_I0_O)        0.124     2.739 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_740/O
+                         net (fo=10, routed)          0.860     3.599    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_740_n_0
+    SLICE_X49Y37         LUT6 (Prop_lut6_I5_O)        0.124     3.723 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_54/O
+                         net (fo=2, routed)           0.515     4.238    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_54_n_0
+    SLICE_X48Y37         LUT6 (Prop_lut6_I0_O)        0.124     4.362 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_57/O
+                         net (fo=1, routed)           0.000     4.362    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_57_n_0
+    SLICE_X48Y37         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     4.894 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_33/CO[3]
+                         net (fo=3, routed)           0.908     5.802    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_33_n_0
+    SLICE_X46Y38         LUT6 (Prop_lut6_I5_O)        0.124     5.926 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_40/O
+                         net (fo=1, routed)           0.292     6.219    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_40_n_0
+    SLICE_X47Y38         LUT6 (Prop_lut6_I5_O)        0.124     6.343 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_20/O
+                         net (fo=1, routed)           0.000     6.343    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_20_n_0
+    SLICE_X47Y38         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     6.893 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_11/CO[3]
+                         net (fo=3, routed)           0.750     7.643    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_11_n_0
+    SLICE_X47Y39         LUT6 (Prop_lut6_I3_O)        0.124     7.767 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_258/O
+                         net (fo=1, routed)           0.154     7.921    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_258_n_0
+    SLICE_X47Y39         LUT5 (Prop_lut5_I4_O)        0.124     8.045 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_108/O
+                         net (fo=4, routed)           0.301     8.346    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_108_n_0
+    SLICE_X47Y39         LUT5 (Prop_lut5_I3_O)        0.124     8.470 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_77/O
+                         net (fo=233, routed)         0.523     8.993    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_77_n_0
+    SLICE_X49Y39         LUT5 (Prop_lut5_I1_O)        0.124     9.117 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_72/O
+                         net (fo=16, routed)          0.684     9.800    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_72_n_0
+    SLICE_X46Y39         LUT4 (Prop_lut4_I2_O)        0.124     9.924 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_329/O
+                         net (fo=1, routed)           0.000     9.924    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_329_n_0
+    SLICE_X46Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    10.457 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_267/CO[3]
+                         net (fo=1, routed)           0.000    10.457    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_267_n_0
+    SLICE_X46Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.574 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_222/CO[3]
+                         net (fo=1, routed)           0.000    10.574    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_222_n_0
+    SLICE_X46Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.691 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_186/CO[3]
+                         net (fo=1, routed)           0.000    10.691    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_186_n_0
+    SLICE_X46Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.808 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_129/CO[3]
+                         net (fo=2, routed)           0.610    11.418    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top21_in
+    SLICE_X47Y41         LUT6 (Prop_lut6_I4_O)        0.124    11.542 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_132/O
+                         net (fo=143, routed)         0.355    11.897    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_132_n_0
+    SLICE_X45Y41         LUT5 (Prop_lut5_I1_O)        0.124    12.021 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_437/O
+                         net (fo=12, routed)          0.598    12.620    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_437_n_0
+    SLICE_X45Y42         LUT6 (Prop_lut6_I3_O)        0.124    12.744 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_467/O
+                         net (fo=1, routed)           0.322    13.065    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_467_n_0
+    SLICE_X47Y42         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    13.463 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_440/CO[3]
+                         net (fo=1, routed)           0.000    13.463    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_440_n_0
+    SLICE_X47Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.577 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_391/CO[3]
+                         net (fo=1, routed)           0.000    13.577    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_391_n_0
+    SLICE_X47Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.691 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_331/CO[3]
+                         net (fo=1, routed)           0.000    13.691    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_331_n_0
+    SLICE_X47Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.805 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_276/CO[3]
+                         net (fo=6, routed)           0.644    14.450    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top24_in
+    SLICE_X47Y46         LUT3 (Prop_lut3_I1_O)        0.124    14.574 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_409/O
+                         net (fo=29, routed)          0.412    14.986    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_409_n_0
+    SLICE_X45Y46         LUT6 (Prop_lut6_I5_O)        0.124    15.110 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_476/O
+                         net (fo=1, routed)           0.338    15.448    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_476_n_0
+    SLICE_X46Y45         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    15.968 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_449/CO[3]
+                         net (fo=1, routed)           0.000    15.968    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_449_n_0
+    SLICE_X46Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.085 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_400/CO[3]
+                         net (fo=1, routed)           0.000    16.085    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_400_n_0
+    SLICE_X46Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.202 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_339/CO[3]
+                         net (fo=1, routed)           0.000    16.202    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_339_n_0
+    SLICE_X46Y48         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.319 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_277/CO[3]
+                         net (fo=3, routed)           0.748    17.067    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top27_in
+    SLICE_X47Y47         LUT5 (Prop_lut5_I4_O)        0.124    17.191 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_231/O
+                         net (fo=30, routed)          0.464    17.655    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_231_n_0
+    SLICE_X49Y48         LUT6 (Prop_lut6_I5_O)        0.124    17.779 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_412/O
+                         net (fo=1, routed)           0.519    18.298    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_412_n_0
+    SLICE_X48Y48         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    18.696 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_347/CO[3]
+                         net (fo=1, routed)           0.000    18.696    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_347_n_0
+    SLICE_X48Y49         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    18.810 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_278/CO[3]
+                         net (fo=1, routed)           0.001    18.811    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_278_n_0
+    SLICE_X48Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    18.925 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_232/CO[3]
+                         net (fo=1, routed)           0.654    19.579    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top210_in
+    SLICE_X49Y50         LUT6 (Prop_lut6_I5_O)        0.124    19.703 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_195/O
+                         net (fo=35, routed)          0.760    20.463    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_195_n_0
+    SLICE_X46Y50         LUT6 (Prop_lut6_I5_O)        0.124    20.587 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_359/O
+                         net (fo=1, routed)           0.190    20.777    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_359_n_0
+    SLICE_X47Y50         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507    21.284 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_286/CO[3]
+                         net (fo=1, routed)           0.000    21.284    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_286_n_0
+    SLICE_X47Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.398 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_233/CO[3]
+                         net (fo=1, routed)           0.000    21.398    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_233_n_0
+    SLICE_X47Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.512 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_196/CO[3]
+                         net (fo=4, routed)           0.673    22.185    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top213_in
+    SLICE_X42Y52         LUT4 (Prop_lut4_I2_O)        0.124    22.309 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_304/O
+                         net (fo=29, routed)          0.694    23.004    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_304_n_0
+    SLICE_X44Y52         LUT6 (Prop_lut6_I5_O)        0.124    23.128 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_429/O
+                         net (fo=1, routed)           0.331    23.459    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_429_n_0
+    SLICE_X45Y51         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507    23.966 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_365/CO[3]
+                         net (fo=1, routed)           0.000    23.966    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_365_n_0
+    SLICE_X45Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    24.080 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_295/CO[3]
+                         net (fo=1, routed)           0.000    24.080    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_295_n_0
+    SLICE_X45Y53         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    24.194 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_241/CO[3]
+                         net (fo=1, routed)           0.000    24.194    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_241_n_0
+    SLICE_X45Y54         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    24.308 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_197/CO[3]
+                         net (fo=1, routed)           0.618    24.926    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top216_in
+    SLICE_X46Y53         LUT6 (Prop_lut6_I5_O)        0.124    25.050 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_130/O
+                         net (fo=32, routed)          0.652    25.702    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_130_n_0
+    SLICE_X43Y53         LUT2 (Prop_lut2_I1_O)        0.124    25.826 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_381/O
+                         net (fo=1, routed)           0.000    25.826    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_381_n_0
+    SLICE_X43Y53         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    26.358 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_305/CO[3]
+                         net (fo=1, routed)           0.000    26.358    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_305_n_0
+    SLICE_X43Y54         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.472 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_249/CO[3]
+                         net (fo=1, routed)           0.000    26.472    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_249_n_0
+    SLICE_X43Y55         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.586 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_198/CO[3]
+                         net (fo=1, routed)           0.000    26.586    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_198_n_0
+    SLICE_X43Y56         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.700 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_131/CO[3]
+                         net (fo=1, routed)           0.609    27.309    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top219_in
+    SLICE_X45Y56         LUT6 (Prop_lut6_I5_O)        0.124    27.433 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_73/O
+                         net (fo=60, routed)          0.718    28.151    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_73_n_0
+    SLICE_X43Y59         LUT6 (Prop_lut6_I5_O)        0.124    28.275 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_225/O
+                         net (fo=1, routed)           0.783    29.057    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_225_n_0
+    SLICE_X41Y61         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507    29.564 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_199/CO[3]
+                         net (fo=1, routed)           0.000    29.564    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_199_n_0
+    SLICE_X41Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.678 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_700/CO[3]
+                         net (fo=1, routed)           0.000    29.678    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_700_n_0
+    SLICE_X41Y63         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    30.012 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_114/O[1]
+                         net (fo=36, routed)          0.993    31.005    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.al3[21]
+    SLICE_X38Y65         LUT2 (Prop_lut2_I0_O)        0.303    31.308 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_1585/O
+                         net (fo=1, routed)           0.000    31.308    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_1585_n_0
+    SLICE_X38Y65         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    31.841 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1397/CO[3]
+                         net (fo=1, routed)           0.000    31.841    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1397_n_0
+    SLICE_X38Y66         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219    32.060 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1166/O[0]
+                         net (fo=2, routed)           0.799    32.859    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1166_n_7
+    SLICE_X37Y63         LUT1 (Prop_lut1_I0_O)        0.295    33.154 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1717/O
+                         net (fo=1, routed)           0.000    33.154    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1717_n_0
+    SLICE_X37Y63         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    33.704 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1499/CO[3]
+                         net (fo=1, routed)           0.000    33.704    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1499_n_0
+    SLICE_X37Y64         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    34.038 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1329/O[1]
+                         net (fo=3, routed)           0.819    34.857    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1329_n_6
+    SLICE_X36Y61         LUT2 (Prop_lut2_I0_O)        0.303    35.160 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1491/O
+                         net (fo=1, routed)           0.000    35.160    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1491_n_0
+    SLICE_X36Y61         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    35.540 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1326/CO[3]
+                         net (fo=1, routed)           0.891    36.431    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1326_n_0
+    SLICE_X36Y63         LUT6 (Prop_lut6_I0_O)        0.124    36.555 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1186/O
+                         net (fo=1, routed)           0.162    36.717    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1186_n_0
+    SLICE_X36Y63         LUT6 (Prop_lut6_I0_O)        0.124    36.841 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1076/O
+                         net (fo=8, routed)           0.851    37.692    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1076_n_0
+    SLICE_X36Y62         LUT6 (Prop_lut6_I5_O)        0.124    37.816 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_960/O
+                         net (fo=2, routed)           0.880    38.695    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/p_6_in__0[4]
+    SLICE_X40Y66         LUT5 (Prop_lut5_I0_O)        0.124    38.819 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_964/O
+                         net (fo=1, routed)           0.000    38.819    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_964_n_0
+    SLICE_X40Y66         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    39.351 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_772/CO[3]
+                         net (fo=1, routed)           0.000    39.351    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_772_n_0
+    SLICE_X40Y67         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    39.590 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_752/O[2]
+                         net (fo=2, routed)           0.656    40.247    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_752_n_5
+    SLICE_X41Y68         LUT3 (Prop_lut3_I1_O)        0.302    40.549 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_550/O
+                         net (fo=2, routed)           0.654    41.203    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_550_n_0
+    SLICE_X39Y68         LUT4 (Prop_lut4_I3_O)        0.124    41.327 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_554/O
+                         net (fo=1, routed)           0.000    41.327    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_554_n_0
+    SLICE_X39Y68         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    41.728 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_348/CO[3]
+                         net (fo=1, routed)           0.000    41.728    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_348_n_0
+    SLICE_X39Y69         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    42.041 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_344/O[3]
+                         net (fo=4, routed)           0.599    42.640    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_344_n_4
+    SLICE_X43Y69         LUT5 (Prop_lut5_I4_O)        0.306    42.946 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_339/O
+                         net (fo=2, routed)           0.971    43.917    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_339_n_0
+    SLICE_X42Y71         LUT6 (Prop_lut6_I0_O)        0.124    44.041 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_343/O
+                         net (fo=1, routed)           0.000    44.041    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_343_n_0
+    SLICE_X42Y71         CARRY4 (Prop_carry4_S[0]_O[2])
+                                                      0.544    44.585 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_155/O[2]
+                         net (fo=8, routed)           0.821    45.407    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_155_n_5
+    SLICE_X41Y75         LUT1 (Prop_lut1_I0_O)        0.301    45.708 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_148/O
+                         net (fo=1, routed)           0.000    45.708    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_148_n_0
+    SLICE_X41Y75         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    46.258 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_83/CO[3]
+                         net (fo=1, routed)           0.000    46.258    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_83_n_0
+    SLICE_X41Y76         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    46.480 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_162/O[0]
+                         net (fo=4, routed)           0.693    47.173    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.lead2[21]
+    SLICE_X39Y78         LUT3 (Prop_lut3_I0_O)        0.299    47.472 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_92/O
+                         net (fo=8, routed)           0.926    48.398    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_92_n_0
+    SLICE_X43Y78         LUT6 (Prop_lut6_I0_O)        0.124    48.522 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_86/O
+                         net (fo=2, routed)           0.506    49.028    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_86_n_0
+    SLICE_X44Y78         LUT6 (Prop_lut6_I0_O)        0.124    49.152 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_478/O
+                         net (fo=5, routed)           0.467    49.620    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_478_n_0
+    SLICE_X44Y80         LUT6 (Prop_lut6_I0_O)        0.124    49.744 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_42/O
+                         net (fo=4, routed)           0.975    50.719    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_42_n_0
+    SLICE_X44Y76         LUT6 (Prop_lut6_I5_O)        0.124    50.843 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_51/O
+                         net (fo=1, routed)           0.595    51.437    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_51_n_0
+    SLICE_X45Y76         LUT6 (Prop_lut6_I3_O)        0.124    51.561 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_18/O
+                         net (fo=1, routed)           0.000    51.561    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_18_n_0
+    SLICE_X45Y76         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    52.111 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    52.111    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_9_n_0
+    SLICE_X45Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.225 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_130/CO[3]
+                         net (fo=1, routed)           0.000    52.225    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_130_n_0
+    SLICE_X45Y78         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.339 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_201/CO[3]
+                         net (fo=1, routed)           0.000    52.339    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_201_n_0
+    SLICE_X45Y79         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.453 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_200/CO[3]
+                         net (fo=1, routed)           0.000    52.453    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_200_n_0
+    SLICE_X45Y80         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.567 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_113/CO[3]
+                         net (fo=1, routed)           0.000    52.567    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_113_n_0
+    SLICE_X45Y81         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.681 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_491/CO[3]
+                         net (fo=1, routed)           0.000    52.681    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_491_n_0
+    SLICE_X45Y82         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    53.015 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_65/O[1]
+                         net (fo=9, routed)           1.098    54.114    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept7[25]
+    SLICE_X54Y83         LUT2 (Prop_lut2_I0_O)        0.303    54.417 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_28/O
+                         net (fo=1, routed)           0.000    54.417    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_28_n_0
+    SLICE_X54Y83         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513    54.930 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_10/CO[3]
+                         net (fo=157, routed)         1.590    56.519    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept6
+    SLICE_X49Y84         LUT5 (Prop_lut5_I4_O)        0.124    56.643 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_170/O
+                         net (fo=1, routed)           0.000    56.643    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_170_n_0
+    SLICE_X49Y84         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    57.175 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_93/CO[3]
+                         net (fo=1, routed)           0.000    57.175    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_93_n_0
+    SLICE_X49Y85         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.289 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_107/CO[3]
+                         net (fo=1, routed)           0.000    57.289    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_107_n_0
+    SLICE_X49Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.403 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_53/CO[3]
+                         net (fo=1, routed)           0.000    57.403    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_53_n_0
+    SLICE_X49Y87         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.517 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_108/CO[3]
+                         net (fo=1, routed)           0.000    57.517    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_108_n_0
+    SLICE_X49Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.631 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_109/CO[3]
+                         net (fo=1, routed)           0.000    57.631    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_109_n_0
+    SLICE_X49Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.745 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_65/CO[3]
+                         net (fo=1, routed)           0.000    57.745    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_65_n_0
+    SLICE_X49Y90         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    58.058 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_64/O[3]
+                         net (fo=4, routed)           0.690    58.749    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept2[31]
+    SLICE_X48Y90         LUT6 (Prop_lut6_I0_O)        0.306    59.055 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_50/O
+                         net (fo=1, routed)           0.802    59.857    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_50_n_0
+    SLICE_X48Y88         LUT6 (Prop_lut6_I0_O)        0.124    59.981 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_14/O
+                         net (fo=176, routed)         1.257    61.238    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_14_n_0
+    SLICE_X51Y75         LUT6 (Prop_lut6_I5_O)        0.124    61.362 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_333/O
+                         net (fo=1, routed)           0.687    62.049    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept5[4]
+    SLICE_X48Y76         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.385    62.434 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_234/CO[3]
+                         net (fo=1, routed)           0.000    62.434    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_234_n_0
+    SLICE_X48Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.548 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_230/CO[3]
+                         net (fo=1, routed)           0.000    62.548    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_230_n_0
+    SLICE_X48Y78         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.662 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_247/CO[3]
+                         net (fo=1, routed)           0.000    62.662    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_247_n_0
+    SLICE_X48Y79         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.776 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_151/CO[3]
+                         net (fo=1, routed)           0.000    62.776    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_151_n_0
+    SLICE_X48Y80         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.890 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_146/CO[3]
+                         net (fo=1, routed)           0.000    62.890    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_146_n_0
+    SLICE_X48Y81         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    63.004 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_163/CO[3]
+                         net (fo=1, routed)           0.000    63.004    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_163_n_0
+    SLICE_X48Y82         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    63.118 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_92/CO[3]
+                         net (fo=1, routed)           0.000    63.118    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_92_n_0
+    SLICE_X48Y83         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    63.232 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_87/CO[3]
+                         net (fo=1, routed)           0.000    63.232    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_87_n_0
+    SLICE_X48Y84         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    63.566 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_107/O[1]
+                         net (fo=2, routed)           0.475    64.042    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_107_n_6
+    SLICE_X45Y84         LUT4 (Prop_lut4_I0_O)        0.303    64.345 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_130/O
+                         net (fo=2, routed)           0.486    64.831    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_130_n_0
+    SLICE_X47Y85         LUT6 (Prop_lut6_I3_O)        0.124    64.955 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_85/O
+                         net (fo=1, routed)           0.730    65.685    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_85_n_0
+    SLICE_X52Y85         LUT2 (Prop_lut2_I1_O)        0.124    65.809 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_30/O
+                         net (fo=1, routed)           0.000    65.809    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_30_n_0
+    SLICE_X52Y85         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    66.210 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    66.210    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_9_n_0
+    SLICE_X52Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    66.324 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_5/CO[3]
+                         net (fo=2, routed)           1.032    67.356    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept3437_in
+    SLICE_X54Y85         LUT3 (Prop_lut3_I2_O)        0.124    67.480 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_5/O
+                         net (fo=48, routed)          1.028    68.508    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_5_n_0
+    SLICE_X54Y89         LUT6 (Prop_lut6_I4_O)        0.124    68.632 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_207/O
+                         net (fo=1, routed)           0.444    69.076    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_207_n_0
+    SLICE_X58Y89         LUT6 (Prop_lut6_I0_O)        0.124    69.200 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_73/O
+                         net (fo=4, routed)           1.117    70.317    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_73_n_0
+    SLICE_X56Y85         LUT6 (Prop_lut6_I0_O)        0.124    70.441 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_11/O
+                         net (fo=1, routed)           0.634    71.076    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_11_n_0
+    SLICE_X57Y84         LUT6 (Prop_lut6_I2_O)        0.124    71.200 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_8/O
+                         net (fo=1, routed)           0.000    71.200    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_8_n_0
+    SLICE_X57Y84         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    71.732 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    71.732    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_3_n_0
+    SLICE_X57Y85         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    71.846 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    71.846    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_13_n_0
+    SLICE_X57Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    71.960 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_482/CO[3]
+                         net (fo=1, routed)           0.000    71.960    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_482_n_0
+    SLICE_X57Y87         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    72.074 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_309/CO[3]
+                         net (fo=1, routed)           0.000    72.074    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_309_n_0
+    SLICE_X57Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    72.188 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_308/CO[3]
+                         net (fo=1, routed)           0.000    72.188    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_308_n_0
+    SLICE_X57Y89         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    72.522 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_141/O[1]
+                         net (fo=2, routed)           0.652    73.173    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.e_r[21]
+    SLICE_X56Y89         LUT2 (Prop_lut2_I0_O)        0.303    73.476 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_56/O
+                         net (fo=1, routed)           0.000    73.476    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_56_n_0
+    SLICE_X56Y89         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    74.008 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_14/CO[3]
+                         net (fo=1, routed)           0.000    74.008    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_14_n_0
+    SLICE_X56Y90         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.157    74.165 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_5/CO[1]
+                         net (fo=7, routed)           0.343    74.508    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_res10_in
+    SLICE_X55Y90         LUT6 (Prop_lut6_I2_O)        0.329    74.837 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_2/O
+                         net (fo=9, routed)           0.635    75.472    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_2_n_0
+    SLICE_X55Y91         LUT4 (Prop_lut4_I0_O)        0.124    75.596 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_1/O
+                         net (fo=1, routed)           0.000    75.596    i_ce/gen_jack_path.op1_jack_i/acc_out[8]
+    SLICE_X55Y91         FDCE                                         r  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.924    10.924    i_ce/gen_jack_path.op1_jack_i/clk_i
+    SLICE_X55Y91         FDCE                                         r  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][8]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X55Y91         FDCE (Setup_fdce_C_D)        0.031    10.920    i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][8]
+  -------------------------------------------------------------------
+                         required time                         10.920    
+                         arrival time                         -75.596    
+  -------------------------------------------------------------------
+                         slack                                -64.676    
+
+Slack (VIOLATED) :        -64.672ns  (required time - arrival time)
+  Source:                 w_input_i[5]
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][3]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        75.593ns  (logic 29.587ns (39.140%)  route 46.006ns (60.860%))
+  Logic Levels:           138  (CARRY4=77 LUT1=2 LUT2=6 LUT3=5 LUT4=5 LUT5=8 LUT6=35)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.924ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 f  w_input_i[5] (IN)
+                         net (fo=24, unset)           0.973     0.973    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/w_input_i[5]
+    SLICE_X51Y37         LUT3 (Prop_lut3_I2_O)        0.124     1.097 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_430/O
+                         net (fo=3, routed)           0.686     1.783    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_430_n_0
+    SLICE_X50Y37         LUT6 (Prop_lut6_I1_O)        0.124     1.907 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_227/O
+                         net (fo=4, routed)           0.708     2.615    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/w_input_i_6_sn_1
+    SLICE_X50Y37         LUT6 (Prop_lut6_I0_O)        0.124     2.739 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_740/O
+                         net (fo=10, routed)          0.860     3.599    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_740_n_0
+    SLICE_X49Y37         LUT6 (Prop_lut6_I5_O)        0.124     3.723 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_54/O
+                         net (fo=2, routed)           0.515     4.238    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_54_n_0
+    SLICE_X48Y37         LUT6 (Prop_lut6_I0_O)        0.124     4.362 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_57/O
+                         net (fo=1, routed)           0.000     4.362    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_57_n_0
+    SLICE_X48Y37         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     4.894 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_33/CO[3]
+                         net (fo=3, routed)           0.908     5.802    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_33_n_0
+    SLICE_X46Y38         LUT6 (Prop_lut6_I5_O)        0.124     5.926 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_40/O
+                         net (fo=1, routed)           0.292     6.219    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_40_n_0
+    SLICE_X47Y38         LUT6 (Prop_lut6_I5_O)        0.124     6.343 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_20/O
+                         net (fo=1, routed)           0.000     6.343    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_20_n_0
+    SLICE_X47Y38         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     6.893 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_11/CO[3]
+                         net (fo=3, routed)           0.750     7.643    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_11_n_0
+    SLICE_X47Y39         LUT6 (Prop_lut6_I3_O)        0.124     7.767 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_258/O
+                         net (fo=1, routed)           0.154     7.921    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_258_n_0
+    SLICE_X47Y39         LUT5 (Prop_lut5_I4_O)        0.124     8.045 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_108/O
+                         net (fo=4, routed)           0.301     8.346    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_108_n_0
+    SLICE_X47Y39         LUT5 (Prop_lut5_I3_O)        0.124     8.470 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_77/O
+                         net (fo=233, routed)         0.523     8.993    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_77_n_0
+    SLICE_X49Y39         LUT5 (Prop_lut5_I1_O)        0.124     9.117 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_72/O
+                         net (fo=16, routed)          0.684     9.800    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_72_n_0
+    SLICE_X46Y39         LUT4 (Prop_lut4_I2_O)        0.124     9.924 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_329/O
+                         net (fo=1, routed)           0.000     9.924    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_329_n_0
+    SLICE_X46Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    10.457 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_267/CO[3]
+                         net (fo=1, routed)           0.000    10.457    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_267_n_0
+    SLICE_X46Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.574 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_222/CO[3]
+                         net (fo=1, routed)           0.000    10.574    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_222_n_0
+    SLICE_X46Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.691 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_186/CO[3]
+                         net (fo=1, routed)           0.000    10.691    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_186_n_0
+    SLICE_X46Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.808 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_129/CO[3]
+                         net (fo=2, routed)           0.610    11.418    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top21_in
+    SLICE_X47Y41         LUT6 (Prop_lut6_I4_O)        0.124    11.542 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_132/O
+                         net (fo=143, routed)         0.355    11.897    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_132_n_0
+    SLICE_X45Y41         LUT5 (Prop_lut5_I1_O)        0.124    12.021 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_437/O
+                         net (fo=12, routed)          0.598    12.620    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_437_n_0
+    SLICE_X45Y42         LUT6 (Prop_lut6_I3_O)        0.124    12.744 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_467/O
+                         net (fo=1, routed)           0.322    13.065    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_467_n_0
+    SLICE_X47Y42         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    13.463 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_440/CO[3]
+                         net (fo=1, routed)           0.000    13.463    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_440_n_0
+    SLICE_X47Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.577 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_391/CO[3]
+                         net (fo=1, routed)           0.000    13.577    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_391_n_0
+    SLICE_X47Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.691 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_331/CO[3]
+                         net (fo=1, routed)           0.000    13.691    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_331_n_0
+    SLICE_X47Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.805 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_276/CO[3]
+                         net (fo=6, routed)           0.644    14.450    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top24_in
+    SLICE_X47Y46         LUT3 (Prop_lut3_I1_O)        0.124    14.574 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_409/O
+                         net (fo=29, routed)          0.412    14.986    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_409_n_0
+    SLICE_X45Y46         LUT6 (Prop_lut6_I5_O)        0.124    15.110 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_476/O
+                         net (fo=1, routed)           0.338    15.448    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_476_n_0
+    SLICE_X46Y45         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    15.968 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_449/CO[3]
+                         net (fo=1, routed)           0.000    15.968    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_449_n_0
+    SLICE_X46Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.085 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_400/CO[3]
+                         net (fo=1, routed)           0.000    16.085    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_400_n_0
+    SLICE_X46Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.202 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_339/CO[3]
+                         net (fo=1, routed)           0.000    16.202    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_339_n_0
+    SLICE_X46Y48         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.319 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_277/CO[3]
+                         net (fo=3, routed)           0.748    17.067    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top27_in
+    SLICE_X47Y47         LUT5 (Prop_lut5_I4_O)        0.124    17.191 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_231/O
+                         net (fo=30, routed)          0.464    17.655    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_231_n_0
+    SLICE_X49Y48         LUT6 (Prop_lut6_I5_O)        0.124    17.779 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_412/O
+                         net (fo=1, routed)           0.519    18.298    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_412_n_0
+    SLICE_X48Y48         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    18.696 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_347/CO[3]
+                         net (fo=1, routed)           0.000    18.696    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_347_n_0
+    SLICE_X48Y49         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    18.810 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_278/CO[3]
+                         net (fo=1, routed)           0.001    18.811    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_278_n_0
+    SLICE_X48Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    18.925 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_232/CO[3]
+                         net (fo=1, routed)           0.654    19.579    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top210_in
+    SLICE_X49Y50         LUT6 (Prop_lut6_I5_O)        0.124    19.703 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_195/O
+                         net (fo=35, routed)          0.760    20.463    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_195_n_0
+    SLICE_X46Y50         LUT6 (Prop_lut6_I5_O)        0.124    20.587 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_359/O
+                         net (fo=1, routed)           0.190    20.777    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_359_n_0
+    SLICE_X47Y50         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507    21.284 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_286/CO[3]
+                         net (fo=1, routed)           0.000    21.284    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_286_n_0
+    SLICE_X47Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.398 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_233/CO[3]
+                         net (fo=1, routed)           0.000    21.398    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_233_n_0
+    SLICE_X47Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.512 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_196/CO[3]
+                         net (fo=4, routed)           0.673    22.185    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top213_in
+    SLICE_X42Y52         LUT4 (Prop_lut4_I2_O)        0.124    22.309 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_304/O
+                         net (fo=29, routed)          0.694    23.004    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_304_n_0
+    SLICE_X44Y52         LUT6 (Prop_lut6_I5_O)        0.124    23.128 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_429/O
+                         net (fo=1, routed)           0.331    23.459    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_429_n_0
+    SLICE_X45Y51         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507    23.966 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_365/CO[3]
+                         net (fo=1, routed)           0.000    23.966    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_365_n_0
+    SLICE_X45Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    24.080 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_295/CO[3]
+                         net (fo=1, routed)           0.000    24.080    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_295_n_0
+    SLICE_X45Y53         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    24.194 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_241/CO[3]
+                         net (fo=1, routed)           0.000    24.194    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_241_n_0
+    SLICE_X45Y54         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    24.308 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_197/CO[3]
+                         net (fo=1, routed)           0.618    24.926    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top216_in
+    SLICE_X46Y53         LUT6 (Prop_lut6_I5_O)        0.124    25.050 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_130/O
+                         net (fo=32, routed)          0.652    25.702    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_130_n_0
+    SLICE_X43Y53         LUT2 (Prop_lut2_I1_O)        0.124    25.826 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_381/O
+                         net (fo=1, routed)           0.000    25.826    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_381_n_0
+    SLICE_X43Y53         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    26.358 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_305/CO[3]
+                         net (fo=1, routed)           0.000    26.358    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_305_n_0
+    SLICE_X43Y54         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.472 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_249/CO[3]
+                         net (fo=1, routed)           0.000    26.472    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_249_n_0
+    SLICE_X43Y55         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.586 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_198/CO[3]
+                         net (fo=1, routed)           0.000    26.586    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_198_n_0
+    SLICE_X43Y56         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.700 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_131/CO[3]
+                         net (fo=1, routed)           0.609    27.309    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top219_in
+    SLICE_X45Y56         LUT6 (Prop_lut6_I5_O)        0.124    27.433 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_73/O
+                         net (fo=60, routed)          0.718    28.151    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_73_n_0
+    SLICE_X43Y59         LUT6 (Prop_lut6_I5_O)        0.124    28.275 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_225/O
+                         net (fo=1, routed)           0.783    29.057    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_225_n_0
+    SLICE_X41Y61         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507    29.564 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_199/CO[3]
+                         net (fo=1, routed)           0.000    29.564    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_199_n_0
+    SLICE_X41Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.678 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_700/CO[3]
+                         net (fo=1, routed)           0.000    29.678    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_700_n_0
+    SLICE_X41Y63         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    30.012 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_114/O[1]
+                         net (fo=36, routed)          0.993    31.005    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.al3[21]
+    SLICE_X38Y65         LUT2 (Prop_lut2_I0_O)        0.303    31.308 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_1585/O
+                         net (fo=1, routed)           0.000    31.308    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_1585_n_0
+    SLICE_X38Y65         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    31.841 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1397/CO[3]
+                         net (fo=1, routed)           0.000    31.841    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1397_n_0
+    SLICE_X38Y66         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219    32.060 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1166/O[0]
+                         net (fo=2, routed)           0.799    32.859    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1166_n_7
+    SLICE_X37Y63         LUT1 (Prop_lut1_I0_O)        0.295    33.154 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1717/O
+                         net (fo=1, routed)           0.000    33.154    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1717_n_0
+    SLICE_X37Y63         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    33.704 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1499/CO[3]
+                         net (fo=1, routed)           0.000    33.704    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1499_n_0
+    SLICE_X37Y64         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    34.038 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1329/O[1]
+                         net (fo=3, routed)           0.819    34.857    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1329_n_6
+    SLICE_X36Y61         LUT2 (Prop_lut2_I0_O)        0.303    35.160 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1491/O
+                         net (fo=1, routed)           0.000    35.160    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1491_n_0
+    SLICE_X36Y61         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    35.540 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1326/CO[3]
+                         net (fo=1, routed)           0.891    36.431    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1326_n_0
+    SLICE_X36Y63         LUT6 (Prop_lut6_I0_O)        0.124    36.555 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1186/O
+                         net (fo=1, routed)           0.162    36.717    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1186_n_0
+    SLICE_X36Y63         LUT6 (Prop_lut6_I0_O)        0.124    36.841 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1076/O
+                         net (fo=8, routed)           0.851    37.692    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1076_n_0
+    SLICE_X36Y62         LUT6 (Prop_lut6_I5_O)        0.124    37.816 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_960/O
+                         net (fo=2, routed)           0.880    38.695    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/p_6_in__0[4]
+    SLICE_X40Y66         LUT5 (Prop_lut5_I0_O)        0.124    38.819 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_964/O
+                         net (fo=1, routed)           0.000    38.819    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_964_n_0
+    SLICE_X40Y66         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    39.351 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_772/CO[3]
+                         net (fo=1, routed)           0.000    39.351    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_772_n_0
+    SLICE_X40Y67         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    39.590 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_752/O[2]
+                         net (fo=2, routed)           0.656    40.247    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_752_n_5
+    SLICE_X41Y68         LUT3 (Prop_lut3_I1_O)        0.302    40.549 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_550/O
+                         net (fo=2, routed)           0.654    41.203    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_550_n_0
+    SLICE_X39Y68         LUT4 (Prop_lut4_I3_O)        0.124    41.327 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_554/O
+                         net (fo=1, routed)           0.000    41.327    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_554_n_0
+    SLICE_X39Y68         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    41.728 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_348/CO[3]
+                         net (fo=1, routed)           0.000    41.728    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_348_n_0
+    SLICE_X39Y69         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    42.041 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_344/O[3]
+                         net (fo=4, routed)           0.599    42.640    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_344_n_4
+    SLICE_X43Y69         LUT5 (Prop_lut5_I4_O)        0.306    42.946 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_339/O
+                         net (fo=2, routed)           0.971    43.917    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_339_n_0
+    SLICE_X42Y71         LUT6 (Prop_lut6_I0_O)        0.124    44.041 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_343/O
+                         net (fo=1, routed)           0.000    44.041    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_343_n_0
+    SLICE_X42Y71         CARRY4 (Prop_carry4_S[0]_O[2])
+                                                      0.544    44.585 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_155/O[2]
+                         net (fo=8, routed)           0.821    45.407    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_155_n_5
+    SLICE_X41Y75         LUT1 (Prop_lut1_I0_O)        0.301    45.708 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_148/O
+                         net (fo=1, routed)           0.000    45.708    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_148_n_0
+    SLICE_X41Y75         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    46.258 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_83/CO[3]
+                         net (fo=1, routed)           0.000    46.258    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_83_n_0
+    SLICE_X41Y76         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    46.480 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_162/O[0]
+                         net (fo=4, routed)           0.693    47.173    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.lead2[21]
+    SLICE_X39Y78         LUT3 (Prop_lut3_I0_O)        0.299    47.472 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_92/O
+                         net (fo=8, routed)           0.926    48.398    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_92_n_0
+    SLICE_X43Y78         LUT6 (Prop_lut6_I0_O)        0.124    48.522 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_86/O
+                         net (fo=2, routed)           0.506    49.028    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_86_n_0
+    SLICE_X44Y78         LUT6 (Prop_lut6_I0_O)        0.124    49.152 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_478/O
+                         net (fo=5, routed)           0.467    49.620    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_478_n_0
+    SLICE_X44Y80         LUT6 (Prop_lut6_I0_O)        0.124    49.744 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_42/O
+                         net (fo=4, routed)           0.975    50.719    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_42_n_0
+    SLICE_X44Y76         LUT6 (Prop_lut6_I5_O)        0.124    50.843 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_51/O
+                         net (fo=1, routed)           0.595    51.437    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_51_n_0
+    SLICE_X45Y76         LUT6 (Prop_lut6_I3_O)        0.124    51.561 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_18/O
+                         net (fo=1, routed)           0.000    51.561    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_18_n_0
+    SLICE_X45Y76         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    52.111 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    52.111    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_9_n_0
+    SLICE_X45Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.225 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_130/CO[3]
+                         net (fo=1, routed)           0.000    52.225    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_130_n_0
+    SLICE_X45Y78         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.339 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_201/CO[3]
+                         net (fo=1, routed)           0.000    52.339    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_201_n_0
+    SLICE_X45Y79         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.453 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_200/CO[3]
+                         net (fo=1, routed)           0.000    52.453    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_200_n_0
+    SLICE_X45Y80         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.567 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_113/CO[3]
+                         net (fo=1, routed)           0.000    52.567    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_113_n_0
+    SLICE_X45Y81         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.681 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_491/CO[3]
+                         net (fo=1, routed)           0.000    52.681    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_491_n_0
+    SLICE_X45Y82         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    53.015 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_65/O[1]
+                         net (fo=9, routed)           1.098    54.114    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept7[25]
+    SLICE_X54Y83         LUT2 (Prop_lut2_I0_O)        0.303    54.417 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_28/O
+                         net (fo=1, routed)           0.000    54.417    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_28_n_0
+    SLICE_X54Y83         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513    54.930 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_10/CO[3]
+                         net (fo=157, routed)         1.590    56.519    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept6
+    SLICE_X49Y84         LUT5 (Prop_lut5_I4_O)        0.124    56.643 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_170/O
+                         net (fo=1, routed)           0.000    56.643    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_170_n_0
+    SLICE_X49Y84         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    57.175 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_93/CO[3]
+                         net (fo=1, routed)           0.000    57.175    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_93_n_0
+    SLICE_X49Y85         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.289 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_107/CO[3]
+                         net (fo=1, routed)           0.000    57.289    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_107_n_0
+    SLICE_X49Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.403 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_53/CO[3]
+                         net (fo=1, routed)           0.000    57.403    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_53_n_0
+    SLICE_X49Y87         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.517 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_108/CO[3]
+                         net (fo=1, routed)           0.000    57.517    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_108_n_0
+    SLICE_X49Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.631 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_109/CO[3]
+                         net (fo=1, routed)           0.000    57.631    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_109_n_0
+    SLICE_X49Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.745 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_65/CO[3]
+                         net (fo=1, routed)           0.000    57.745    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_65_n_0
+    SLICE_X49Y90         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    58.058 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_64/O[3]
+                         net (fo=4, routed)           0.690    58.749    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept2[31]
+    SLICE_X48Y90         LUT6 (Prop_lut6_I0_O)        0.306    59.055 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_50/O
+                         net (fo=1, routed)           0.802    59.857    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_50_n_0
+    SLICE_X48Y88         LUT6 (Prop_lut6_I0_O)        0.124    59.981 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_14/O
+                         net (fo=176, routed)         1.257    61.238    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_14_n_0
+    SLICE_X51Y75         LUT6 (Prop_lut6_I5_O)        0.124    61.362 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_333/O
+                         net (fo=1, routed)           0.687    62.049    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept5[4]
+    SLICE_X48Y76         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.385    62.434 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_234/CO[3]
+                         net (fo=1, routed)           0.000    62.434    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_234_n_0
+    SLICE_X48Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.548 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_230/CO[3]
+                         net (fo=1, routed)           0.000    62.548    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_230_n_0
+    SLICE_X48Y78         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.662 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_247/CO[3]
+                         net (fo=1, routed)           0.000    62.662    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_247_n_0
+    SLICE_X48Y79         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.776 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_151/CO[3]
+                         net (fo=1, routed)           0.000    62.776    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_151_n_0
+    SLICE_X48Y80         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.890 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_146/CO[3]
+                         net (fo=1, routed)           0.000    62.890    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_146_n_0
+    SLICE_X48Y81         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    63.004 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_163/CO[3]
+                         net (fo=1, routed)           0.000    63.004    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_163_n_0
+    SLICE_X48Y82         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    63.118 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_92/CO[3]
+                         net (fo=1, routed)           0.000    63.118    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_92_n_0
+    SLICE_X48Y83         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    63.232 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_87/CO[3]
+                         net (fo=1, routed)           0.000    63.232    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_87_n_0
+    SLICE_X48Y84         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    63.566 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_107/O[1]
+                         net (fo=2, routed)           0.475    64.042    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_107_n_6
+    SLICE_X45Y84         LUT4 (Prop_lut4_I0_O)        0.303    64.345 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_130/O
+                         net (fo=2, routed)           0.486    64.831    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_130_n_0
+    SLICE_X47Y85         LUT6 (Prop_lut6_I3_O)        0.124    64.955 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_85/O
+                         net (fo=1, routed)           0.730    65.685    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_85_n_0
+    SLICE_X52Y85         LUT2 (Prop_lut2_I1_O)        0.124    65.809 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_30/O
+                         net (fo=1, routed)           0.000    65.809    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_30_n_0
+    SLICE_X52Y85         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    66.210 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    66.210    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_9_n_0
+    SLICE_X52Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    66.324 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_5/CO[3]
+                         net (fo=2, routed)           1.032    67.356    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept3437_in
+    SLICE_X54Y85         LUT3 (Prop_lut3_I2_O)        0.124    67.480 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_5/O
+                         net (fo=48, routed)          1.028    68.508    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_5_n_0
+    SLICE_X54Y89         LUT6 (Prop_lut6_I4_O)        0.124    68.632 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_207/O
+                         net (fo=1, routed)           0.444    69.076    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_207_n_0
+    SLICE_X58Y89         LUT6 (Prop_lut6_I0_O)        0.124    69.200 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_73/O
+                         net (fo=4, routed)           1.117    70.317    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_73_n_0
+    SLICE_X56Y85         LUT6 (Prop_lut6_I0_O)        0.124    70.441 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_11/O
+                         net (fo=1, routed)           0.634    71.076    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_11_n_0
+    SLICE_X57Y84         LUT6 (Prop_lut6_I2_O)        0.124    71.200 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_8/O
+                         net (fo=1, routed)           0.000    71.200    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_8_n_0
+    SLICE_X57Y84         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    71.732 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    71.732    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_3_n_0
+    SLICE_X57Y85         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    71.846 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    71.846    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_13_n_0
+    SLICE_X57Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    71.960 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_482/CO[3]
+                         net (fo=1, routed)           0.000    71.960    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_482_n_0
+    SLICE_X57Y87         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    72.074 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_309/CO[3]
+                         net (fo=1, routed)           0.000    72.074    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_309_n_0
+    SLICE_X57Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    72.188 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_308/CO[3]
+                         net (fo=1, routed)           0.000    72.188    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_308_n_0
+    SLICE_X57Y89         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    72.522 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_141/O[1]
+                         net (fo=2, routed)           0.652    73.173    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.e_r[21]
+    SLICE_X56Y89         LUT2 (Prop_lut2_I0_O)        0.303    73.476 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_56/O
+                         net (fo=1, routed)           0.000    73.476    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_56_n_0
+    SLICE_X56Y89         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    74.008 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_14/CO[3]
+                         net (fo=1, routed)           0.000    74.008    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_14_n_0
+    SLICE_X56Y90         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.157    74.165 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_5/CO[1]
+                         net (fo=7, routed)           0.343    74.508    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_res10_in
+    SLICE_X55Y90         LUT6 (Prop_lut6_I2_O)        0.329    74.837 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_2/O
+                         net (fo=9, routed)           0.632    75.469    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_2_n_0
+    SLICE_X55Y90         LUT4 (Prop_lut4_I0_O)        0.124    75.593 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][3]_i_1/O
+                         net (fo=1, routed)           0.000    75.593    i_ce/gen_jack_path.op1_jack_i/acc_out[3]
+    SLICE_X55Y90         FDCE                                         r  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.924    10.924    i_ce/gen_jack_path.op1_jack_i/clk_i
+    SLICE_X55Y90         FDCE                                         r  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][3]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X55Y90         FDCE (Setup_fdce_C_D)        0.032    10.921    i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][3]
+  -------------------------------------------------------------------
+                         required time                         10.921    
+                         arrival time                         -75.593    
+  -------------------------------------------------------------------
+                         slack                                -64.672    
+
+Slack (VIOLATED) :        -64.668ns  (required time - arrival time)
+  Source:                 w_input_i[5]
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][5]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        75.588ns  (logic 29.587ns (39.142%)  route 46.001ns (60.858%))
+  Logic Levels:           138  (CARRY4=77 LUT1=2 LUT2=6 LUT3=5 LUT4=5 LUT5=8 LUT6=35)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.924ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 f  w_input_i[5] (IN)
+                         net (fo=24, unset)           0.973     0.973    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/w_input_i[5]
+    SLICE_X51Y37         LUT3 (Prop_lut3_I2_O)        0.124     1.097 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_430/O
+                         net (fo=3, routed)           0.686     1.783    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_430_n_0
+    SLICE_X50Y37         LUT6 (Prop_lut6_I1_O)        0.124     1.907 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_227/O
+                         net (fo=4, routed)           0.708     2.615    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/w_input_i_6_sn_1
+    SLICE_X50Y37         LUT6 (Prop_lut6_I0_O)        0.124     2.739 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_740/O
+                         net (fo=10, routed)          0.860     3.599    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_740_n_0
+    SLICE_X49Y37         LUT6 (Prop_lut6_I5_O)        0.124     3.723 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_54/O
+                         net (fo=2, routed)           0.515     4.238    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_54_n_0
+    SLICE_X48Y37         LUT6 (Prop_lut6_I0_O)        0.124     4.362 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_57/O
+                         net (fo=1, routed)           0.000     4.362    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_57_n_0
+    SLICE_X48Y37         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     4.894 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_33/CO[3]
+                         net (fo=3, routed)           0.908     5.802    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_33_n_0
+    SLICE_X46Y38         LUT6 (Prop_lut6_I5_O)        0.124     5.926 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_40/O
+                         net (fo=1, routed)           0.292     6.219    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_40_n_0
+    SLICE_X47Y38         LUT6 (Prop_lut6_I5_O)        0.124     6.343 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_20/O
+                         net (fo=1, routed)           0.000     6.343    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][23]_i_20_n_0
+    SLICE_X47Y38         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     6.893 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_11/CO[3]
+                         net (fo=3, routed)           0.750     7.643    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][23]_i_11_n_0
+    SLICE_X47Y39         LUT6 (Prop_lut6_I3_O)        0.124     7.767 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_258/O
+                         net (fo=1, routed)           0.154     7.921    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_258_n_0
+    SLICE_X47Y39         LUT5 (Prop_lut5_I4_O)        0.124     8.045 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_108/O
+                         net (fo=4, routed)           0.301     8.346    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_108_n_0
+    SLICE_X47Y39         LUT5 (Prop_lut5_I3_O)        0.124     8.470 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_77/O
+                         net (fo=233, routed)         0.523     8.993    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_77_n_0
+    SLICE_X49Y39         LUT5 (Prop_lut5_I1_O)        0.124     9.117 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_72/O
+                         net (fo=16, routed)          0.684     9.800    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_72_n_0
+    SLICE_X46Y39         LUT4 (Prop_lut4_I2_O)        0.124     9.924 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_329/O
+                         net (fo=1, routed)           0.000     9.924    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_329_n_0
+    SLICE_X46Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    10.457 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_267/CO[3]
+                         net (fo=1, routed)           0.000    10.457    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_267_n_0
+    SLICE_X46Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.574 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_222/CO[3]
+                         net (fo=1, routed)           0.000    10.574    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_222_n_0
+    SLICE_X46Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.691 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_186/CO[3]
+                         net (fo=1, routed)           0.000    10.691    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_186_n_0
+    SLICE_X46Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.808 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_129/CO[3]
+                         net (fo=2, routed)           0.610    11.418    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top21_in
+    SLICE_X47Y41         LUT6 (Prop_lut6_I4_O)        0.124    11.542 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_132/O
+                         net (fo=143, routed)         0.355    11.897    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_132_n_0
+    SLICE_X45Y41         LUT5 (Prop_lut5_I1_O)        0.124    12.021 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_437/O
+                         net (fo=12, routed)          0.598    12.620    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_437_n_0
+    SLICE_X45Y42         LUT6 (Prop_lut6_I3_O)        0.124    12.744 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_467/O
+                         net (fo=1, routed)           0.322    13.065    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_467_n_0
+    SLICE_X47Y42         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    13.463 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_440/CO[3]
+                         net (fo=1, routed)           0.000    13.463    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_440_n_0
+    SLICE_X47Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.577 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_391/CO[3]
+                         net (fo=1, routed)           0.000    13.577    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_391_n_0
+    SLICE_X47Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.691 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_331/CO[3]
+                         net (fo=1, routed)           0.000    13.691    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_331_n_0
+    SLICE_X47Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    13.805 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_276/CO[3]
+                         net (fo=6, routed)           0.644    14.450    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top24_in
+    SLICE_X47Y46         LUT3 (Prop_lut3_I1_O)        0.124    14.574 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_409/O
+                         net (fo=29, routed)          0.412    14.986    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_409_n_0
+    SLICE_X45Y46         LUT6 (Prop_lut6_I5_O)        0.124    15.110 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_476/O
+                         net (fo=1, routed)           0.338    15.448    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_476_n_0
+    SLICE_X46Y45         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    15.968 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_449/CO[3]
+                         net (fo=1, routed)           0.000    15.968    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_449_n_0
+    SLICE_X46Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.085 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_400/CO[3]
+                         net (fo=1, routed)           0.000    16.085    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_400_n_0
+    SLICE_X46Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.202 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_339/CO[3]
+                         net (fo=1, routed)           0.000    16.202    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_339_n_0
+    SLICE_X46Y48         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.319 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_277/CO[3]
+                         net (fo=3, routed)           0.748    17.067    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top27_in
+    SLICE_X47Y47         LUT5 (Prop_lut5_I4_O)        0.124    17.191 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_231/O
+                         net (fo=30, routed)          0.464    17.655    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_231_n_0
+    SLICE_X49Y48         LUT6 (Prop_lut6_I5_O)        0.124    17.779 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_412/O
+                         net (fo=1, routed)           0.519    18.298    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_412_n_0
+    SLICE_X48Y48         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398    18.696 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_347/CO[3]
+                         net (fo=1, routed)           0.000    18.696    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_347_n_0
+    SLICE_X48Y49         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    18.810 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_278/CO[3]
+                         net (fo=1, routed)           0.001    18.811    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_278_n_0
+    SLICE_X48Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    18.925 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_232/CO[3]
+                         net (fo=1, routed)           0.654    19.579    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top210_in
+    SLICE_X49Y50         LUT6 (Prop_lut6_I5_O)        0.124    19.703 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_195/O
+                         net (fo=35, routed)          0.760    20.463    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_195_n_0
+    SLICE_X46Y50         LUT6 (Prop_lut6_I5_O)        0.124    20.587 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_359/O
+                         net (fo=1, routed)           0.190    20.777    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_359_n_0
+    SLICE_X47Y50         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507    21.284 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_286/CO[3]
+                         net (fo=1, routed)           0.000    21.284    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_286_n_0
+    SLICE_X47Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.398 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_233/CO[3]
+                         net (fo=1, routed)           0.000    21.398    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_233_n_0
+    SLICE_X47Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.512 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_196/CO[3]
+                         net (fo=4, routed)           0.673    22.185    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top213_in
+    SLICE_X42Y52         LUT4 (Prop_lut4_I2_O)        0.124    22.309 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_304/O
+                         net (fo=29, routed)          0.694    23.004    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_304_n_0
+    SLICE_X44Y52         LUT6 (Prop_lut6_I5_O)        0.124    23.128 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_429/O
+                         net (fo=1, routed)           0.331    23.459    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_429_n_0
+    SLICE_X45Y51         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507    23.966 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_365/CO[3]
+                         net (fo=1, routed)           0.000    23.966    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_365_n_0
+    SLICE_X45Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    24.080 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_295/CO[3]
+                         net (fo=1, routed)           0.000    24.080    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_295_n_0
+    SLICE_X45Y53         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    24.194 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_241/CO[3]
+                         net (fo=1, routed)           0.000    24.194    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_241_n_0
+    SLICE_X45Y54         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    24.308 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_197/CO[3]
+                         net (fo=1, routed)           0.618    24.926    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top216_in
+    SLICE_X46Y53         LUT6 (Prop_lut6_I5_O)        0.124    25.050 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_130/O
+                         net (fo=32, routed)          0.652    25.702    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_130_n_0
+    SLICE_X43Y53         LUT2 (Prop_lut2_I1_O)        0.124    25.826 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_381/O
+                         net (fo=1, routed)           0.000    25.826    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_381_n_0
+    SLICE_X43Y53         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    26.358 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_305/CO[3]
+                         net (fo=1, routed)           0.000    26.358    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_305_n_0
+    SLICE_X43Y54         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.472 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_249/CO[3]
+                         net (fo=1, routed)           0.000    26.472    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_249_n_0
+    SLICE_X43Y55         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.586 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_198/CO[3]
+                         net (fo=1, routed)           0.000    26.586    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_198_n_0
+    SLICE_X43Y56         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.700 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_131/CO[3]
+                         net (fo=1, routed)           0.609    27.309    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.top219_in
+    SLICE_X45Y56         LUT6 (Prop_lut6_I5_O)        0.124    27.433 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_73/O
+                         net (fo=60, routed)          0.718    28.151    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_73_n_0
+    SLICE_X43Y59         LUT6 (Prop_lut6_I5_O)        0.124    28.275 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_225/O
+                         net (fo=1, routed)           0.783    29.057    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_225_n_0
+    SLICE_X41Y61         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507    29.564 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_199/CO[3]
+                         net (fo=1, routed)           0.000    29.564    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_199_n_0
+    SLICE_X41Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.678 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_700/CO[3]
+                         net (fo=1, routed)           0.000    29.678    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_700_n_0
+    SLICE_X41Y63         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    30.012 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_114/O[1]
+                         net (fo=36, routed)          0.993    31.005    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.al3[21]
+    SLICE_X38Y65         LUT2 (Prop_lut2_I0_O)        0.303    31.308 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_1585/O
+                         net (fo=1, routed)           0.000    31.308    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][15]_i_1585_n_0
+    SLICE_X38Y65         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    31.841 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1397/CO[3]
+                         net (fo=1, routed)           0.000    31.841    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1397_n_0
+    SLICE_X38Y66         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219    32.060 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1166/O[0]
+                         net (fo=2, routed)           0.799    32.859    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][15]_i_1166_n_7
+    SLICE_X37Y63         LUT1 (Prop_lut1_I0_O)        0.295    33.154 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1717/O
+                         net (fo=1, routed)           0.000    33.154    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1717_n_0
+    SLICE_X37Y63         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    33.704 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1499/CO[3]
+                         net (fo=1, routed)           0.000    33.704    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1499_n_0
+    SLICE_X37Y64         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    34.038 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1329/O[1]
+                         net (fo=3, routed)           0.819    34.857    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1329_n_6
+    SLICE_X36Y61         LUT2 (Prop_lut2_I0_O)        0.303    35.160 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1491/O
+                         net (fo=1, routed)           0.000    35.160    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1491_n_0
+    SLICE_X36Y61         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    35.540 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1326/CO[3]
+                         net (fo=1, routed)           0.891    36.431    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_1326_n_0
+    SLICE_X36Y63         LUT6 (Prop_lut6_I0_O)        0.124    36.555 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1186/O
+                         net (fo=1, routed)           0.162    36.717    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1186_n_0
+    SLICE_X36Y63         LUT6 (Prop_lut6_I0_O)        0.124    36.841 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1076/O
+                         net (fo=8, routed)           0.851    37.692    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_1076_n_0
+    SLICE_X36Y62         LUT6 (Prop_lut6_I5_O)        0.124    37.816 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_960/O
+                         net (fo=2, routed)           0.880    38.695    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/p_6_in__0[4]
+    SLICE_X40Y66         LUT5 (Prop_lut5_I0_O)        0.124    38.819 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_964/O
+                         net (fo=1, routed)           0.000    38.819    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_964_n_0
+    SLICE_X40Y66         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    39.351 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_772/CO[3]
+                         net (fo=1, routed)           0.000    39.351    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_772_n_0
+    SLICE_X40Y67         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    39.590 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_752/O[2]
+                         net (fo=2, routed)           0.656    40.247    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_752_n_5
+    SLICE_X41Y68         LUT3 (Prop_lut3_I1_O)        0.302    40.549 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_550/O
+                         net (fo=2, routed)           0.654    41.203    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_550_n_0
+    SLICE_X39Y68         LUT4 (Prop_lut4_I3_O)        0.124    41.327 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_554/O
+                         net (fo=1, routed)           0.000    41.327    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_554_n_0
+    SLICE_X39Y68         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    41.728 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_348/CO[3]
+                         net (fo=1, routed)           0.000    41.728    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_348_n_0
+    SLICE_X39Y69         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    42.041 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_344/O[3]
+                         net (fo=4, routed)           0.599    42.640    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_344_n_4
+    SLICE_X43Y69         LUT5 (Prop_lut5_I4_O)        0.306    42.946 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_339/O
+                         net (fo=2, routed)           0.971    43.917    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_339_n_0
+    SLICE_X42Y71         LUT6 (Prop_lut6_I0_O)        0.124    44.041 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_343/O
+                         net (fo=1, routed)           0.000    44.041    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_343_n_0
+    SLICE_X42Y71         CARRY4 (Prop_carry4_S[0]_O[2])
+                                                      0.544    44.585 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_155/O[2]
+                         net (fo=8, routed)           0.821    45.407    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_155_n_5
+    SLICE_X41Y75         LUT1 (Prop_lut1_I0_O)        0.301    45.708 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_148/O
+                         net (fo=1, routed)           0.000    45.708    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_148_n_0
+    SLICE_X41Y75         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    46.258 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_83/CO[3]
+                         net (fo=1, routed)           0.000    46.258    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_83_n_0
+    SLICE_X41Y76         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    46.480 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_162/O[0]
+                         net (fo=4, routed)           0.693    47.173    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.lead2[21]
+    SLICE_X39Y78         LUT3 (Prop_lut3_I0_O)        0.299    47.472 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_92/O
+                         net (fo=8, routed)           0.926    48.398    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_92_n_0
+    SLICE_X43Y78         LUT6 (Prop_lut6_I0_O)        0.124    48.522 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_86/O
+                         net (fo=2, routed)           0.506    49.028    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_86_n_0
+    SLICE_X44Y78         LUT6 (Prop_lut6_I0_O)        0.124    49.152 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_478/O
+                         net (fo=5, routed)           0.467    49.620    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_478_n_0
+    SLICE_X44Y80         LUT6 (Prop_lut6_I0_O)        0.124    49.744 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_42/O
+                         net (fo=4, routed)           0.975    50.719    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_42_n_0
+    SLICE_X44Y76         LUT6 (Prop_lut6_I5_O)        0.124    50.843 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_51/O
+                         net (fo=1, routed)           0.595    51.437    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_51_n_0
+    SLICE_X45Y76         LUT6 (Prop_lut6_I3_O)        0.124    51.561 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_18/O
+                         net (fo=1, routed)           0.000    51.561    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_18_n_0
+    SLICE_X45Y76         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    52.111 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    52.111    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_9_n_0
+    SLICE_X45Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.225 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_130/CO[3]
+                         net (fo=1, routed)           0.000    52.225    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_130_n_0
+    SLICE_X45Y78         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.339 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_201/CO[3]
+                         net (fo=1, routed)           0.000    52.339    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_201_n_0
+    SLICE_X45Y79         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.453 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_200/CO[3]
+                         net (fo=1, routed)           0.000    52.453    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_200_n_0
+    SLICE_X45Y80         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.567 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_113/CO[3]
+                         net (fo=1, routed)           0.000    52.567    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_113_n_0
+    SLICE_X45Y81         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    52.681 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_491/CO[3]
+                         net (fo=1, routed)           0.000    52.681    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_491_n_0
+    SLICE_X45Y82         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    53.015 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_65/O[1]
+                         net (fo=9, routed)           1.098    54.114    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept7[25]
+    SLICE_X54Y83         LUT2 (Prop_lut2_I0_O)        0.303    54.417 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_28/O
+                         net (fo=1, routed)           0.000    54.417    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_28_n_0
+    SLICE_X54Y83         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513    54.930 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_10/CO[3]
+                         net (fo=157, routed)         1.590    56.519    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept6
+    SLICE_X49Y84         LUT5 (Prop_lut5_I4_O)        0.124    56.643 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_170/O
+                         net (fo=1, routed)           0.000    56.643    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_170_n_0
+    SLICE_X49Y84         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    57.175 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_93/CO[3]
+                         net (fo=1, routed)           0.000    57.175    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_93_n_0
+    SLICE_X49Y85         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.289 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_107/CO[3]
+                         net (fo=1, routed)           0.000    57.289    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_107_n_0
+    SLICE_X49Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.403 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_53/CO[3]
+                         net (fo=1, routed)           0.000    57.403    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_53_n_0
+    SLICE_X49Y87         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.517 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_108/CO[3]
+                         net (fo=1, routed)           0.000    57.517    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_108_n_0
+    SLICE_X49Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.631 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_109/CO[3]
+                         net (fo=1, routed)           0.000    57.631    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_109_n_0
+    SLICE_X49Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    57.745 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_65/CO[3]
+                         net (fo=1, routed)           0.000    57.745    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_65_n_0
+    SLICE_X49Y90         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    58.058 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][9]_i_64/O[3]
+                         net (fo=4, routed)           0.690    58.749    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept2[31]
+    SLICE_X48Y90         LUT6 (Prop_lut6_I0_O)        0.306    59.055 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_50/O
+                         net (fo=1, routed)           0.802    59.857    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_50_n_0
+    SLICE_X48Y88         LUT6 (Prop_lut6_I0_O)        0.124    59.981 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_14/O
+                         net (fo=176, routed)         1.257    61.238    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][9]_i_14_n_0
+    SLICE_X51Y75         LUT6 (Prop_lut6_I5_O)        0.124    61.362 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_333/O
+                         net (fo=1, routed)           0.687    62.049    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept5[4]
+    SLICE_X48Y76         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.385    62.434 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_234/CO[3]
+                         net (fo=1, routed)           0.000    62.434    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_234_n_0
+    SLICE_X48Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.548 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_230/CO[3]
+                         net (fo=1, routed)           0.000    62.548    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_230_n_0
+    SLICE_X48Y78         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.662 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_247/CO[3]
+                         net (fo=1, routed)           0.000    62.662    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_247_n_0
+    SLICE_X48Y79         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.776 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_151/CO[3]
+                         net (fo=1, routed)           0.000    62.776    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_151_n_0
+    SLICE_X48Y80         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    62.890 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_146/CO[3]
+                         net (fo=1, routed)           0.000    62.890    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_146_n_0
+    SLICE_X48Y81         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    63.004 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_163/CO[3]
+                         net (fo=1, routed)           0.000    63.004    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_163_n_0
+    SLICE_X48Y82         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    63.118 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_92/CO[3]
+                         net (fo=1, routed)           0.000    63.118    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_92_n_0
+    SLICE_X48Y83         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    63.232 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_87/CO[3]
+                         net (fo=1, routed)           0.000    63.232    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_87_n_0
+    SLICE_X48Y84         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    63.566 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_107/O[1]
+                         net (fo=2, routed)           0.475    64.042    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_107_n_6
+    SLICE_X45Y84         LUT4 (Prop_lut4_I0_O)        0.303    64.345 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_130/O
+                         net (fo=2, routed)           0.486    64.831    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_130_n_0
+    SLICE_X47Y85         LUT6 (Prop_lut6_I3_O)        0.124    64.955 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_85/O
+                         net (fo=1, routed)           0.730    65.685    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_85_n_0
+    SLICE_X52Y85         LUT2 (Prop_lut2_I1_O)        0.124    65.809 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_30/O
+                         net (fo=1, routed)           0.000    65.809    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][0]_i_30_n_0
+    SLICE_X52Y85         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    66.210 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    66.210    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_9_n_0
+    SLICE_X52Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    66.324 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][0]_i_5/CO[3]
+                         net (fo=2, routed)           1.032    67.356    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.kept3437_in
+    SLICE_X54Y85         LUT3 (Prop_lut3_I2_O)        0.124    67.480 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_5/O
+                         net (fo=48, routed)          1.028    68.508    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_5_n_0
+    SLICE_X54Y89         LUT6 (Prop_lut6_I4_O)        0.124    68.632 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_207/O
+                         net (fo=1, routed)           0.444    69.076    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_207_n_0
+    SLICE_X58Y89         LUT6 (Prop_lut6_I0_O)        0.124    69.200 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_73/O
+                         net (fo=4, routed)           1.117    70.317    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_73_n_0
+    SLICE_X56Y85         LUT6 (Prop_lut6_I0_O)        0.124    70.441 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_11/O
+                         net (fo=1, routed)           0.634    71.076    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_11_n_0
+    SLICE_X57Y84         LUT6 (Prop_lut6_I2_O)        0.124    71.200 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_8/O
+                         net (fo=1, routed)           0.000    71.200    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][10]_i_8_n_0
+    SLICE_X57Y84         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    71.732 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    71.732    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][10]_i_3_n_0
+    SLICE_X57Y85         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    71.846 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    71.846    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_13_n_0
+    SLICE_X57Y86         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    71.960 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_482/CO[3]
+                         net (fo=1, routed)           0.000    71.960    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_482_n_0
+    SLICE_X57Y87         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    72.074 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_309/CO[3]
+                         net (fo=1, routed)           0.000    72.074    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_309_n_0
+    SLICE_X57Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    72.188 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_308/CO[3]
+                         net (fo=1, routed)           0.000    72.188    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_308_n_0
+    SLICE_X57Y89         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    72.522 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_141/O[1]
+                         net (fo=2, routed)           0.652    73.173    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_path.e_r[21]
+    SLICE_X56Y89         LUT2 (Prop_lut2_I0_O)        0.303    73.476 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_56/O
+                         net (fo=1, routed)           0.000    73.476    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][14]_i_56_n_0
+    SLICE_X56Y89         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    74.008 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_14/CO[3]
+                         net (fo=1, routed)           0.000    74.008    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_14_n_0
+    SLICE_X56Y90         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.157    74.165 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q_reg[1][14]_i_5/CO[1]
+                         net (fo=7, routed)           0.343    74.508    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/fp_res10_in
+    SLICE_X55Y90         LUT6 (Prop_lut6_I2_O)        0.329    74.837 f  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_2/O
+                         net (fo=9, routed)           0.627    75.464    i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][8]_i_2_n_0
+    SLICE_X55Y90         LUT4 (Prop_lut4_I0_O)        0.124    75.588 r  i_ce/gen_jack_path.op1_jack_i/i_jack_unit/gen_pipeline[0].pipe_result_q[1][5]_i_1/O
+                         net (fo=1, routed)           0.000    75.588    i_ce/gen_jack_path.op1_jack_i/acc_out[5]
+    SLICE_X55Y90         FDCE                                         r  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.924    10.924    i_ce/gen_jack_path.op1_jack_i/clk_i
+    SLICE_X55Y90         FDCE                                         r  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][5]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X55Y90         FDCE (Setup_fdce_C_D)        0.031    10.920    i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][5]
+  -------------------------------------------------------------------
+                         required time                         10.920    
+                         arrival time                         -75.588    
+  -------------------------------------------------------------------
+                         slack                                -64.668    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.441ns  (arrival time - required time)
+  Source:                 noncomp_is_boxed_i[1]
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_is_boxed_q_reg[1][1]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.973ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.973ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  noncomp_is_boxed_i[1] (IN)
+                         net (fo=7, unset)            0.924     0.924    i_ce/op1_minmax_i/noncomp_is_boxed_i[1]
+    SLICE_X28Y90         FDCE                                         r  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_is_boxed_q_reg[1][1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.973     0.973    i_ce/op1_minmax_i/clk_i
+    SLICE_X28Y90         FDCE                                         r  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_is_boxed_q_reg[1][1]/C
+                         clock pessimism              0.000     0.973    
+                         clock uncertainty            0.035     1.008    
+    SLICE_X28Y90         FDCE (Hold_fdce_C_D)         0.357     1.365    i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_is_boxed_q_reg[1][1]
+  -------------------------------------------------------------------
+                         required time                         -1.365    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -0.441    
+
+Slack (VIOLATED) :        -0.441ns  (arrival time - required time)
+  Source:                 x_input_i[13]
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_operands_q_reg[1][0][13]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.973ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.973ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  x_input_i[13] (IN)
+                         net (fo=36, unset)           0.924     0.924    i_ce/op1_minmax_i/x_input_i[13]
+    SLICE_X28Y90         FDCE                                         r  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_operands_q_reg[1][0][13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.973     0.973    i_ce/op1_minmax_i/clk_i
+    SLICE_X28Y90         FDCE                                         r  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_operands_q_reg[1][0][13]/C
+                         clock pessimism              0.000     0.973    
+                         clock uncertainty            0.035     1.008    
+    SLICE_X28Y90         FDCE (Hold_fdce_C_D)         0.357     1.365    i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_operands_q_reg[1][0][13]
+  -------------------------------------------------------------------
+                         required time                         -1.365    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -0.441    
+
+Slack (VIOLATED) :        -0.441ns  (arrival time - required time)
+  Source:                 w_input_i[12]
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_operands_q_reg[1][1][12]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.924ns  (logic 0.000ns (0.000%)  route 0.924ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.973ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.973ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  w_input_i[12] (IN)
+                         net (fo=38, unset)           0.924     0.924    i_ce/op1_minmax_i/w_input_i[12]
+    SLICE_X29Y90         FDCE                                         r  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_operands_q_reg[1][1][12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.973     0.973    i_ce/op1_minmax_i/clk_i
+    SLICE_X29Y90         FDCE                                         r  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_operands_q_reg[1][1][12]/C
+                         clock pessimism              0.000     0.973    
+                         clock uncertainty            0.035     1.008    
+    SLICE_X29Y90         FDCE (Hold_fdce_C_D)         0.357     1.365    i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_operands_q_reg[1][1][12]
+  -------------------------------------------------------------------
+                         required time                         -1.365    
+                         arrival time                           0.924    
+  -------------------------------------------------------------------
+                         slack                                 -0.441    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { clk_i }
+
+Check Type        Corner  Lib Pin  Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X33Y85  i_ce/gen_noncomp_input_pipe[0].noncomp_y_q_reg[0][0]/C
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X35Y86  i_ce/gen_noncomp_input_pipe[0].noncomp_y_q_reg[0][10]/C
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X35Y85  i_ce/gen_noncomp_input_pipe[0].noncomp_y_q_reg[0][11]/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X33Y85  i_ce/gen_noncomp_input_pipe[0].noncomp_y_q_reg[0][0]/C
+Low Pulse Width   Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X33Y85  i_ce/gen_noncomp_input_pipe[0].noncomp_y_q_reg[0][0]/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X35Y86  i_ce/gen_noncomp_input_pipe[0].noncomp_y_q_reg[0][10]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X33Y85  i_ce/gen_noncomp_input_pipe[0].noncomp_y_q_reg[0][0]/C
+High Pulse Width  Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X33Y85  i_ce/gen_noncomp_input_pipe[0].noncomp_y_q_reg[0][0]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X35Y86  i_ce/gen_noncomp_input_pipe[0].noncomp_y_q_reg[0][10]/C
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  clk
+  To Clock:  clk
+
+Setup :            0  Failing Endpoints,  Worst Slack        4.035ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.191ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             4.035ns  (required time - arrival time)
+  Source:                 rst_ni
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][25]/CLR
+                            (recovery check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.535ns  (logic 0.124ns (1.898%)  route 6.411ns (98.102%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.924ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_ni (IN)
+                         net (fo=0)                   0.973     0.973    i_ce/op1_fma_i/rst_ni
+    SLICE_X33Y90         LUT1 (Prop_lut1_I0_O)        0.124     1.097 f  i_ce/op1_fma_i/gen_input_pipeline[0].inp_pipe_operands_q[1][1][15]_i_2/O
+                         net (fo=169, routed)         5.438     6.535    i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][0]_1
+    SLICE_X62Y69         FDCE                                         f  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][25]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.924    10.924    i_ce/gen_jack_path.op1_jack_i/clk_i
+    SLICE_X62Y69         FDCE                                         r  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][25]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X62Y69         FDCE (Recov_fdce_C_CLR)     -0.319    10.570    i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][25]
+  -------------------------------------------------------------------
+                         required time                         10.570    
+                         arrival time                          -6.535    
+  -------------------------------------------------------------------
+                         slack                                  4.035    
+
+Slack (MET) :             4.118ns  (required time - arrival time)
+  Source:                 rst_ni
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][17]/CLR
+                            (recovery check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.366ns  (logic 0.124ns (1.948%)  route 6.242ns (98.052%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.924ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_ni (IN)
+                         net (fo=0)                   0.973     0.973    i_ce/op1_fma_i/rst_ni
+    SLICE_X33Y90         LUT1 (Prop_lut1_I0_O)        0.124     1.097 f  i_ce/op1_fma_i/gen_input_pipeline[0].inp_pipe_operands_q[1][1][15]_i_2/O
+                         net (fo=169, routed)         5.269     6.366    i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][0]_1
+    SLICE_X65Y68         FDCE                                         f  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][17]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.924    10.924    i_ce/gen_jack_path.op1_jack_i/clk_i
+    SLICE_X65Y68         FDCE                                         r  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][17]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X65Y68         FDCE (Recov_fdce_C_CLR)     -0.405    10.484    i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][17]
+  -------------------------------------------------------------------
+                         required time                         10.484    
+                         arrival time                          -6.366    
+  -------------------------------------------------------------------
+                         slack                                  4.118    
+
+Slack (MET) :             4.118ns  (required time - arrival time)
+  Source:                 rst_ni
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][18]/CLR
+                            (recovery check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.366ns  (logic 0.124ns (1.948%)  route 6.242ns (98.052%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.924ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_ni (IN)
+                         net (fo=0)                   0.973     0.973    i_ce/op1_fma_i/rst_ni
+    SLICE_X33Y90         LUT1 (Prop_lut1_I0_O)        0.124     1.097 f  i_ce/op1_fma_i/gen_input_pipeline[0].inp_pipe_operands_q[1][1][15]_i_2/O
+                         net (fo=169, routed)         5.269     6.366    i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][0]_1
+    SLICE_X65Y68         FDCE                                         f  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][18]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.924    10.924    i_ce/gen_jack_path.op1_jack_i/clk_i
+    SLICE_X65Y68         FDCE                                         r  i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][18]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X65Y68         FDCE (Recov_fdce_C_CLR)     -0.405    10.484    i_ce/gen_jack_path.op1_jack_i/gen_pipeline[0].pipe_result_q_reg[1][18]
+  -------------------------------------------------------------------
+                         required time                         10.484    
+                         arrival time                          -6.366    
+  -------------------------------------------------------------------
+                         slack                                  4.118    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.191ns  (arrival time - required time)
+  Source:                 rst_ni
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][0]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.591ns  (logic 0.045ns (7.616%)  route 0.546ns (92.384%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.432ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_ni (IN)
+                         net (fo=0)                   0.410     0.410    i_ce/op1_fma_i/rst_ni
+    SLICE_X33Y90         LUT1 (Prop_lut1_I0_O)        0.045     0.455 f  i_ce/op1_fma_i/gen_input_pipeline[0].inp_pipe_operands_q[1][1][15]_i_2/O
+                         net (fo=169, routed)         0.136     0.591    i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_mod_q_reg[1]_0
+    SLICE_X32Y89         FDCE                                         f  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][0]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.432     0.432    i_ce/op1_minmax_i/clk_i
+    SLICE_X32Y89         FDCE                                         r  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][0]/C
+                         clock pessimism              0.000     0.432    
+                         clock uncertainty            0.035     0.467    
+    SLICE_X32Y89         FDCE (Remov_fdce_C_CLR)     -0.067     0.400    i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][0]
+  -------------------------------------------------------------------
+                         required time                         -0.400    
+                         arrival time                           0.591    
+  -------------------------------------------------------------------
+                         slack                                  0.191    
+
+Slack (MET) :             0.216ns  (arrival time - required time)
+  Source:                 rst_ni
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][2]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.591ns  (logic 0.045ns (7.616%)  route 0.546ns (92.384%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.432ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_ni (IN)
+                         net (fo=0)                   0.410     0.410    i_ce/op1_fma_i/rst_ni
+    SLICE_X33Y90         LUT1 (Prop_lut1_I0_O)        0.045     0.455 f  i_ce/op1_fma_i/gen_input_pipeline[0].inp_pipe_operands_q[1][1][15]_i_2/O
+                         net (fo=169, routed)         0.136     0.591    i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_mod_q_reg[1]_0
+    SLICE_X33Y89         FDCE                                         f  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][2]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.432     0.432    i_ce/op1_minmax_i/clk_i
+    SLICE_X33Y89         FDCE                                         r  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][2]/C
+                         clock pessimism              0.000     0.432    
+                         clock uncertainty            0.035     0.467    
+    SLICE_X33Y89         FDCE (Remov_fdce_C_CLR)     -0.092     0.375    i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][2]
+  -------------------------------------------------------------------
+                         required time                         -0.375    
+                         arrival time                           0.591    
+  -------------------------------------------------------------------
+                         slack                                  0.216    
+
+Slack (MET) :             0.216ns  (arrival time - required time)
+  Source:                 rst_ni
+                            (input port clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][3]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.591ns  (logic 0.045ns (7.616%)  route 0.546ns (92.384%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        0.432ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  rst_ni (IN)
+                         net (fo=0)                   0.410     0.410    i_ce/op1_fma_i/rst_ni
+    SLICE_X33Y90         LUT1 (Prop_lut1_I0_O)        0.045     0.455 f  i_ce/op1_fma_i/gen_input_pipeline[0].inp_pipe_operands_q[1][1][15]_i_2/O
+                         net (fo=169, routed)         0.136     0.591    i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_mod_q_reg[1]_0
+    SLICE_X33Y89         FDCE                                         f  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][3]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=168, unset)          0.432     0.432    i_ce/op1_minmax_i/clk_i
+    SLICE_X33Y89         FDCE                                         r  i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][3]/C
+                         clock pessimism              0.000     0.432    
+                         clock uncertainty            0.035     0.467    
+    SLICE_X33Y89         FDCE (Remov_fdce_C_CLR)     -0.092     0.375    i_ce/op1_minmax_i/gen_input_pipeline[0].inp_pipe_op_q_reg[1][3]
+  -------------------------------------------------------------------
+                         required time                         -0.375    
+                         arrival time                           0.591    
+  -------------------------------------------------------------------
+                         slack                                  0.216    
+
+
+
+
+

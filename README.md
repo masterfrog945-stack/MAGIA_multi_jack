@@ -20,6 +20,7 @@ The folder layout mirrors the `master_thesis` working tree, so the relative path
 | `jack_redmule_hw/model/` | Bit-exact Python model of the integer unit, used by the fixture generator |
 | `jack_redmule_hw/dualpath/` | Dual-path RedMulE results of 2026-12-08: `results/SUMMARY.md`, GEMM test, network runs, firmware copies, analysis scripts |
 | `jack_redmule_hw/mixed/results/rtl/` | The earlier in-FMA RTL runs (logs and fixtures), the baseline the dual-path results are compared with |
+| `dual_path_redmule_2026-12-08/` | The dual-path RedMulE code (snapshot of 2026-12-08, thesis Appendix B): `hw/` holds the Jack-style unit RTL, bit-exact models, testbench, RedMulE and GVSoC patches, checks and write-ups; `fpga_synth/` holds the Vivado flow and per-variant reports. See its `CONTENTS.md` and `hw/README.md` |
 
 ## 1. How each layer's precision is chosen
 
@@ -172,7 +173,10 @@ Top-1 moves by at most 0.13 points across the eight policies.
 - **Python environments.** `mixed_precision/requirements.txt` lists the packages for step 1. Step 2 pins the BLAS threads to 24 (`resnet8_redmule/haq/blas_threads.py`); the calibration depends on that setting.
 - **Hardware trees.** These are not included:
   - the MAGIA RTL tree (MAGIA `34e5023`), the SDK (`20bb60c`) and the Verilator setup, all in WSL;
-  - the dual-path RedMulE hardware (`dual_path_redmule_2026-12-08/hw`).
+  - the RedMulE checkout itself: apply `dual_path_redmule_2026-12-08/hw/redmule_patch/` to `pulp-platform/redmule` `7fa9fbe8`;
+  - the build outputs and test vectors of `dual_path_redmule_2026-12-08/hw/` (`make vectors` regenerates them).
+
+  In the Vivado logs and reports under `dual_path_redmule_2026-12-08/fpga_synth/runs/`, the Windows user folder and the host name are replaced by `<user>` and `<host>`.
 
   Some run scripts use absolute WSL paths (`~/master_thesis/...`).
 - **Older firmware results.** `jack_redmule_hw/clocked/results/` is not included (17 MB of older runs). The RTL logs used here are in `jack_redmule_hw/mixed/results/rtl/` and `jack_redmule_hw/dualpath/results/`.

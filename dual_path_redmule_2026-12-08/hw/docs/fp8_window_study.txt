@@ -1,0 +1,28 @@
+| Format | Data | Window (bits) | Results that differ from exact | Largest error (ulp) |
+| --- | --- | --- | --- | --- |
+| E4M3 | network-like | 42 | 0.00% | 0.0 |
+| E4M3 | network-like | 32 | 0.00% | 0.0 |
+| E4M3 | network-like | 24 | 0.00% | 0.0 |
+| E4M3 | network-like | 20 | 0.00% | 0.0 |
+| E4M3 | network-like | 16 | 0.68% | 512.0 |
+| E4M3 | network-like | 12 | 42.62% | 14848.0 |
+| E4M3 | random codes | 42 | 0.00% | 0.0 |
+| E4M3 | random codes | 32 | 0.00% | 0.0 |
+| E4M3 | random codes | 24 | 0.04% | 1.0 |
+| E4M3 | random codes | 20 | 0.53% | 36.0 |
+| E4M3 | random codes | 16 | 7.25% | 1316.0 |
+| E4M3 | random codes | 12 | 55.38% | inf |
+| E5M2 | network-like | 66 | 0.00% | 0.0 |
+| E5M2 | network-like | 42 | 0.00% | 0.0 |
+| E5M2 | network-like | 32 | 0.00% | 0.0 |
+| E5M2 | network-like | 24 | 0.00% | 0.0 |
+| E5M2 | network-like | 20 | 0.01% | 1.0 |
+| E5M2 | network-like | 16 | 0.60% | 192.0 |
+| E5M2 | network-like | 12 | 28.02% | 2496.0 |
+| E5M2 | random codes | 66 | 0.00% | 0.0 |
+| E5M2 | random codes | 42 | 0.00% | 0.0 |
+| E5M2 | random codes | 32 | 0.01% | 1.0 |
+| E5M2 | random codes | 24 | 0.01% | 33.0 |
+| E5M2 | random codes | 20 | 0.10% | 2015.0 |
+| E5M2 | random codes | 16 | 1.12% | 2015.0 |
+| E5M2 | random codes | 12 | 6.47% | inf |
